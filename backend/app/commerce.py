@@ -100,8 +100,10 @@ def search_restaurants(
     max_price_band: Optional[int] = None,
     is_open: Optional[bool] = None,
     veg_only: Optional[bool] = None,
+    jain_only: Optional[bool] = None,
     max_price: Optional[int] = None,
     max_eta: Optional[int] = None,
+    sort: Optional[str] = None,
     limit: int = 20,
 ) -> List[Dict[str, Any]]:
     safe_limit = max(1, min(100, int(limit)))
@@ -123,10 +125,15 @@ def search_restaurants(
     results = []
     for r in rows:
         travel = estimate_travel_minutes(user.lat, user.lng, r.lat, r.lng)
-        if veg_only or max_price is not None or max_eta is not None:
+        has_veg = any(d.veg_type == "veg" for d in r.dishes)
+        has_jain = any(d.veg_type == "veg" and bool(d.jain_friendly) for d in r.dishes)
+        min_dish_price = min((d.price for d in r.dishes), default=0)
+        if veg_only or jain_only or max_price is not None or max_eta is not None:
             matching_dish = False
             for d in r.dishes:
                 if veg_only and d.veg_type != "veg":
+                    continue
+                if jain_only and not (d.veg_type == "veg" and bool(d.jain_friendly)):
                     continue
                 if max_price is not None and d.price > max_price:
                     continue
@@ -148,12 +155,17 @@ def search_restaurants(
                 "is_open": r.is_open,
                 "price_band": r.price_band,
                 "travel_minutes": travel,
+                "has_veg": has_veg,
+                "has_jain": has_jain,
+                "min_dish_price": min_dish_price,
                 "image_url": get_restaurant_image_url(r.cuisine),
             }
         )
-        if len(results) >= safe_limit:
-            break
-    return results
+    if sort == "delivery":
+        results.sort(key=lambda x: (not x["is_open"], x["travel_minutes"], -x["rating"]))
+    elif sort == "price_low":
+        results.sort(key=lambda x: (not x["is_open"], x["min_dish_price"], -x["rating"]))
+    return results[:safe_limit]
 
 
 def get_menu(

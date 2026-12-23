@@ -8,13 +8,17 @@ import {
   Sparkles,
   Home,
   Compass,
-  ShoppingCart,
+  ShoppingBag,
   Package,
   User,
   ShieldCheck,
   LogOut,
   Menu,
   X,
+  HelpCircle,
+  Bell,
+  Search,
+  MapPin,
 } from "lucide-react";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
 import { EASE_OUT, PageTransition, SPRING_SNAPPY } from "@/components/MotionPrimitives";
@@ -43,7 +47,9 @@ export function DashboardShell({
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [cartCount, setCartCount] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [topSearch, setTopSearch] = useState("");
 
   useEffect(() => {
     const token = getToken();
@@ -54,7 +60,10 @@ export function DashboardShell({
     apiFetch<UserProfile>("/api/auth/profile")
       .then(setUser)
       .catch(() => router.push("/login"));
-  }, [router]);
+    apiFetch<{ items?: { quantity: number }[] }>("/api/cart")
+      .then((c) => setCartCount((c.items || []).reduce((acc, i) => acc + (i.quantity || 0), 0)))
+      .catch(() => {});
+  }, [router, pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -75,15 +84,30 @@ export function DashboardShell({
     router.push("/login");
   };
 
+  const handleGlobalSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = topSearch.trim();
+    router.push(q ? `/restaurants?query=${encodeURIComponent(q)}` : "/restaurants");
+  };
+
+  const initials = (user?.name || "TG")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
+
   const navItems = [
     { href: "/", label: "Home", icon: Home, roles: ["customer", "admin"] },
-    { href: "/genie", label: "Genie AI Chat", icon: Sparkles, roles: ["customer", "admin"] },
-    { href: "/restaurants", label: "Restaurants", icon: Compass, roles: ["customer", "admin"] },
-    { href: "/cart", label: "My Cart", icon: ShoppingCart, roles: ["customer", "admin"] },
+    { href: "/genie", label: "AI Genie", icon: Sparkles, roles: ["customer", "admin"], pill: "Live" },
+    { href: "/restaurants", label: "Explore Restaurants", icon: Compass, roles: ["customer", "admin"] },
+    { href: "/cart", label: "My Cart", icon: ShoppingBag, roles: ["customer", "admin"], badge: cartCount },
     { href: "/orders", label: "My Orders", icon: Package, roles: ["customer", "admin"] },
-    { href: "/profile", label: "Profile & Diet", icon: User, roles: ["customer", "admin"] },
+    { href: "/profile", label: "My Profile", icon: User, roles: ["customer", "admin"] },
     { href: "/admin", label: "Admin Console", icon: ShieldCheck, roles: ["admin"] },
   ].filter((item) => (user ? item.roles.includes(user.role) : item.roles.includes("customer")));
+
+  const showFloatingGenie = pathname !== "/genie" && pathname !== "/admin";
 
   return (
     <div className="min-h-screen flex bg-background text-primary-text">
@@ -93,21 +117,30 @@ export function DashboardShell({
       >
         Skip to main content
       </a>
+
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-[260px] bg-white border-r border-border flex-col justify-between p-5 shrink-0">
-        <div>
-          <Link href="/" className="group flex items-center gap-2.5 px-2 mb-8">
+      <aside
+        aria-label="Main sidebar"
+        className="hidden lg:flex w-[260px] bg-surface border-r border-border flex-col justify-between p-4 shrink-0 sticky top-0 h-screen"
+      >
+        <div className="flex flex-col gap-6 overflow-y-auto">
+          <Link href="/" className="group flex items-center gap-2.5 px-2 pt-1">
             <motion.div
               whileHover={{ rotate: 12, scale: 1.08 }}
               whileTap={{ scale: 0.94 }}
               transition={SPRING_SNAPPY}
-              className="p-2 bg-gradient-to-br from-primary to-secondary rounded-xl text-white shadow-sm"
+              className="w-10 h-10 bg-primary rounded-xl text-on-primary flex items-center justify-center shadow-sm shrink-0"
             >
               <Sparkles className="w-5 h-5" />
             </motion.div>
-            <span className="font-display font-bold text-xl text-primary-text group-hover:text-primary transition-colors">
-              Twiggy Genie
-            </span>
+            <div className="min-w-0">
+              <p className="font-display font-bold text-[18px] text-primary-text leading-tight truncate group-hover:text-primary transition-colors">
+                Twiggy Genie
+              </p>
+              <p className="text-[11px] font-semibold text-text-muted truncate">
+                {user?.role === "admin" && pathname.startsWith("/admin") ? "Admin Console" : "AI Food Concierge"}
+              </p>
+            </div>
           </Link>
 
           <nav aria-label="Main navigation" className="space-y-1">
@@ -119,61 +152,64 @@ export function DashboardShell({
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    active ? "text-primary" : "text-secondary-text hover:text-primary-text"
+                  className={`relative flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                    active ? "text-on-primary-container" : "text-text-muted hover:text-primary-text hover:bg-surface-hover"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="sidebar-active-pill"
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-xl bg-primary-container border border-primary/10"
+                      className="absolute inset-0 rounded-xl bg-primary-container"
                     />
                   )}
-                  <motion.span
-                    whileHover={{ x: 2 }}
-                    transition={SPRING_SNAPPY}
-                    className="relative z-10 flex items-center gap-3 w-full"
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </motion.span>
+                  <span className="relative z-10 flex items-center gap-2.5 min-w-0">
+                    <Icon className={`w-4 h-4 shrink-0 ${item.href === "/genie" && !active ? "text-secondary" : ""}`} />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.pill && (
+                    <span className="relative z-10 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+                      {item.pill}
+                    </span>
+                  )}
+                  {typeof item.badge === "number" && item.badge > 0 && (
+                    <span className="relative z-10 inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-accent text-on-accent text-[11px] font-bold tabular-nums shrink-0">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
           </nav>
         </div>
 
-        {user && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="border-t border-border pt-4 space-y-3"
+        <div className="border-t border-border pt-3 space-y-1">
+          <Link
+            href="/help"
+            aria-current={pathname === "/help" ? "page" : undefined}
+            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+              pathname === "/help"
+                ? "bg-primary-container text-on-primary-container"
+                : "text-text-muted hover:bg-surface-hover hover:text-primary-text"
+            }`}
           >
-            <div className="px-2">
-              <div className="text-sm font-semibold text-primary-text truncate">{user.name}</div>
-              <div className="text-xs text-secondary-text">
-                {user.city} • {user.role.toUpperCase()}
-              </div>
-              <div className="mt-1 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-container text-primary uppercase">
-                {user.diet}
-              </div>
-            </div>
-            <motion.button
-              whileHover={{ x: 2 }}
-              whileTap={{ scale: 0.97 }}
+            <HelpCircle className="w-4 h-4 shrink-0" />
+            <span>Help & Support</span>
+          </Link>
+          {user && (
+            <button
+              type="button"
               onClick={handleLogout}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-secondary-text hover:text-error hover:bg-background rounded-xl transition"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-semibold text-text-muted hover:bg-error-container hover:text-on-error-container rounded-xl transition-colors"
             >
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </motion.button>
-          </motion.div>
-        )}
+              <LogOut className="w-4 h-4 shrink-0" />
+              <span>Logout</span>
+            </button>
+          )}
+        </div>
       </aside>
 
-      {/* Animated Mobile Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navigation menu">
@@ -182,12 +218,13 @@ export function DashboardShell({
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -280, opacity: 0.8 }}
               transition={SPRING_SNAPPY}
-              className="relative z-10 w-[260px] bg-white h-full p-5 flex flex-col justify-between border-r border-border shadow-2xl"
+              className="relative z-10 w-[260px] bg-surface h-full p-4 flex flex-col justify-between border-r border-border shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-6 px-1">
                   <span className="font-display font-bold text-lg text-primary-text">Twiggy Genie</span>
                   <button
+                    type="button"
                     aria-label="Close menu"
                     onClick={() => setMobileOpen(false)}
                     className="p-1.5 rounded-lg hover:bg-background transition"
@@ -205,24 +242,40 @@ export function DashboardShell({
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
-                          active ? "bg-primary-container text-primary" : "text-primary-text hover:bg-background"
+                        className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
+                          active ? "bg-primary-container text-on-primary-container" : "text-primary-text hover:bg-background"
                         }`}
                       >
-                        <Icon className="w-4 h-4" />
-                        {item.label}
+                        <span className="flex items-center gap-2.5">
+                          <Icon className="w-4 h-4" />
+                          {item.label}
+                        </span>
+                        {typeof item.badge === "number" && item.badge > 0 && (
+                          <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-on-accent text-[11px] font-bold">
+                            {item.badge}
+                          </span>
+                        )}
                       </Link>
                     );
                   })}
+                  <Link
+                    href="/help"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-primary-text hover:bg-background"
+                  >
+                    <HelpCircle className="w-4 h-4" />
+                    Help & Support
+                  </Link>
                 </nav>
               </div>
               {user && (
                 <button
+                  type="button"
                   onClick={handleLogout}
-                  className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-secondary-text hover:text-error rounded-xl transition"
+                  className="flex items-center gap-2.5 px-3 py-2.5 text-sm font-semibold text-text-muted hover:text-error rounded-xl transition"
                 >
                   <LogOut className="w-4 h-4" />
-                  Sign Out
+                  Logout
                 </button>
               )}
             </motion.div>
@@ -238,11 +291,12 @@ export function DashboardShell({
         )}
       </AnimatePresence>
 
-      {/* Main Content */}
+      {/* Workspace Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white/95 backdrop-blur-sm border-b border-border px-4 lg:px-8 flex items-center justify-between shrink-0 sticky top-0 z-20">
+        <header className="h-16 bg-surface/95 backdrop-blur-sm border-b border-border px-4 lg:px-8 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <motion.button
+              type="button"
               whileTap={{ scale: 0.92 }}
               aria-label="Open navigation menu"
               onClick={() => setMobileOpen(true)}
@@ -257,33 +311,78 @@ export function DashboardShell({
               transition={{ duration: 0.25, ease: EASE_OUT }}
               className="min-w-0"
             >
-              <h1 className="font-display font-bold text-lg text-primary-text truncate">{title}</h1>
-              {subtitle && <p className="text-xs text-secondary-text truncate">{subtitle}</p>}
+              <h1 className="font-display font-bold text-base sm:text-lg text-primary-text truncate leading-tight">
+                {title}
+              </h1>
+              {subtitle && <p className="text-[11px] sm:text-xs text-text-muted truncate">{subtitle}</p>}
             </motion.div>
+            {user && (
+              <Link
+                href="/profile"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle border border-border text-on-primary-container text-xs font-semibold hover:border-border-strong transition shrink-0"
+              >
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+                <span>{user.city}, India</span>
+              </Link>
+            )}
           </div>
-          {user && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.28, ease: EASE_OUT }}
-              className="flex items-center gap-2 text-xs shrink-0"
-            >
-              <span className="hidden sm:inline px-2.5 py-1 rounded-full bg-primary-container text-primary font-semibold">
-                Budget: ₹{user.default_budget}
+
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <form onSubmit={handleGlobalSearch} role="search" className="hidden md:flex relative items-center w-52 lg:w-64">
+              <Search className="w-4 h-4 text-text-muted absolute left-3 pointer-events-none" />
+              <input
+                type="search"
+                aria-label="Search restaurants or dishes"
+                value={topSearch}
+                onChange={(e) => setTopSearch(e.target.value)}
+                placeholder="Search restaurants..."
+                className="w-full h-9 pl-9 pr-3 rounded-full bg-background border border-border text-xs text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:outline-none transition"
+              />
+            </form>
+
+            {user && (
+              <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-primary text-xs font-semibold tabular-nums">
+                ₹{user.default_budget}
               </span>
-              {user.allergens.length > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-accent/20 text-primary-text font-semibold max-w-[140px] truncate">
-                  No {user.allergens.join(", ")}
-                </span>
-              )}
-            </motion.div>
-          )}
+            )}
+
+            <Link
+              href="/help#notification-center"
+              aria-label="Notifications and Help"
+              className="relative w-9 h-9 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0 transition"
+            >
+              <Bell className="w-4 h-4" />
+            </Link>
+
+            {user && (
+              <Link
+                href="/profile"
+                aria-label={`${user.name} profile`}
+                title={`${user.name} (${user.diet.toUpperCase()})`}
+                className="w-9 h-9 rounded-full bg-primary text-on-primary font-display font-bold text-xs flex items-center justify-center border-2 border-primary-container shrink-0"
+              >
+                {initials}
+              </Link>
+            )}
+          </div>
         </header>
 
         <main id="main-content" tabIndex={-1} className="flex-1 p-4 lg:p-8 overflow-y-auto overflow-x-hidden">
           <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>
+
+      {showFloatingGenie && (
+        <Link
+          href="/genie"
+          aria-label="Open Genie AI Assistant"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover shadow-lg shadow-primary/25 transition-transform hover:-translate-y-0.5 text-sm font-semibold"
+        >
+          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+          <Sparkles className="w-4 h-4" />
+          <span className="hidden sm:inline">Ask Genie</span>
+        </Link>
+      )}
     </div>
   );
 }

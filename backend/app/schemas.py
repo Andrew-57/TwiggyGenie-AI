@@ -78,3 +78,11 @@ class ChatRequest(BaseModel):
 
 class ToggleRestaurantRequest(BaseModel):
     is_open: bool
+
+
+class UpdateDishRequest(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1, max_length=120)
+    price: Optional[int] = Field(default=None, gt=0, le=50000)
+    spice_level: Optional[int] = Field(default=None, ge=0, le=5)
+    jain_friendly: Optional[bool] = None
+    prep_minutes: Optional[int] = Field(default=None, ge=1, le=180)

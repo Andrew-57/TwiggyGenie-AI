@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app import commerce
-from app.media import get_restaurant_image_url
+from app.media import get_dish_image_url, get_restaurant_image_url
 from app.config import settings
 from app.db import Base, SessionLocal, engine, get_db
 from app.models import Dish, Order, Restaurant, SafetyEvent, User, UserPreference
@@ -26,6 +26,7 @@ from app.schemas import (
     SignupRequest,
     ToggleRestaurantRequest,
     UpdateCartItemRequest,
+    UpdateDishRequest,
     UpdateProfileRequest,
 )
 from app.security import create_access_token, get_current_user, hash_password, require_role, verify_password
@@ -260,8 +261,10 @@ def list_restaurants(
     max_price_band: Optional[int] = None,
     is_open: Optional[bool] = None,
     veg_only: Optional[bool] = None,
+    jain_only: Optional[bool] = None,
     max_price: Optional[int] = None,
     max_eta: Optional[int] = None,
+    sort: Optional[str] = None,
     limit: int = 20,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -270,9 +273,78 @@ def list_restaurants(
         "restaurants": commerce.search_restaurants(
             db, user, city=city, cuisine=cuisine, query=query, min_rating=min_rating,
             max_price_band=max_price_band, is_open=is_open, veg_only=veg_only,
-            max_price=max_price, max_eta=max_eta, limit=limit,
+            jain_only=jain_only, max_price=max_price, max_eta=max_eta, sort=sort, limit=limit,
         )
     }
+
+
+@app.get("/api/dishes/featured")
+def featured_dishes(
+    max_price: Optional[int] = None,
+    min_price: Optional[int] = None,
+    cuisine: Optional[str] = None,
+    veg_only: bool = False,
+    jain_only: bool = False,
+    limit: int = 8,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Profile-safe featured dishes from open restaurants in the user's city."""
+    safe_limit = max(1, min(24, int(limit)))
+    diet = user.preferences.diet if user.preferences else "veg"
+    allergens = user.preferences.allergens if user.preferences else []
+    rests = (
+        db.query(Restaurant)
+        .filter(Restaurant.city.ilike(user.city), Restaurant.is_open == True)
+        .order_by(Restaurant.rating.desc())
+        .all()
+    )
+    if cuisine:
+        rests = [r for r in rests if cuisine.strip().lower() in r.cuisine.lower()]
+
+    picks = []
+    seen_bases: set[str] = set()
+    for r in rests:
+        travel = commerce.estimate_travel_minutes(user.lat, user.lng, r.lat, r.lng)
+        for d in sorted(r.dishes, key=lambda x: x.rating, reverse=True):
+            if not commerce.is_dish_allowed_for_diet(d, diet):
+                continue
+            if commerce.get_allergen_conflicts(d, allergens):
+                continue
+            if veg_only and d.veg_type != "veg":
+                continue
+            if jain_only and not (d.veg_type == "veg" and bool(d.jain_friendly)):
+                continue
+            if max_price is not None and d.price > max_price:
+                continue
+            if min_price is not None and d.price < min_price:
+                continue
+            base = d.name.split(" (")[0].strip().lower()
+            if base in seen_bases:
+                continue
+            seen_bases.add(base)
+            picks.append(
+                {
+                    "id": d.id,
+                    "restaurant_id": r.id,
+                    "restaurant_name": r.name,
+                    "cuisine": r.cuisine,
+                    "name": d.name,
+                    "veg_type": d.veg_type,
+                    "jain_friendly": d.jain_friendly,
+                    "spice_level": d.spice_level,
+                    "allergens": d.allergens or [],
+                    "price": d.price,
+                    "prep_minutes": d.prep_minutes,
+                    "eta_minutes": d.prep_minutes + travel,
+                    "rating": d.rating,
+                    "image_url": get_dish_image_url(d.name, r.cuisine),
+                }
+            )
+            if len(picks) >= safe_limit:
+                return {"dishes": picks}
+            break
+    return {"dishes": picks}
 
 
 @app.get("/api/suggestions")
@@ -453,12 +525,126 @@ def admin_toggle_restaurant(
     return {"id": rest.id, "is_open": rest.is_open}
 
 
+@app.get("/api/admin/dishes")
+def admin_dishes(
+    query: Optional[str] = None,
+    restaurant_id: Optional[str] = None,
+    city: Optional[str] = None,
+    veg_type: Optional[str] = None,
+    jain_only: bool = False,
+    max_price: Optional[int] = None,
+    limit: int = 40,
+    offset: int = 0,
+    _admin: User = Depends(require_role("admin")),
+    db: Session = Depends(get_db),
+):
+    safe_limit = max(1, min(100, int(limit)))
+    safe_offset = max(0, int(offset))
+    q = db.query(Dish, Restaurant).join(Restaurant, Dish.restaurant_id == Restaurant.id)
+    if query:
+        term = query.strip()
+        q = q.filter(Dish.name.ilike(f"%{term}%") | Dish.id.ilike(f"%{term}%") | Restaurant.name.ilike(f"%{term}%"))
+    if restaurant_id:
+        q = q.filter(Dish.restaurant_id == restaurant_id.strip())
+    if city:
+        q = q.filter(Restaurant.city.ilike(city.strip()))
+    if veg_type:
+        q = q.filter(Dish.veg_type == veg_type.strip().lower())
+    if jain_only:
+        q = q.filter(Dish.veg_type == "veg", Dish.jain_friendly == True)
+    if max_price is not None:
+        q = q.filter(Dish.price <= max_price)
+    total = q.count()
+    rows = q.order_by(Dish.id.asc()).offset(safe_offset).limit(safe_limit).all()
+    return {
+        "total": total,
+        "dishes": [
+            {
+                "id": d.id,
+                "restaurant_id": r.id,
+                "restaurant_name": r.name,
+                "city": r.city,
+                "cuisine": r.cuisine,
+                "is_open": r.is_open,
+                "name": d.name,
+                "veg_type": d.veg_type,
+                "jain_friendly": d.jain_friendly,
+                "spice_level": d.spice_level,
+                "allergens": d.allergens or [],
+                "price": d.price,
+                "prep_minutes": d.prep_minutes,
+                "rating": d.rating,
+                "image_url": get_dish_image_url(d.name, r.cuisine),
+            }
+            for d, r in rows
+        ],
+    }
+
+
+@app.patch("/api/admin/dishes/{dish_id}")
+def admin_update_dish(
+    dish_id: str,
+    req: UpdateDishRequest,
+    _admin: User = Depends(require_role("admin")),
+    db: Session = Depends(get_db),
+):
+    dish = db.query(Dish).filter(Dish.id == dish_id).first()
+    if not dish:
+        raise HTTPException(status_code=404, detail="Dish not found")
+    if req.name is not None:
+        dish.name = req.name.strip()
+    if req.price is not None:
+        dish.price = req.price
+    if req.spice_level is not None:
+        dish.spice_level = req.spice_level
+    if req.jain_friendly is not None:
+        dish.jain_friendly = req.jain_friendly if dish.veg_type == "veg" else False
+    if req.prep_minutes is not None:
+        dish.prep_minutes = req.prep_minutes
+    db.commit()
+    db.refresh(dish)
+    rest = db.query(Restaurant).filter(Restaurant.id == dish.restaurant_id).first()
+    return {
+        "id": dish.id,
+        "restaurant_id": dish.restaurant_id,
+        "name": dish.name,
+        "price": dish.price,
+        "spice_level": dish.spice_level,
+        "jain_friendly": dish.jain_friendly,
+        "prep_minutes": dish.prep_minutes,
+        "image_url": get_dish_image_url(dish.name, rest.cuisine if rest else None),
+    }
+
+
 @app.get("/api/admin/orders")
 def admin_orders(limit: int = 50, _admin: User = Depends(require_role("admin")), db: Session = Depends(get_db)):
     rows = db.query(Order).order_by(Order.created_at.desc()).limit(max(1, min(200, limit))).all()
     return {
         "orders": [
-            {"order_id": o.id, "user_id": o.user_id, "restaurant_name": o.restaurant.name if o.restaurant else o.restaurant_id, "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg", "total_amount": o.total_amount, "status": o.status, "created_at": o.created_at.isoformat()}
+            {
+                "order_id": o.id,
+                "user_id": o.user_id,
+                "customer_name": o.user.name if o.user else o.user_id,
+                "customer_diet": o.user.preferences.diet if o.user and o.user.preferences else "veg",
+                "customer_allergens": o.user.preferences.allergens if o.user and o.user.preferences else [],
+                "restaurant_id": o.restaurant_id,
+                "restaurant_name": o.restaurant.name if o.restaurant else o.restaurant_id,
+                "restaurant_city": o.restaurant.city if o.restaurant else "",
+                "restaurant_cuisine": o.restaurant.cuisine if o.restaurant else "",
+                "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg",
+                "total_amount": o.total_amount,
+                "eta_minutes": o.eta_minutes,
+                "status": o.status,
+                "created_at": o.created_at.isoformat(),
+                "items": [
+                    {"dish_id": i.dish_id, "name": i.dish_name, "price": i.unit_price, "quantity": i.quantity}
+                    for i in o.items
+                ],
+                "events": [
+                    {"status": e.status, "note": e.note, "created_at": e.created_at.isoformat()}
+                    for e in o.events
+                ],
+            }
             for o in rows
         ]
     }

@@ -38,6 +38,8 @@ const config: Config = {
         "warning-container": "#FFEEDF",
         "on-warning-container": "#663E00",
         error: "#E05252",
+        "error-solid": "#AF2E32",
+        "on-error-solid": "#FFFFFF",
         "error-container": "#FFEDEB",
         "on-error-container": "#8D131D",
       },

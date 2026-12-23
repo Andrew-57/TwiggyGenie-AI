@@ -3,17 +3,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Send, Wrench, CheckCircle2, ShoppingCart, AlertTriangle } from "lucide-react";
-import { DashboardShell } from "@/components/DashboardShell";
+import {
+  Send,
+  CheckCircle2,
+  ShoppingBag,
+  AlertTriangle,
+  Sparkles,
+  ShieldCheck,
+  Clock,
+  RotateCcw,
+} from "lucide-react";
+import { DashboardShell, UserProfile } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
 import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
-import {
-  AnimatedNumber,
-  EASE_OUT,
-  SPRING_SNAPPY,
-  TypingDots,
-} from "@/components/MotionPrimitives";
+import { AnimatedNumber, EASE_OUT, SPRING_SNAPPY, TypingDots } from "@/components/MotionPrimitives";
 
 interface Message {
   role: "user" | "assistant";
@@ -35,7 +39,7 @@ function renderInline(text: string): React.ReactNode[] {
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
       return (
-        <code key={idx} className="px-1 py-0.5 rounded bg-white border border-border font-mono text-[11px]">
+        <code key={idx} className="px-1 py-0.5 rounded bg-surface border border-border font-mono text-[11px]">
           {part.slice(1, -1)}
         </code>
       );
@@ -78,21 +82,23 @@ function SafeMarkdown({ content }: { content: string }) {
   return <div className="space-y-0.5">{blocks}</div>;
 }
 
+const WELCOME_MSG: Message = {
+  role: "assistant",
+  content:
+    "Hello! I'm Genie, your personal Twiggy food concierge. Ask me for dishes in your budget, swap items, check allergens, or preview your order before placing.",
+};
+
 export default function GenieChatPage() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content:
-        'Hi! I am Genie, your Twiggy AI assistant. Tell me what you want to eat — e.g. "order something spicy under ₹300 in 30 mins".',
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([WELCOME_MSG]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState<any>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     apiFetch("/api/cart").then(setCart).catch(() => {});
+    apiFetch<UserProfile>("/api/auth/profile").then(setProfile).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -129,66 +135,112 @@ export default function GenieChatPage() {
     }
   };
 
+  const resetChat = () => {
+    setMessages([WELCOME_MSG]);
+  };
+
+  const hasItems = cart?.items?.length > 0;
+
   return (
-    <DashboardShell title="Genie AI Chat" subtitle="Natural-language food ordering powered by LangGraph & MCP">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-10rem)]">
+    <DashboardShell title="Genie AI Assistant" subtitle="Natural-language food ordering powered by LangGraph & MCP">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1260px] mx-auto h-[calc(100vh-9.5rem)] min-h-[540px]">
         {/* Chat Column */}
-        <div className="lg:col-span-2 bg-white border border-border rounded-2xl flex flex-col overflow-hidden shadow-sm shadow-primary/5">
-          <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <section className="lg:col-span-8 bg-surface border border-border rounded-2xl flex flex-col overflow-hidden shadow-sm">
+          {/* Status Strip */}
+          <div className="px-4 py-2.5 border-b border-border bg-background/70 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-semibold">
+                <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+                Online
+              </span>
+              {profile && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-primary-container font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-primary" />
+                  {profile.diet.toUpperCase()}
+                  {profile.allergens.length > 0 ? ` • No ${profile.allergens.join(", ")}` : ""}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={resetChat}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border bg-surface hover:bg-surface-subtle text-xs font-semibold text-primary-text transition"
+            >
+              <RotateCcw className="w-3 h-3" /> New chat
+            </button>
+          </div>
+
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto p-5 space-y-5">
             <AnimatePresence initial={false}>
               {messages.map((m, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 12, x: m.role === "user" ? 12 : -12 }}
-                  animate={{ opacity: 1, y: 0, x: 0 }}
-                  transition={{ duration: 0.28, ease: EASE_OUT }}
-                  className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, ease: EASE_OUT }}
+                  className={`flex items-start gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}
                 >
-                  {m.tool_calls && m.tool_calls.length > 0 && (
-                    <div className="mb-2 flex flex-wrap gap-1.5 max-w-xl">
-                      {m.tool_calls.map((tc, tIdx) => (
-                        <motion.details
-                          key={tIdx}
-                          initial={{ opacity: 0, scale: 0.88 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: tIdx * 0.06, ...SPRING_SNAPPY }}
-                          className="text-xs bg-background border border-border hover:border-primary/40 rounded-lg px-2.5 py-1 text-primary-text transition-colors"
-                        >
-                          <summary className="cursor-pointer flex items-center gap-1.5 font-mono">
-                            <Wrench className="w-3 h-3 text-primary" />
-                            <span>{tc.tool}</span>
-                            {tc.error ? (
-                              <span className="inline-flex items-center gap-0.5 text-error">
-                                <AlertTriangle className="w-3 h-3" /> blocked
-                              </span>
-                            ) : (
-                              <CheckCircle2 className="w-3 h-3 text-success" />
-                            )}
-                          </summary>
-                          <pre className="mt-1.5 text-[11px] text-secondary-text overflow-x-auto max-w-md font-mono">
-                            {JSON.stringify({ args: tc.args, error: tc.error }, null, 2)}
-                          </pre>
-                        </motion.details>
-                      ))}
+                  {m.role === "assistant" && (
+                    <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center shrink-0 mt-1 shadow-sm">
+                      <Sparkles className="w-4 h-4" />
                     </div>
                   )}
-                  <div
-                    className={`max-w-xl rounded-2xl px-4 py-3 text-sm ${
-                      m.role === "user"
-                        ? "bg-gradient-to-br from-primary to-secondary text-white whitespace-pre-wrap shadow-sm shadow-primary/20"
-                        : "bg-background border border-border text-primary-text"
-                    }`}
-                  >
-                    {m.role === "assistant" ? <SafeMarkdown content={m.content} /> : m.content}
-                    {m.role === "assistant" && m.model && (
-                      <div className="mt-2 pt-1.5 border-t border-border/60 text-[10px] font-mono text-secondary-text">
-                        {m.fallback_reason
-                          ? m.fallback_reason
-                          : m.model === "fallback-deterministic"
-                          ? "Mode: deterministic fallback (live LLM unavailable)"
-                          : `Model: ${m.model}`}
+
+                  <div className={`flex flex-col gap-2 max-w-[85%] sm:max-w-xl ${m.role === "user" ? "items-end" : "items-start"}`}>
+                    {m.tool_calls && m.tool_calls.length > 0 && (
+                      <div className="w-full bg-background border border-border rounded-xl p-3 space-y-2">
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="font-bold text-primary-text">Genie Actions</span>
+                          <span className="text-on-success-container font-semibold">
+                            {m.tool_calls.length} step{m.tool_calls.length === 1 ? "" : "s"}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {m.tool_calls.map((tc, tIdx) => (
+                            <details
+                              key={tIdx}
+                              className={`text-[11px] rounded-lg px-2.5 py-1 border ${
+                                tc.error
+                                  ? "bg-error-container border-error/30 text-on-error-container"
+                                  : "bg-success-container border-success/20 text-on-success-container"
+                              }`}
+                            >
+                              <summary className="cursor-pointer flex items-center gap-1.5 font-mono font-semibold">
+                                {tc.error ? (
+                                  <AlertTriangle className="w-3 h-3 shrink-0" />
+                                ) : (
+                                  <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                )}
+                                <span>{tc.tool}</span>
+                              </summary>
+                              <pre className="mt-1.5 p-2 rounded bg-surface text-[10px] text-text-muted overflow-x-auto max-w-md font-mono border border-border">
+                                {JSON.stringify({ args: tc.args, error: tc.error }, null, 2)}
+                              </pre>
+                            </details>
+                          ))}
+                        </div>
                       </div>
                     )}
+
+                    <div
+                      className={`rounded-2xl px-4 py-3 text-sm ${
+                        m.role === "user"
+                          ? "bg-primary text-on-primary rounded-br-sm whitespace-pre-wrap shadow-sm"
+                          : "bg-surface border border-border rounded-tl-sm text-primary-text shadow-sm"
+                      }`}
+                    >
+                      {m.role === "assistant" ? <SafeMarkdown content={m.content} /> : m.content}
+                      {m.role === "assistant" && m.model && (
+                        <div className="mt-2 pt-1.5 border-t border-border/60 text-[10px] font-mono text-text-muted">
+                          {m.fallback_reason
+                            ? m.fallback_reason
+                            : m.model === "fallback-deterministic"
+                            ? "Mode: deterministic fallback (live LLM unavailable)"
+                            : `Model: ${m.model}`}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -199,141 +251,161 @@ export default function GenieChatPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  className="bg-background border border-border rounded-2xl px-4 py-3 w-fit flex items-center gap-2.5"
+                  exit={{ opacity: 0 }}
+                  className="flex items-center gap-3"
                 >
-                  <TypingDots />
-                  <span className="text-xs text-secondary-text font-medium">Checking safe menus...</span>
+                  <div className="w-8 h-8 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div className="bg-background border border-border rounded-2xl px-4 py-3 flex items-center gap-2.5">
+                    <TypingDots />
+                    <span className="text-xs text-text-muted font-medium">Checking safe menus...</span>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
             <div ref={endRef} />
           </div>
 
+          {/* Suggested Prompt Pills */}
           <div className="px-4 pb-2 flex gap-2 overflow-x-auto">
             {[
               "Order something spicy under ₹300 in 30 mins",
+              "Find Jain-friendly food",
               "Something nice",
               "Yes, confirm and place order",
             ].map((q) => (
-              <motion.button
+              <button
                 key={q}
-                whileHover={{ y: -1, scale: 1.02 }}
-                whileTap={{ scale: 0.96 }}
-                transition={SPRING_SNAPPY}
+                type="button"
                 onClick={() => sendMessage(q)}
-                className="text-xs whitespace-nowrap px-3 py-1.5 rounded-full bg-background border border-border hover:border-primary hover:bg-primary-container/50 text-primary-text transition"
+                className="text-xs whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface border border-border hover:border-primary hover:bg-primary-container text-primary-text transition shrink-0"
               >
                 {q}
-              </motion.button>
+              </button>
             ))}
           </div>
 
+          {/* Composer */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendMessage();
             }}
-            className="p-4 border-t border-border flex gap-2"
+            className="p-3.5 border-t border-border bg-surface flex gap-2"
           >
             <input
               type="text"
               aria-label="Message Genie"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask Genie to find dishes, edit your cart, or place an order..."
-              className="flex-1 bg-background border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary transition"
+              placeholder="Ask Genie to swap a dish, check allergens, or confirm your order..."
+              className="flex-1 bg-background border border-border rounded-xl px-4 py-2.5 text-sm focus:bg-surface focus:outline-none focus:border-primary transition"
             />
             <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.95 }}
               transition={SPRING_SNAPPY}
               type="submit"
               disabled={loading || !input.trim()}
-              className="btn-shine px-5 py-2.5 bg-primary hover:bg-primary-hover disabled:opacity-50 text-white rounded-xl text-sm font-semibold flex items-center gap-1.5 transition"
+              className="btn-shine px-5 py-2.5 bg-primary hover:bg-primary-hover disabled:opacity-50 text-on-primary rounded-xl text-sm font-semibold flex items-center gap-1.5 shrink-0"
             >
-              <Send className="w-4 h-4" /> Send
+              <span>Send</span>
+              <Send className="w-4 h-4" />
             </motion.button>
           </form>
-        </div>
+        </section>
 
-        {/* Live Animated Cart Summary */}
-        <div className="bg-white border border-border rounded-2xl p-5 flex flex-col justify-between shadow-sm shadow-primary/5">
-          <div>
-            <div className="flex items-center justify-between mb-4">
+        {/* Right Live Cart / Order Preview Rail */}
+        <aside className="lg:col-span-4 bg-surface border border-border rounded-2xl p-5 flex flex-col justify-between shadow-sm overflow-y-auto">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-display font-bold text-base">
-                <ShoppingCart className="w-4 h-4 text-primary" />
+                <ShoppingBag className="w-4 h-4 text-primary" />
                 Live Cart
               </div>
-              {cart?.items?.length > 0 && (
-                <motion.span
-                  key={cart.items.length}
-                  initial={{ scale: 0.6 }}
-                  animate={{ scale: 1 }}
-                  transition={SPRING_SNAPPY}
-                  className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary-container text-primary"
-                >
+              {hasItems && (
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent text-on-accent tabular-nums">
                   {cart.items.reduce((acc: number, i: any) => acc + i.quantity, 0)}
-                </motion.span>
+                </span>
               )}
             </div>
-            {!cart || cart.items?.length === 0 ? (
-              <div className="text-xs text-secondary-text bg-background border border-border rounded-xl p-6 text-center">
-                Your cart is empty.
+
+            {!hasItems ? (
+              <div className="text-xs text-text-muted bg-background border border-dashed border-border-strong rounded-xl p-6 text-center space-y-1">
+                <p className="font-semibold text-primary-text">Your cart is empty</p>
+                <p>Ask Genie for safe meal suggestions to build your preview here.</p>
               </div>
             ) : (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg overflow-hidden border border-border shrink-0">
-                    <FoodImage
-                      src={getRestaurantImageUrl(null, cart.restaurant_image_url)}
-                      alt={cart.restaurant_name || "Restaurant"}
-                    />
-                  </div>
-                  <div className="text-xs font-semibold text-primary truncate">{cart.restaurant_name}</div>
+              <div className="rounded-xl border-2 border-dashed border-warning overflow-hidden">
+                <div className="bg-warning-container text-on-warning-container px-3 py-1.5 flex items-center justify-between text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> Order Preview — Not Placed
+                  </span>
                 </div>
-                <AnimatePresence initial={false}>
-                  {cart.items.map((item: any) => (
-                    <motion.div
-                      key={item.dish_id}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -12 }}
-                      transition={SPRING_SNAPPY}
-                      className="flex justify-between items-center gap-2 text-xs border-b border-border pb-2"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-9 h-9 rounded-lg overflow-hidden border border-border shrink-0 bg-surface-subtle">
-                          <FoodImage
-                            src={getDishImageUrl(item.name, item.image_url)}
-                            fallbackSrc={getRestaurantImageUrl(null, cart.restaurant_image_url)}
-                            alt={item.name}
-                          />
+                <div className="p-3.5 space-y-3 bg-surface">
+                  <div className="flex items-center gap-2.5 pb-2 border-b border-border">
+                    <div className="w-9 h-9 rounded-lg overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                      <FoodImage
+                        src={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                        alt={cart.restaurant_name || "Restaurant"}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-primary truncate">{cart.restaurant_name}</div>
+                      <div className="text-[11px] text-text-muted">{cart.eta_minutes}m ETA</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    {cart.items.map((item: any) => (
+                      <div key={item.dish_id} className="flex justify-between items-center gap-2 text-xs">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-8 h-8 rounded-lg overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                            <FoodImage
+                              src={getDishImageUrl(item.name, item.image_url)}
+                              fallbackSrc={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                              alt={item.name}
+                            />
+                          </div>
+                          <span className="truncate">
+                            {item.quantity}× {item.name}
+                          </span>
                         </div>
-                        <span className="truncate">
-                          {item.name} × {item.quantity}
-                        </span>
+                        <span className="font-mono font-semibold tabular-nums shrink-0">₹{item.subtotal}</span>
                       </div>
-                      <span className="font-semibold shrink-0">₹{item.subtotal}</span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                <div className="flex justify-between text-sm font-bold pt-1">
-                  <span>Total ({cart.eta_minutes}m ETA)</span>
-                  <AnimatedNumber value={cart.total_amount} prefix="₹" />
+                    ))}
+                  </div>
+                  <div className="flex justify-between items-center pt-2 border-t border-border text-sm font-bold">
+                    <span>Total</span>
+                    <span className="font-display text-primary tabular-nums">
+                      <AnimatedNumber value={cart.total_amount} prefix="₹" />
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
           </div>
-          <motion.div whileHover={{ y: -1, scale: 1.01 }} whileTap={{ scale: 0.97 }} transition={SPRING_SNAPPY}>
+
+          <div className="space-y-2 pt-4">
+            {hasItems && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => sendMessage(`Yes, confirm and place my order for ₹${cart.total_amount}`)}
+                className="w-full py-2.5 bg-primary hover:bg-primary-hover disabled:opacity-50 text-on-primary font-semibold rounded-xl text-xs inline-flex items-center justify-center gap-1.5"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                Confirm & Place Order (₹{cart.total_amount})
+              </button>
+            )}
             <Link
               href="/cart"
-              className="btn-shine mt-4 block w-full py-2.5 bg-accent hover:bg-accent-hover text-primary-text font-semibold rounded-xl text-xs text-center shadow-sm transition"
+              className="block w-full py-2.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-xl text-xs text-center shadow-sm transition"
             >
-              Go to Cart & Checkout
+              {hasItems ? "Edit Cart & Checkout" : "Go to Cart"}
             </Link>
-          </motion.div>
-        </div>
+          </div>
+        </aside>
       </div>
     </DashboardShell>
   );
