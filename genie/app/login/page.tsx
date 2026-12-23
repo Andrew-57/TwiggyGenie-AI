@@ -110,14 +110,22 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-background text-primary-text overflow-x-hidden">
-      {/* LEFT SIDE: BRANDING & SHOWCASE */}
+      {/* LEFT SIDE: BRANDING & CULINARY SHOWCASE */}
       <section
         aria-label="Twiggy Genie brand showcase"
         className="lg:col-span-6 relative min-h-[280px] lg:min-h-screen flex flex-col justify-between p-6 sm:p-8 lg:p-12 overflow-hidden bg-primary-text"
       >
+        <motion.img
+          initial={{ scale: 1.08, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.6 }}
+          transition={{ duration: 0.9, ease: EASE_OUT }}
+          src="/images/indian-feast.jpg"
+          alt="Freshly prepared Indian culinary feast"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-primary-hover via-primary-text to-[#2B1538]"
+          className="absolute inset-0 bg-gradient-to-t from-primary-text via-primary-text/65 to-primary/45"
         />
         <div
           aria-hidden="true"
