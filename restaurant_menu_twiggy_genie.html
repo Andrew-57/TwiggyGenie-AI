@@ -1,0 +1,1118 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED CUSTOMER SIDEBAR -->
+    <aside data-component-id="navigation-default" data-component-type="navigation" data-component-variant="sidebar" aria-label="Customer navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">AI Food Concierge</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Home</span>
+          </a>
+          <a href="../ai-genie/AiGenieAssistant.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">AI Genie</span>
+            </span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">Live</span>
+          </a>
+          <a href="../explore-restaurants/ExploreRestaurants.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore Restaurants</span>
+          </a>
+          <a href="#mini-cart-panel" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Cart</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent">
+              <span id="sidebar-cart-badge" data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm md:px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Favorites</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help and Support</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Good afternoon, Andrew!</p>
+          <button type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-border text-on-primary-container hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="text-label-md">Chennai, India</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="menu-dish-search" type="search" aria-label="Search dishes in this menu" placeholder="Search dishes in menu..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <a href="#" aria-label="Andrew&#39;s profile" class="shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVm_8N46U1pEfFRR-UTPsITJTKKMAtYkcUN4jop31VZsBajgpSN4miICO9XdtDQzg558eSI7_d0uu3LDrkv7Wa3jjwNPS0VV_Q3rLsqTrbp0lBvf9BxfrAXv2oEg8rX9AXBQ9IbT-ZWmbIR9ma_0ngQly0SOi8U5F4U5lOqgy6usBNM_PRsD8KAxr3J8QHIAHlX_aMTwNyV_oD9HOTEknGDRV5KtJ-5IIbebK2u-LnGM0DATAlA" alt="Andrew&#39;s profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container">
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1220px] w-full mx-auto">
+
+        <!-- BACK TO RESTAURANTS ACTION -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <a href="../explore-restaurants/ExploreRestaurants.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface border border-border text-primary-text hover:bg-surface-subtle hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="text-label-md">Back to restaurants</span>
+          </a>
+
+          <a href="../ai-genie/AiGenieAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent-container text-on-accent-container hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="text-label-md">Ask Genie about allergens or pairings</span>
+          </a>
+        </div>
+
+        <!-- RESTAURANT BANNER HEADER -->
+        <section aria-label="Restaurant overview" class="relative rounded-lg overflow-hidden border border-border bg-surface shadow-sm">
+          <div class="relative h-60 sm:h-64 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAxW8zCc5F1OEaU-dm57w9JlVUgLpWLfra7pHTl5vB-MD578o-17L1M0Cipi34TojJdMwCFG-FfYAXyjlcusAznBrh2l4EQ0amR6LIPF7cdOnhWb40Ljsny86EwvJQkS9z-Jim_aUE_rKRLx1eEzGqA_r7yeRn2Wm_8g2RWVsvvPPZNUfG3tqUynFvA719f0cEfTKW3CwzOc5QEiL3lzlD5jSWrE2Vr6A4-ikDI-uB1AwzcnumWz7PyZ1S" alt="Mylapore Heritage Kitchen dining spread" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-text/90 via-primary-text/45 to-transparent" aria-hidden="true"></div>
+
+            <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="text-label-md">Open Now</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-md" class="text-label-md tabular-nums">Prep: 20–25 min</span>
+                  </span>
+                  <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface text-primary-text">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Sample Menu</span>
+                  </span>
+                </div>
+
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
+                  Mylapore Heritage Kitchen (Sample)
+                </h1>
+
+                <div class="flex flex-wrap items-center gap-gutter-md text-on-primary">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">restaurant</span>
+                    <span data-design-text-token="body-md" class="text-body-md">South Indian &amp; Coastal Curries</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-md" class="text-body-md">Mylapore, Chennai</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="body-md" class="text-body-md tabular-nums">4.7 (Sample rating)</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-surface text-primary-text shadow-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">currency_rupee</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg tabular-nums">₹120 – ₹420 per dish</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU NAVIGATION TABS & FILTERS -->
+        <section aria-label="Menu categories and filters" class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Menu categories">
+              <button type="button" role="tab" aria-selected="true" data-category="all" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">All</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="starters" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Starters</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="main-course" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Main Course</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="rice-biryani" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Rice and Biryani</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="desserts" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Desserts</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="beverages" class="menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Beverages</span>
+              </button>
+            </div>
+
+            <p id="dish-count-label" data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">Showing 8 dishes</p>
+          </div>
+
+          <!-- Dietary, Allergen, Price & Spice Filters -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+            <!-- Dietary Pills -->
+            <div class="lg:col-span-5 flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted mr-1">Dietary:</span>
+              <button type="button" data-diet="vegetarian" class="diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+              </button>
+              <button type="button" data-diet="non-veg" class="diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="text-label-sm">Non-vegetarian</span>
+              </button>
+              <button type="button" data-diet="vegan" class="diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="text-label-sm">Vegan</span>
+              </button>
+              <button type="button" data-diet="jain" class="diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="text-label-sm">Jain-friendly</span>
+              </button>
+            </div>
+
+            <!-- Allergen Exclusions, Price, Spice, Reset -->
+            <div class="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-gutter-sm">
+              <select id="filter-allergen" aria-label="Exclude allergen" class="h-9 pl-gutter-md pr-8 rounded-md bg-background border border-border text-label-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="all">Allergen filter: Show all</option>
+                <option value="no-dairy">Dairy-free only</option>
+                <option value="no-nuts">Nut-free only</option>
+                <option value="no-gluten">Gluten-free only</option>
+              </select>
+
+              <select id="filter-price" aria-label="Filter by price range" class="h-9 pl-gutter-md pr-8 rounded-md bg-background border border-border text-label-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="all">Price: Any range</option>
+                <option value="under-200">Under ₹200</option>
+                <option value="200-350">₹200 – ₹350</option>
+                <option value="above-350">Above ₹350</option>
+              </select>
+
+              <select id="filter-spice" aria-label="Filter by spice level" class="h-9 pl-gutter-md pr-8 rounded-md bg-background border border-border text-label-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="all">Spice: Any level</option>
+                <option value="mild">Mild</option>
+                <option value="medium">Medium</option>
+                <option value="spicy">Spicy</option>
+              </select>
+
+              <button type="button" id="reset-menu-filters" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md text-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                <span data-design-text-token="label-md" class="text-label-md">Reset</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU DISHES + STICKY MINI-CART -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT: FOOD CARDS LIST -->
+          <section aria-label="Restaurant menu dishes" class="xl:col-span-8 flex flex-col gap-gutter-md">
+            <div id="menu-dishes-list" class="flex flex-col gap-gutter-md">
+
+              <!-- Dish 1: Starter -->
+              <article data-dish-id="medu-vada" data-dish-name="Crispy Medu Vada Platter" data-dish-price="145" data-category="starters" data-diet="vegetarian vegan jain" data-allergens="none" data-spice="mild" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQXpsm_-kManEmQHVEoq0kDAUe8PuTjpGvPic1ubIpZLcWQ1Jl2uum6ol6Jetix4qWHSrEBY20g2M1Wg-8w1sJcJFEsoxcgB6DdonX_t6A9BN48w6J2cO0t5K8jlsAvugBgxi-WXMbsKMkQ7zoVqYsebQRLqhY1oY9k21u0YRbFELqv-dnoMdkSBCWPeMiKF5r9Q6LDBUp7l-ydGa8tiDpjoUVW939sNfbE5V1-513Ul-O2GAdGh5a" alt="Crispy Medu Vada Platter with coconut chutney and sambar" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegan • Jain-Friendly</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">15 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Mild</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹145</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Crispy Medu Vada Platter</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Three golden urad-dal lentil fritters served with fresh coconut chutney and Jain-style drumstick sambar (no onion, no garlic).
+                    </p>
+                  </div>
+
+                  <!-- Clearly Visible Allergen Banner -->
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Free from dairy, nuts, soy, and gluten.</span>
+                  </div>
+
+                  <!-- Quantity Selector & Add to Cart -->
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Crispy Medu Vada Platter">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Crispy Medu Vada Platter">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 2: Main Course (Veg) -->
+              <article data-dish-id="ghee-masala-dosa" data-dish-name="Ghee Roast Masala Dosa" data-dish-price="190" data-category="main-course" data-diet="vegetarian" data-allergens="dairy" data-spice="medium" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj9oLCh6niRKcQatHNia4H9Ex9Do0Quwh5Ujcuhlf5R5P7Z_fVCVKy4YsaNkh8H7ck9Rnn9c5F0c2u8FLIs60IQi9Fkd8kDKHtm03JZ4tsXz0fKUEqR9hS0g57SAMM5deM1l3BTGpYF2LJ_XvXj9flvW6V6wkYSECFNGRJthoSrgSt8bmC09FyEMDiyv1Dz4PejrWCua6kk9MaY_wXIbopqQiMCauP1uk8-nDbGnx-4cpDAXqKk_MdyVU" alt="Ghee Roast Masala Dosa with sambar and chutneys" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">18 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Medium</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹190</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Ghee Roast Masala Dosa</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Fermented rice-lentil crepe crisped in pure cow ghee, filled with spiced potato masala and served with three chutneys.
+                    </p>
+                  </div>
+
+                  <!-- Clearly Visible Allergen Banner -->
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (cow ghee). Gluten-free &amp; nut-free.</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Ghee Roast Masala Dosa">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Ghee Roast Masala Dosa">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 3: Main Course (Non-Veg) -->
+              <article data-dish-id="chettinad-chicken" data-dish-name="Chettinad Pepper Chicken Curry" data-dish-price="365" data-category="main-course" data-diet="non-veg" data-allergens="dairy" data-spice="spicy" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA84uX-X6Rzv8xd429hA3BSEbNHVMGlIZjyr9rly-UOpsTnYLQTUyenUqUxI2oMSZCubM6Arc-I21OlXoJENhYNsvbOCru9zfeVC5mlxdcvpE3IGY0l8C7YLplHNjAPOsnD02yI7a4kDydOx2HupTrhJoXqZfC2P7k5PhW-IasBB6WWQTRAo8TztokmyaERSf_jBen-gyUBRQQYipvET_cOIweOD9VPYlbJmvme-HFo95lEqRpr4spljGH0fE0" alt="Chettinad Pepper Chicken Curry" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Non-Vegetarian</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">25 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Spicy</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹365</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Chettinad Pepper Chicken Curry</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Slow-simmered tender chicken tossed in freshly roasted Tellicherry black pepper, curry leaves, and stone-ground spices.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (ghee finish). Nut-free &amp; gluten-free.</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Chettinad Pepper Chicken Curry">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Chettinad Pepper Chicken Curry">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 4: Main Course (Paneer Bowl) -->
+              <article data-dish-id="paneer-tikka-bowl" data-dish-name="Charred Paneer &amp; Millet Bowl" data-dish-price="285" data-category="main-course" data-diet="vegetarian jain" data-allergens="dairy nuts" data-spice="medium" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZT1SRPBGAcPCznNoHrUAplc4jzE0xypQfowJoZJ3aGu4Gy1m8KgR7GX3VnY7YfJxU9C-oaMwi_bR83TS5sKqyw7MRWXGKdjTpXSodpqBkQ9psS-iw4Tz7JosDVxBRSUuXCoBbgH1X_ghY_uzq2UOKDRGOxsGDOAxNY7zkbLRMLXgbARKZjmGy8iqxozerkg7qQszZWKU1AZyfrdEcoSwVtl4kNSzA-vAlwyrk3zsKutKJfDkiS2axkc4" alt="Charred Paneer and Millet Bowl" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian • Jain-Friendly</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">20 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Medium</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹285</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Charred Paneer &amp; Millet Bowl</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Smoky tandoor paneer cubes over foxtail millet, roasted bell peppers, and cashew-tomato makhani drizzle (Jain prep).
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (paneer, cream) &amp; Tree Nuts (cashews).</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Charred Paneer and Millet Bowl">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Charred Paneer and Millet Bowl">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 5: Rice & Biryani -->
+              <article data-dish-id="veg-dum-biryani" data-dish-name="Subz Saffron Dum Biryani" data-dish-price="310" data-category="rice-biryani" data-diet="vegetarian" data-allergens="dairy nuts" data-spice="medium" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLazHzcVi9x9wILlZ7uajVocgJTnD3E66GTUicNug2PQrnosiK9vmMxe0XZe-KSl9gsy77RYPSYh8Z8ItqAfeZRUVzQskXT03P8m9xeYSRv2gHRLuuBuSs9AWRXBLut67VlqrZsivv5SFmKgI1d2ReLaTHjk09NObFwOUf-fpcdSAt8m3Y9AJa3Sc-EO5MxNZa7HmqDQs-n08n9eCia2fE28pRXQUPiu7eZ2l4VkxXzRcN2NEiFm-NqA" alt="Subz Saffron Dum Biryani in a brass handi" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">22 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Medium</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹310</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Subz Saffron Dum Biryani</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Long-grain basmati rice slow-cooked on dum with seasonal vegetables, saffron milk, roasted cashews, and mint raita.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (ghee, yogurt raita) &amp; Tree Nuts (cashews).</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Subz Saffron Dum Biryani">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Subz Saffron Dum Biryani">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 6: Rice & Biryani (Vegan) -->
+              <article data-dish-id="pepper-garlic-noodles" data-dish-name="Curry Leaf Burnt Garlic Rice" data-dish-price="230" data-category="rice-biryani" data-diet="vegetarian vegan" data-allergens="none" data-spice="spicy" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRaBUn1zNchxZPrkd7Zc8g5ltdUmkB86xpcYatxeaQOSKJsho-NWU-QL-qgsFWsdvYH_ervBRdosHfZZGiVDowZkj8-dG-uk6KCIaliBfGlzXxeh3rf3IFXFsDX5NN7NrvjwC2KX6SCVTEWvG-vIx-afnqtA0f2HHqoyvB7SmCFTU0BmdXC5lPk828a208X5zTqLWTMSkp6D2fG9qfvPcxIlgB4edVAiVjjJmrrTfg3q-_0Cp2r6ywG09d" alt="Curry Leaf Burnt Garlic Rice" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegan</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">16 min</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm">Spicy</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹230</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Curry Leaf Burnt Garlic Rice</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Wok-tossed steamed rice infused with crispy curry leaves, roasted garlic, green chilies, and cold-pressed sesame oil.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Free from dairy, nuts, and gluten.</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Curry Leaf Burnt Garlic Rice">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Curry Leaf Burnt Garlic Rice">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 7: Dessert -->
+              <article data-dish-id="cardamom-gulab-jamun" data-dish-name="Warm Cardamom Gulab Jamun" data-dish-price="140" data-category="desserts" data-diet="vegetarian jain" data-allergens="dairy gluten nuts" data-spice="mild" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSbRmNBaDN-mRNGJhOG60tv7MrJfF7Hs1jTQ-AgsPPZc-Ara9M4j31Z5Vt3mHAONBs00jVoDTPAmPPONwiwqTDa2sp3PpnSGjITHuGvXJ3fpVweMjTg_YEERpCS6Ma1dVZ-tKmY2jE6X3DV-LMxtaBrXfLfsRGkRmajsq7Vxox_O5I4IXiku2axQuOBIIv3J1wVJ6Ry8QY310w25TLzb84Gv_uFBt_BIS74PtaUuCVw5WIp4DDK7-Tb0M" alt="Warm Cardamom Gulab Jamun topped with pistachios" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian • Jain-Friendly</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">10 min</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹140</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Warm Cardamom Gulab Jamun</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Two melt-in-the-mouth khoya dumplings soaked in rose-cardamom saffron syrup and finished with toasted pistachios.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (khoya), Gluten (wheat flour), &amp; Tree Nuts (pistachios).</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Warm Cardamom Gulab Jamun">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Warm Cardamom Gulab Jamun">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Dish 8: Beverage -->
+              <article data-dish-id="madras-filter-coffee" data-dish-name="Madras Degree Filter Coffee" data-dish-price="120" data-category="beverages" data-diet="vegetarian jain" data-allergens="dairy" data-spice="mild" class="dish-card bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col sm:flex-row gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAypY097lnC7XRjOw7CnIR5Ecvzx-lA8B_b11eFgFK1MlKgw5C596j0bnt8PX0QErhfYa4bS7NAaqFgcc8eQO3PlkAEt564rzi_8FvWev0LjIUD2rX4dQukBpMgJX6Mn_gsaGvYMPH9sDxXl0kxoTC1DWng7RZVEnmBPbiwMKACveSKJ43FDirSmCFn_Bq1gwRgsLphKPVPx21yD4PJTKLKvREz76xuln5awC5Z379pbld5S-_Ck9mg7ndvxQ" alt="Madras Degree Filter Coffee in brass davara tumbler" class="w-full sm:w-44 h-44 rounded-md object-cover shrink-0">
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-wrap items-center gap-gutter-xs">
+                        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                          <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian • Jain-Friendly</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">schedule</span>
+                          <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">8 min</span>
+                        </span>
+                      </div>
+                      <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text tabular-nums">₹120</p>
+                    </div>
+
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Madras Degree Filter Coffee</h2>
+                    <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                      Freshly brewed Chikmagalur Peaberry decoction frothed with rich whole milk and served piping hot in a spill-proof flask.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Allergens: Contains Dairy (whole milk). Nut-free &amp; gluten-free.</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                    <div class="inline-flex items-center rounded-md border border-border bg-background">
+                      <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-l-md" aria-label="Decrease quantity for Madras Degree Filter Coffee">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span class="qty-val w-9 text-center font-body text-label-lg text-primary-text tabular-nums" data-design-text-token="label-lg">1</span>
+                      <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle rounded-r-md" aria-label="Increase quantity for Madras Degree Filter Coffee">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-accent hover:bg-accent-hover text-on-accent transition-colors duration-state-change shadow-sm">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                      <span data-design-text-token="label-lg" class="text-label-lg">Add to cart</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- EMPTY FILTER STATE -->
+            <div id="menu-empty-state" hidden class="bg-surface border border-border rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-surface-subtle text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">no_meals</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">No dishes match these filters</h2>
+                <p data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">
+                  Try clearing one of your dietary, allergen, or spice filters to see more dishes from Mylapore Heritage Kitchen.
+                </p>
+              </div>
+              <button type="button" id="empty-reset-btn" class="inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Show all menu items</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- RIGHT: STICKY MINI-CART PANEL -->
+          <aside id="mini-cart-panel" aria-label="Mini cart summary" class="xl:col-span-4 xl:sticky xl:top-24 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+                </div>
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Your Cart</h2>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Mylapore Heritage Kitchen</p>
+                </div>
+              </div>
+              <span id="cart-item-count-pill" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span data-design-text-token="label-md" class="text-label-md tabular-nums">2 items</span>
+              </span>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="mini-cart-items" class="flex flex-col gap-gutter-sm max-h-[340px] overflow-y-auto pr-1">
+              <!-- Populated by script -->
+            </div>
+
+            <!-- Empty Cart Fallback -->
+            <div id="mini-cart-empty" hidden class="py-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[32px] text-text-muted" aria-hidden="true">shopping_basket</span>
+              <p data-design-text-token="body-md" class="text-body-md text-text-muted">Your cart is empty. Add a dish from the menu to get started.</p>
+            </div>
+
+            <!-- Genie Note -->
+            <div class="flex items-start gap-gutter-sm p-gutter-sm rounded-md bg-surface-subtle border border-border">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+              <p data-design-text-token="body-sm" class="text-body-sm text-primary-text">
+                Estimated prep &amp; delivery to Mylapore, Chennai: <strong class="font-semibold tabular-nums">25–30 min</strong>.
+              </p>
+            </div>
+
+            <!-- Totals -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border">
+              <div class="flex items-center justify-between text-text-muted">
+                <span data-design-text-token="body-md" class="text-body-md">Subtotal</span>
+                <span id="cart-subtotal" data-design-text-token="body-md" class="text-body-md text-primary-text tabular-nums">₹335</span>
+              </div>
+              <div class="flex items-center justify-between text-text-muted">
+                <span data-design-text-token="body-md" class="text-body-md">Packaging &amp; Delivery</span>
+                <span id="cart-fees" data-design-text-token="body-md" class="text-body-md text-primary-text tabular-nums">₹60</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Total</span>
+                <span id="cart-total" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary tabular-nums">₹395</span>
+              </div>
+            </div>
+
+            <!-- View Cart Button -->
+            <a href="../ai-genie/AiGenieAssistant.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary hover:bg-primary-hover text-on-primary transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart_checkout</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">View cart</span>
+            </a>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dishes = Array.from(document.querySelectorAll('.dish-card'));
+      const tabs = Array.from(document.querySelectorAll('.menu-tab'));
+      const dietPills = Array.from(document.querySelectorAll('.diet-pill'));
+      const searchInput = document.getElementById('menu-dish-search');
+      const allergenSelect = document.getElementById('filter-allergen');
+      const priceSelect = document.getElementById('filter-price');
+      const spiceSelect = document.getElementById('filter-spice');
+      const resetBtn = document.getElementById('reset-menu-filters');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const emptyState = document.getElementById('menu-empty-state');
+      const countLabel = document.getElementById('dish-count-label');
+
+      let activeCategory = 'all';
+      const activeDiets = new Set();
+
+      // Cart state pre-seeded with 2 items matching sidebar badge
+      const cart = new Map([
+        ['medu-vada', { id: 'medu-vada', name: 'Crispy Medu Vada Platter', price: 145, qty: 1 }],
+        ['ghee-masala-dosa', { id: 'ghee-masala-dosa', name: 'Ghee Roast Masala Dosa', price: 190, qty: 1 }]
+      ]);
+
+      const cartItemsEl = document.getElementById('mini-cart-items');
+      const cartEmptyEl = document.getElementById('mini-cart-empty');
+      const cartCountPill = document.getElementById('cart-item-count-pill').querySelector('span');
+      const sidebarCartBadge = document.getElementById('sidebar-cart-badge');
+      const cartSubtotalEl = document.getElementById('cart-subtotal');
+      const cartFeesEl = document.getElementById('cart-fees');
+      const cartTotalEl = document.getElementById('cart-total');
+
+      function renderCart() {
+        cartItemsEl.innerHTML = '';
+        let totalQty = 0;
+        let subtotal = 0;
+
+        cart.forEach(function (item) {
+          totalQty += item.qty;
+          subtotal += item.price * item.qty;
+
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-background border border-border';
+          row.innerHTML =
+            '<div class="min-w-0 flex-1">' +
+              '<p data-design-text-token="label-lg" class="text-label-lg text-primary-text truncate">' + item.name + '</p>' +
+              '<p data-design-text-token="label-sm" class="text-label-sm text-text-muted tabular-nums">₹' + item.price + ' each</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0">' +
+              '<div class="inline-flex items-center rounded-md border border-border bg-surface">' +
+                '<button type="button" class="cart-dec w-7 h-7 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle" data-id="' + item.id + '" aria-label="Decrease ' + item.name + '">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>' +
+                '</button>' +
+                '<span class="w-6 text-center text-label-md text-primary-text tabular-nums">' + item.qty + '</span>' +
+                '<button type="button" class="cart-inc w-7 h-7 inline-flex items-center justify-center text-primary-text hover:bg-surface-subtle" data-id="' + item.id + '" aria-label="Increase ' + item.name + '">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>' +
+                '</button>' +
+              '</div>' +
+              '<span class="w-12 text-right font-body text-label-md text-primary-text tabular-nums">₹' + (item.price * item.qty) + '</span>' +
+            '</div>';
+          cartItemsEl.appendChild(row);
+        });
+
+        const fees = totalQty > 0 ? 60 : 0;
+        cartEmptyEl.hidden = totalQty > 0;
+        cartItemsEl.hidden = totalQty === 0;
+        cartCountPill.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+        sidebarCartBadge.textContent = String(totalQty);
+        cartSubtotalEl.textContent = '₹' + subtotal;
+        cartFeesEl.textContent = '₹' + fees;
+        cartTotalEl.textContent = '₹' + (subtotal + fees);
+
+        cartItemsEl.querySelectorAll('.cart-inc').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = cart.get(btn.dataset.id);
+            if (item) { item.qty += 1; renderCart(); }
+          });
+        });
+        cartItemsEl.querySelectorAll('.cart-dec').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = cart.get(btn.dataset.id);
+            if (item) {
+              item.qty -= 1;
+              if (item.qty <= 0) cart.delete(btn.dataset.id);
+              renderCart();
+            }
+          });
+        });
+      }
+
+      // Card quantity selectors and Add to Cart buttons
+      dishes.forEach(function (card) {
+        const decBtn = card.querySelector('.qty-dec');
+        const incBtn = card.querySelector('.qty-inc');
+        const valEl = card.querySelector('.qty-val');
+        const addBtn = card.querySelector('.add-to-cart-btn');
+        let qty = 1;
+
+        decBtn.addEventListener('click', function () {
+          if (qty > 1) {
+            qty -= 1;
+            valEl.textContent = String(qty);
+          }
+        });
+
+        incBtn.addEventListener('click', function () {
+          qty += 1;
+          valEl.textContent = String(qty);
+        });
+
+        addBtn.addEventListener('click', function () {
+          const id = card.dataset.dishId;
+          const name = card.dataset.dishName;
+          const price = Number(card.dataset.dishPrice);
+          const existing = cart.get(id);
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            cart.set(id, { id: id, name: name, price: price, qty: qty });
+          }
+          renderCart();
+
+          const labelSpan = addBtn.querySelector('span[data-design-text-token]');
+          const prevText = labelSpan.textContent;
+          labelSpan.textContent = 'Added to cart';
+          setTimeout(function () { labelSpan.textContent = prevText; }, 1200);
+        });
+      });
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const allergen = allergenSelect.value;
+        const priceRange = priceSelect.value;
+        const spice = spiceSelect.value;
+        let visibleCount = 0;
+
+        dishes.forEach(function (card) {
+          const cat = card.dataset.category;
+          const diets = (card.dataset.diet || '').split(' ');
+          const allergens = (card.dataset.allergens || '').split(' ');
+          const price = Number(card.dataset.dishPrice);
+          const dishSpice = card.dataset.spice;
+          const text = card.textContent.toLowerCase();
+
+          let show = true;
+          if (activeCategory !== 'all' && cat !== activeCategory) show = false;
+          if (query && !text.includes(query)) show = false;
+          activeDiets.forEach(function (d) {
+            if (!diets.includes(d)) show = false;
+          });
+          if (allergen === 'no-dairy' && allergens.includes('dairy')) show = false;
+          if (allergen === 'no-nuts' && allergens.includes('nuts')) show = false;
+          if (allergen === 'no-gluten' && allergens.includes('gluten')) show = false;
+          if (priceRange === 'under-200' && price >= 200) show = false;
+          if (priceRange === '200-350' && (price < 200 || price > 350)) show = false;
+          if (priceRange === 'above-350' && price <= 350) show = false;
+          if (spice !== 'all' && dishSpice !== spice) show = false;
+
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+        countLabel.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' dish' : ' dishes');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCategory = tab.dataset.category;
+          tabs.forEach(function (t) {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            t.className = isActive
+              ? 'menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary transition-colors duration-state-change'
+              : 'menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change';
+          });
+          applyFilters();
+        });
+      });
+
+      dietPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const diet = pill.dataset.diet;
+          if (activeDiets.has(diet)) {
+            activeDiets.delete(diet);
+            pill.className = 'diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change';
+          } else {
+            activeDiets.add(diet);
+            pill.className = 'diet-pill px-gutter-sm py-1 rounded-full border border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change';
+          }
+          applyFilters();
+        });
+      });
+
+      function resetAll() {
+        activeCategory = 'all';
+        activeDiets.clear();
+        searchInput.value = '';
+        allergenSelect.value = 'all';
+        priceSelect.value = 'all';
+        spiceSelect.value = 'all';
+        tabs.forEach(function (t, idx) {
+          const isFirst = idx === 0;
+          t.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+          t.className = isFirst
+            ? 'menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary transition-colors duration-state-change'
+            : 'menu-tab inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle transition-colors duration-state-change';
+        });
+        dietPills.forEach(function (p) {
+          p.className = 'diet-pill px-gutter-sm py-1 rounded-full border border-border bg-background text-primary-text hover:border-primary transition-colors duration-state-change';
+        });
+        applyFilters();
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      allergenSelect.addEventListener('change', applyFilters);
+      priceSelect.addEventListener('change', applyFilters);
+      spiceSelect.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

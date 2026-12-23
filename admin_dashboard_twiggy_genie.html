@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN LEFT SIDEBAR -->
+    <aside data-component-id="navigation-admin" data-component-type="navigation" data-component-variant="sidebar" aria-label="Admin navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-accent-text font-semibold">Admin Console</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Restaurants</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Menu Management</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Orders</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container">
+              <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">18</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Customers</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Safety and Compliance</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">AI Configuration</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">System Logs</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Customer App</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Admin Dashboard</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-warning-container text-on-warning-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Sample Operational Data</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search orders, restaurants, or logs" placeholder="Search orders, restaurants, or logs..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">PN</div>
+            <div class="hidden md:block">
+              <p data-design-text-token="label-md" class="text-label-md text-primary-text leading-tight">Priya Nair</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Platform Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN OVERVIEW -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1220px] w-full mx-auto">
+
+        <!-- 1. STATISTICS CARDS (6 metrics) -->
+        <section aria-label="Platform statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Total Restaurants</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">42</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample snapshot</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Total Dishes</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">648</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample catalog count</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant_menu</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Total Customers</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">1,284</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample registered users</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Total Orders</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">3,910</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample cumulative orders</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-surface-subtle text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Active Orders</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">18</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-accent-text font-semibold">Sample live queue</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">skillet</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="text-label-md text-text-muted">Cancelled Orders</p>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">74</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample cancelled count</p>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cancel</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2. SYSTEM STATUS -->
+        <section aria-label="System health status" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">System Status</h2>
+            <span class="px-gutter-md py-0.5 rounded-full bg-success-container text-on-success-container">
+              <span data-design-text-token="label-sm" class="text-label-sm">All services operational (Sample)</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-background border border-border flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">dns</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">Backend health</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted tabular-nums">API v2.4 • 42 ms</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="text-label-sm">Healthy</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-background border border-border flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">database</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">Database health</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted tabular-nums">Primary • 14 ms</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="text-label-sm">Healthy</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-background border border-border flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">hub</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">MCP server health</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">8 tools registered</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="text-label-sm">Connected</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-background border border-border flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">smart_toy</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">AI agent health</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Genie Orchestrator</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="text-label-sm">Active</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ANALYTICS ROW 1: Orders Over Time + Order Status Distribution -->
+        <section aria-label="Order analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Orders Over Time Line Chart -->
+          <div class="lg:col-span-7 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Orders Over Time</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample 7-day order volume across all cities</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                <span data-design-text-token="label-sm" class="text-label-sm">Sample data</span>
+              </span>
+            </div>
+
+            <div class="w-full">
+              <svg viewBox="0 0 560 180" class="w-full h-44" role="img" aria-label="Sample 7-day orders line chart">
+                <line x1="30" y1="30" x2="540" y2="30" stroke="#EAE8EF" stroke-width="1"></line>
+                <line x1="30" y1="75" x2="540" y2="75" stroke="#EAE8EF" stroke-width="1"></line>
+                <line x1="30" y1="120" x2="540" y2="120" stroke="#EAE8EF" stroke-width="1"></line>
+                <line x1="30" y1="155" x2="540" y2="155" stroke="#EAE8EF" stroke-width="1"></line>
+
+                <polyline fill="none" stroke="#6A1B9A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="45,118 125,96 205,105 285,68 365,54 445,42 525,58"></polyline>
+
+                <circle cx="45" cy="118" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="125" cy="96" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="205" cy="105" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="285" cy="68" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="365" cy="54" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="445" cy="42" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                <circle cx="525" cy="58" r="4.5" fill="#FF8A3D" stroke="#FFFFFF" stroke-width="2"></circle>
+
+                <text x="45" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Mon</text>
+                <text x="125" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Tue</text>
+                <text x="205" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Wed</text>
+                <text x="285" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Thu</text>
+                <text x="365" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Fri</text>
+                <text x="445" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Sat</text>
+                <text x="525" y="174" text-anchor="middle" fill="#777482" font-size="11" font-family="Inter, sans-serif">Sun</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Order Status Distribution -->
+          <div class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Order Status Distribution</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample breakdown of current order states</p>
+            </div>
+
+            <div class="w-full h-4 rounded-full overflow-hidden flex border border-border">
+              <div class="bg-success h-full" style="width: 78%;" title="Completed 78%"></div>
+              <div class="bg-accent h-full" style="width: 12%;" title="Preparing 12%"></div>
+              <div class="bg-primary h-full" style="width: 6%;" title="Accepted 6%"></div>
+              <div class="bg-error h-full" style="width: 4%;" title="Cancelled 4%"></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="body-md" class="text-body-md text-primary-text">Completed</span></span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-primary-text tabular-nums">78% (Sample)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-accent" aria-hidden="true"></span><span data-design-text-token="body-md" class="text-body-md text-primary-text">Preparing</span></span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-primary-text tabular-nums">12% (Sample)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span><span data-design-text-token="body-md" class="text-body-md text-primary-text">Order accepted</span></span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-primary-text tabular-nums">6% (Sample)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-error" aria-hidden="true"></span><span data-design-text-token="body-md" class="text-body-md text-primary-text">Cancelled</span></span>
+                <span data-design-text-token="label-lg" class="text-label-lg text-primary-text tabular-nums">4% (Sample)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ANALYTICS ROW 2: City Distribution + Popular Dishes + Dietary Distribution -->
+        <section aria-label="Catalog and preference distributions" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <!-- Restaurant Distribution by City -->
+          <div class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Restaurants by City</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Chennai</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">18 (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-primary rounded-full" style="width: 43%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Bengaluru</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">11 (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-secondary rounded-full" style="width: 26%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Hyderabad</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">8 (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-accent rounded-full" style="width: 19%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Mumbai</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">5 (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-primary rounded-full" style="width: 12%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Dishes -->
+          <div class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Popular Dishes (Sample)</h2>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between py-1 border-b border-border">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Ghee Roast Masala Dosa</span>
+                <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">412 orders</span>
+              </li>
+              <li class="flex items-center justify-between py-1 border-b border-border">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Subz Saffron Dum Biryani</span>
+                <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">356 orders</span>
+              </li>
+              <li class="flex items-center justify-between py-1 border-b border-border">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Crispy Medu Vada Platter</span>
+                <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">298 orders</span>
+              </li>
+              <li class="flex items-center justify-between py-1">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Veg Hakka Noodles</span>
+                <span data-design-text-token="label-md" class="text-label-md text-primary tabular-nums">245 orders</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dietary Preference Distribution -->
+          <div class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Dietary Preferences</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Vegetarian</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">52% (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-success rounded-full" style="width: 52%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Non-Vegetarian</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">31% (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-accent rounded-full" style="width: 31%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Vegan</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">10% (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-primary rounded-full" style="width: 10%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="text-label-md text-primary-text">Jain-Friendly</span><span data-design-text-token="label-md" class="text-label-md text-text-muted tabular-nums">7% (Sample)</span></div>
+                <div class="w-full h-2 rounded-full bg-background border border-border"><div class="h-full bg-secondary rounded-full" style="width: 7%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RECENT ORDERS TABLE + RECENT ACTIVITY -->
+        <section aria-label="Recent orders and activity" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Recent Orders Table -->
+          <div class="xl:col-span-8 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Recent Orders (Sample)</h2>
+              <a href="#" class="text-label-md text-primary hover:underline">View all orders</a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border text-text-muted">
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Order ID</th>
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Customer</th>
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Restaurant</th>
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Amount</th>
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Status</th>
+                    <th class="py-gutter-sm pr-gutter-md text-label-sm font-semibold">Date</th>
+                    <th class="py-gutter-sm text-label-sm font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-primary">#TG-4821</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-primary-text">Andrew Thomas</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-text-muted">Mylapore Heritage Kitchen</td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-md text-primary-text tabular-nums">₹395</td>
+                    <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container text-label-sm">Preparing</span></td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-sm text-text-muted tabular-nums">22 Dec, 2:18 PM</td>
+                    <td class="py-gutter-sm text-right"><button type="button" class="text-label-sm text-primary hover:underline">Inspect</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-primary">#TG-4819</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-primary-text">Kavya Iyer</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-text-muted">Wok &amp; Spice Bistro</td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-md text-primary-text tabular-nums">₹475</td>
+                    <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm">Accepted</span></td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-sm text-text-muted tabular-nums">22 Dec, 2:24 PM</td>
+                    <td class="py-gutter-sm text-right"><button type="button" class="text-label-sm text-primary hover:underline">Inspect</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-primary">#TG-4792</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-primary-text">Rohan Menon</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-text-muted">Coastal Curry House</td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-md text-primary-text tabular-nums">₹510</td>
+                    <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Completed</span></td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-sm text-text-muted tabular-nums">19 Dec, 8:05 PM</td>
+                    <td class="py-gutter-sm text-right"><button type="button" class="text-label-sm text-primary hover:underline">Inspect</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-primary">#TG-4760</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-primary-text">Meera Krishnan</td>
+                    <td class="py-gutter-sm pr-gutter-md text-body-sm text-text-muted">Mylapore Heritage Kitchen</td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-md text-primary-text tabular-nums">₹285</td>
+                    <td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm">Cancelled</span></td>
+                    <td class="py-gutter-sm pr-gutter-md text-label-sm text-text-muted tabular-nums">15 Dec, 1:10 PM</td>
+                    <td class="py-gutter-sm text-right"><button type="button" class="text-label-sm text-primary hover:underline">Inspect</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="xl:col-span-4 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Recent Activity</h2>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-primary-text">Allergen tags verified for 4 dishes</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Priya Nair • 12 min ago</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-primary-text">MCP tool schema check passed</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">System Event • 35 min ago</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="text-label-md text-primary-text">Coastal Curry House menu synced</p>
+                  <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Partner Sync • 1 hr ago</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

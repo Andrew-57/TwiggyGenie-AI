@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside data-component-id="navigation-default" data-component-type="navigation" data-component-variant="sidebar" aria-label="Customer navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">AI Food Concierge</p>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Home</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">AI Genie</span>
+            </span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">Live</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore Restaurants</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Cart</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent">
+              <span data-design-text-token="label-sm" class="text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Favorites</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility Links -->
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help and Support</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Good afternoon, Andrew!</h1>
+          </div>
+
+          <!-- Location Selector -->
+          <button type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-border text-on-primary-container hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="text-label-md">Chennai, India</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Search + Notifications + Profile -->
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search restaurants or dishes" placeholder="Search restaurants or dishes..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <a href="#" aria-label="Andrew&#39;s profile" class="shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVm_8N46U1pEfFRR-UTPsITJTKKMAtYkcUN4jop31VZsBajgpSN4miICO9XdtDQzg558eSI7_d0uu3LDrkv7Wa3jjwNPS0VV_Q3rLsqTrbp0lBvf9BxfrAXv2oEg8rX9AXBQ9IbT-ZWmbIR9ma_0ngQly0SOi8U5F4U5lOqgy6usBNM_PRsD8KAxr3J8QHIAHlX_aMTwNyV_oD9HOTEknGDRV5KtJ-5IIbebK2u-LnGM0DATAlA" alt="Andrew&#39;s profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container">
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-section max-w-[1180px] w-full mx-auto pb-24">
+
+        <!-- HERO SECTION -->
+        <section aria-label="Genie AI Meal Discovery" class="bg-surface border border-border rounded-xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-6 p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+            <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="text-label-md">Powered by Twiggy Genie</span>
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">Craving something delicious?</h2>
+            <p data-design-text-token="body-lg" class="text-body-lg text-text-muted text-pretty max-w-prose">Let Genie find the perfect meal for you.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded-md bg-primary text-on-primary hover:bg-primary-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Start with Genie</span>
+              </button>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Instant matches in Chennai · 20–30 min</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 min-h-[260px] lg:min-h-[340px] relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlHp46tYXdY4l9Gk3LxyAVwDbOlhzHM9QDu0vMnjIOyFFc6ZsEkODZdA00_6gJfE84avxrO7DAQF6yaXylkO6lTRm9VZaBFEEliI35Yx7f4iPyAT3oAe1wg_wmZ_nJDU-chyTKaWROYE31N4e92xSQWg3QKjC0xGH4H59EAMbo_Ga1AnTfvD-CJDzTYwk3RnEfVR2LhcujaZiplY8ia8bBEI6SGet-UXbSgigchkH3dRv7" alt="Freshly prepared gourmet Indian biryani, crispy dosa, and herb bowls" class="w-full h-full object-cover">
+          </div>
+        </section>
+
+        <!-- QUICK CATEGORIES -->
+        <section aria-labelledby="categories-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="categories-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Quick categories</h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Tap a craving to filter</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-md">
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-surface text-primary inline-flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Vegetarian</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">kebab_dining</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Non-Vegetarian</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Vegan</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Jain</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">South Indian</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dinner_dining</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">North Indian</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ramen_dining</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Chinese</span>
+            </button>
+
+            <button type="button" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-border hover:border-border-strong hover:bg-surface-hover text-primary-text transition-colors duration-state-change">
+              <span class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fastfood</span>
+              </span>
+              <span data-design-text-token="label-md" class="text-label-md text-center">Fast Food</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- AI RECOMMENDATIONS: RECOMMENDED FOR YOU -->
+        <section aria-labelledby="ai-recs-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div>
+                <h2 id="ai-recs-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Recommended for you</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Genie picks tailored to your Chennai neighborhood</p>
+              </div>
+            </div>
+            <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover">
+              <span data-design-text-token="label-lg" class="text-label-lg">Ask Genie for more</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj9oLCh6niRKcQatHNia4H9Ex9Do0Quwh5Ujcuhlf5R5P7Z_fVCVKy4YsaNkh8H7ck9Rnn9c5F0c2u8FLIs60IQi9Fkd8kDKHtm03JZ4tsXz0fKUEqR9hS0g57SAMM5deM1l3BTGpYF2LJ_XvXj9flvW6V6wkYSECFNGRJthoSrgSt8bmC09FyEMDiyv1Dz4PejrWCua6kk9MaY_wXIbopqQiMCauP1uk8-nDbGnx-4cpDAXqKk_MdyVU" alt="Crispy Ghee Masala Dosa with chutneys" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Ghee Roast Masala Dosa</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Mylapore Tiffin · South Indian</p>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span class="flex items-center gap-gutter-xs text-text-muted">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm">18–22 min</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-subtle text-on-primary-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.8 (Sample)</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-md py-gutter-sm border-t border-border flex items-center justify-between">
+                <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹180.00</span>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZT1SRPBGAcPCznNoHrUAplc4jzE0xypQfowJoZJ3aGu4Gy1m8KgR7GX3VnY7YfJxU9C-oaMwi_bR83TS5sKqyw7MRWXGKdjTpXSodpqBkQ9psS-iw4Tz7JosDVxBRSUuXCoBbgH1X_ghY_uzq2UOKDRGOxsGDOAxNY7zkbLRMLXgbARKZjmGy8iqxozerkg7qQszZWKU1AZyfrdEcoSwVtl4kNSzA-vAlwyrk3zsKutKJfDkiS2axkc4" alt="Charred Paneer Tikka Rice Bowl" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Charred Paneer Tikka Bowl</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Tandoor Craft · North Indian</p>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span class="flex items-center gap-gutter-xs text-text-muted">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm">25–30 min</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-subtle text-on-primary-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.7 (Sample)</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-md py-gutter-sm border-t border-border flex items-center justify-between">
+                <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹295.00</span>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRaBUn1zNchxZPrkd7Zc8g5ltdUmkB86xpcYatxeaQOSKJsho-NWU-QL-qgsFWsdvYH_ervBRdosHfZZGiVDowZkj8-dG-uk6KCIaliBfGlzXxeh3rf3IFXFsDX5NN7NrvjwC2KX6SCVTEWvG-vIx-afnqtA0f2HHqoyvB7SmCFTU0BmdXC5lPk828a208X5zTqLWTMSkp6D2fG9qfvPcxIlgB4edVAiVjjJmrrTfg3q-_0Cp2r6ywG09d" alt="Chili Garlic Hakka Noodles" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Vegan</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Chili Garlic Hakka Noodles</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Bamboo Wok · Chinese</p>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span class="flex items-center gap-gutter-xs text-text-muted">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm">20–25 min</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-subtle text-on-primary-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.6 (Sample)</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-md py-gutter-sm border-t border-border flex items-center justify-between">
+                <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹240.00</span>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA84uX-X6Rzv8xd429hA3BSEbNHVMGlIZjyr9rly-UOpsTnYLQTUyenUqUxI2oMSZCubM6Arc-I21OlXoJENhYNsvbOCru9zfeVC5mlxdcvpE3IGY0l8C7YLplHNjAPOsnD02yI7a4kDydOx2HupTrhJoXqZfC2P7k5PhW-IasBB6WWQTRAo8TztokmyaERSf_jBen-gyUBRQQYipvET_cOIweOD9VPYlbJmvme-HFo95lEqRpr4spljGH0fE0" alt="Classic Butter Chicken with Garlic Naan" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Non-Vegetarian</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Butter Chicken &amp; Naan</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Copper Handi · North Indian</p>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span class="flex items-center gap-gutter-xs text-text-muted">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="body-sm" class="text-body-sm">25–35 min</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-subtle text-on-primary-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.9 (Sample)</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-md py-gutter-sm border-t border-border flex items-center justify-between">
+                <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹340.00</span>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- POPULAR RESTAURANTS -->
+        <section aria-labelledby="popular-restaurants-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="popular-restaurants-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Popular restaurants in Chennai</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample partner kitchens with fast Genie-tracked delivery</p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover">
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore all</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Restaurant 1 -->
+            <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAxW8zCc5F1OEaU-dm57w9JlVUgLpWLfra7pHTl5vB-MD578o-17L1M0Cipi34TojJdMwCFG-FfYAXyjlcusAznBrh2l4EQ0amR6LIPF7cdOnhWb40Ljsny86EwvJQkS9z-Jim_aUE_rKRLx1eEzGqA_r7yeRn2Wm_8g2RWVsvvPPZNUfG3tqUynFvA719f0cEfTKW3CwzOc5QEiL3lzlD5jSWrE2Vr6A4-ikDI-uB1AwzcnumWz7PyZ1S" alt="South Indian idli, vada, and filter coffee spread" class="w-full h-full object-cover">
+                  <span class="absolute bottom-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-surface text-primary-text border border-border">
+                    <span data-design-text-token="label-sm" class="text-label-sm">15–25 min</span>
+                  </span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="text-title-lg text-primary-text">Sample Kitchen: Mylapore Tiffin</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.8 (Sample)</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">South Indian · Vegetarian &amp; Jain options · ₹200 for two</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Restaurant 2 -->
+            <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJzBUbQoJTrX5WQ5Vj2rWpyeWJxtwsrOoCrjwhRQDWuUukgQSesv-MTWfyPlC-w8kwPNru0pRBmCzqFFw-UTk9Owmpa8rKsENCf_NgSLt81qbO-OG-0ru8SgWuVf1wbvTJV-WTcSnJkMD_feye2OKNQOtk8EW7Jp3A-aXRooMhZGHRQYy8_jXIaj3Ak5lz4APwlNEotNMnSKZJaVde_k1eYbHi31mkekmmc1dxvtS92I27bi2IFT_HFJj5" alt="Coastal Indian curry and appam spread" class="w-full h-full object-cover">
+                  <span class="absolute bottom-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-surface text-primary-text border border-border">
+                    <span data-design-text-token="label-sm" class="text-label-sm">25–35 min</span>
+                  </span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="text-title-lg text-primary-text">Sample Bistro: Coastal Curry</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.7 (Sample)</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted text-balance">Coastal · Seafood &amp; Appam · ₹550 for two</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Restaurant 3 -->
+            <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 bg-surface-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrgfA8z_vADT-6JvHJuVQ9zudZq_SfwcKmDESvvd2TPqJC-_pM0nOcSvYXaM2j0adSvgefoEIDRD-S3qrMQp7hur6TifiWLwGWb1p89-5o9lm6Eedta1DJgfonqMS6nDsRwkW-qVPrkDfHZnJJ0Yk6lnUrboxXl-lM1tW8lsks7hdNNM1T4i_wvgnPcR_8rikjAHoODeSdf0oOungoHzzUZjkPMxo1Xd8sSuKpqAJxDVgBUDAHtl0FQw" alt="Modern Asian dim sum and noodle spread" class="w-full h-full object-cover">
+                  <span class="absolute bottom-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-surface text-primary-text border border-border">
+                    <span data-design-text-token="label-sm" class="text-label-sm">20–30 min</span>
+                  </span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="text-title-lg text-primary-text">Sample Kitchen: Bamboo Wok</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.6 (Sample)</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted text-balance">Chinese · Dim Sum &amp; Bowls · ₹450 for two</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- BUDGET-FRIENDLY & RECENT ORDERS SPLIT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- BUDGET-FRIENDLY SECTION -->
+          <section aria-labelledby="budget-heading" class="lg:col-span-7 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="budget-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Budget-friendly picks</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Great meals matched to your price range</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Under ₹199</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm">₹200–₹349</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-background border border-border text-primary-text hover:bg-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm">₹350–₹499</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col divide-y divide-border">
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj9oLCh6niRKcQatHNia4H9Ex9Do0Quwh5Ujcuhlf5R5P7Z_fVCVKy4YsaNkh8H7ck9Rnn9c5F0c2u8FLIs60IQi9Fkd8kDKHtm03JZ4tsXz0fKUEqR9hS0g57SAMM5deM1l3BTGpYF2LJ_XvXj9flvW6V6wkYSECFNGRJthoSrgSt8bmC09FyEMDiyv1Dz4PejrWCua6kk9MaY_wXIbopqQiMCauP1uk8-nDbGnx-4cpDAXqKk_MdyVU" alt="Mini Idli Sambar Bowl" class="w-16 h-16 rounded-md object-cover shrink-0">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Mini Idli &amp; Sambar Combo</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Mylapore Tiffin · Vegetarian · 15 min</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-md shrink-0">
+                  <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹149.00</span>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-accent text-on-accent hover:bg-accent-hover transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md" class="text-label-md">Add</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRaBUn1zNchxZPrkd7Zc8g5ltdUmkB86xpcYatxeaQOSKJsho-NWU-QL-qgsFWsdvYH_ervBRdosHfZZGiVDowZkj8-dG-uk6KCIaliBfGlzXxeh3rf3IFXFsDX5NN7NrvjwC2KX6SCVTEWvG-vIx-afnqtA0f2HHqoyvB7SmCFTU0BmdXC5lPk828a208X5zTqLWTMSkp6D2fG9qfvPcxIlgB4edVAiVjjJmrrTfg3q-_0Cp2r6ywG09d" alt="Veg Schezwan Fried Rice Half" class="w-16 h-16 rounded-md object-cover shrink-0">
+                  <div class="min-w-0">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Veg Schezwan Noodle Bowl</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample Kitchen: Bamboo Wok · Vegan · 20 min</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-md shrink-0">
+                  <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹185.00</span>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-accent text-on-accent hover:bg-accent-hover transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md" class="text-label-md">Add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RECENT ORDERS -->
+          <section aria-labelledby="recent-orders-heading" class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="recent-orders-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Recent orders</h2>
+              <a href="#" data-design-text-token="label-md" class="text-label-md text-primary hover:text-primary-hover">View all</a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <article class="p-gutter-md rounded-md bg-background border border-border flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted">Sample #TG-4092 · Yesterday</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Delivered</span>
+                  </span>
+                </div>
+                <p data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Mylapore Tiffin</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">2× Ghee Roast Masala Dosa, 1× Filter Coffee</p>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹420.00</span>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                    <span data-design-text-token="label-md" class="text-label-md">Reorder</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="p-gutter-md rounded-md bg-background border border-border flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted">Sample #TG-4068 · 3 days ago</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Delivered</span>
+                  </span>
+                </div>
+                <p data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Tandoor Craft</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">1× Charred Paneer Tikka Bowl, 1× Mint Lassi</p>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="text-title-md text-primary-text tabular-nums">₹375.00</span>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md border border-border-strong bg-surface text-primary hover:bg-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+                    <span data-design-text-token="label-md" class="text-label-md">Reorder</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+    <!-- FLOATING AI ACCESS -->
+    <button type="button" aria-label="Open Genie AI Assistant" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-hover shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change">
+      <span class="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+      <span data-design-text-token="label-lg" class="text-label-lg">Ask Genie</span>
+    </button>
+
+  </div>
+
+
+</body></html>

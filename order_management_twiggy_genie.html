@@ -1,0 +1,1213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN LEFT SIDEBAR -->
+    <aside data-component-id="navigation-admin" data-component-type="navigation" data-component-variant="sidebar" aria-label="Admin navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-accent-text font-semibold">Admin Console</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+          </a>
+          <a href="../admin-restaurants/AdminRestaurants.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Restaurants</span>
+          </a>
+          <a href="../admin-menu/AdminMenu.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Menu Management</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Orders</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container shrink-0">
+              <span id="sidebar-active-count" data-design-text-token="label-sm" class="text-label-sm tabular-nums">5</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Customers</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Safety &amp; Compliance</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">AI Configuration</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">System Logs</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Customer App</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Admin Console</p>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Safety &amp; Allergen Guardrails Active</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="topbar-search" type="search" aria-label="Search by Order ID or customer" placeholder="Search Order ID or customer..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">PN</div>
+            <div class="hidden md:block">
+              <p data-design-text-token="label-md" class="text-label-md text-primary-text leading-tight">Priya Nair</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Platform Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1220px] w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text">Order Management</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-text-muted">Monitor order operations, supported status transitions, and cancellation eligibility.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface border border-border">
+            <span class="material-symbols-outlined text-[16px] text-text-muted" aria-hidden="true">dataset</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Sample Operations Queue (Chennai, Bengaluru &amp; Hyderabad)</span>
+          </div>
+        </section>
+
+        <!-- STATISTICS CARDS -->
+        <section aria-label="Order statistics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-text-muted">Total orders</span>
+              <span class="w-8 h-8 rounded-md bg-surface-subtle text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+              </span>
+            </div>
+            <p id="stat-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">10</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">All recorded orders</p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-text-muted">Pending orders</span>
+              <span class="w-8 h-8 rounded-md bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+              </span>
+            </div>
+            <p id="stat-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">2</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Awaiting acceptance</p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-text-muted">Active orders</span>
+              <span class="w-8 h-8 rounded-md bg-accent-container text-on-accent-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skillet</span>
+              </span>
+            </div>
+            <p id="stat-active" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">3</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Accepted, preparing, ready</p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-text-muted truncate">Completed orders</span>
+              <span class="w-8 h-8 rounded-md bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+              </span>
+            </div>
+            <p id="stat-completed" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">3</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Fulfilled orders</p>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs col-span-2 sm:col-span-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-text-muted truncate">Cancelled orders</span>
+              <span class="w-8 h-8 rounded-md bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+              </span>
+            </div>
+            <p id="stat-cancelled" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">2</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">With recorded reason</p>
+          </div>
+        </section>
+
+        <!-- FILTERS PANEL -->
+        <section aria-label="Order filters" class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Order ID</span>
+              <input id="filter-order-id" type="text" placeholder="e.g. TG-4821" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Customer</span>
+              <input id="filter-customer" type="text" placeholder="Customer name..." class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Restaurant</span>
+              <select id="filter-restaurant" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text focus:border-primary">
+                <option value="all">All Restaurants</option>
+                <option value="Mylapore Heritage Kitchen">Mylapore Heritage Kitchen</option>
+                <option value="Coastal Curry House">Coastal Curry House</option>
+                <option value="Wok &amp; Spice Bistro">Wok &amp; Spice Bistro</option>
+                <option value="Dakshin Spice Courtyard">Dakshin Spice Courtyard</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">City</span>
+              <select id="filter-city" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text focus:border-primary">
+                <option value="all">All Cities</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Date range</span>
+              <select id="filter-date" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text focus:border-primary">
+                <option value="all">All Dates</option>
+                <option value="today">Today (22 Dec 2026)</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Order status</span>
+              <select id="filter-status" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text focus:border-primary">
+                <option value="all">All Statuses</option>
+                <option value="Order placed">Order placed</option>
+                <option value="Order accepted">Order accepted</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-muted mr-1">Supported statuses:</span>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm shrink-0">Order placed</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm shrink-0">Order accepted</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container text-label-sm shrink-0">Preparing</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm shrink-0">Ready</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm shrink-0">Completed</span>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm shrink-0">Cancelled</span>
+            </div>
+
+            <button type="button" id="reset-filters-btn" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-md" class="text-label-md">Reset filters</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ORDERS TABLE -->
+        <section aria-label="Orders table" class="bg-surface border border-border rounded-lg shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Order ID</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Customer</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Restaurant</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold">Items</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Total</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Created Date</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Status</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold text-right whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-border">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- EMPTY STATE -->
+          <div id="orders-empty" hidden class="p-gutter-2xl text-center flex flex-col items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-surface-subtle text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">No matching orders</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-muted">Try adjusting your Order ID, restaurant, city, date range, or status filter.</p>
+            </div>
+            <button type="button" id="empty-reset-btn" class="px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover">
+              <span data-design-text-token="label-lg" class="text-label-lg">Clear all filters</span>
+            </button>
+          </div>
+
+          <!-- PAGINATION -->
+          <div id="pagination-bar" class="px-gutter-md py-gutter-sm border-t border-border bg-background flex flex-wrap items-center justify-between gap-gutter-md">
+            <p id="pagination-summary" data-design-text-token="body-sm" class="text-body-sm text-text-muted tabular-nums">Showing 1–6 of 10 orders</p>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="prev-page-btn" class="px-gutter-md py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle disabled:opacity-40">
+                <span data-design-text-token="label-md" class="text-label-md">Previous</span>
+              </button>
+              <div id="page-numbers" class="flex items-center gap-gutter-xs"></div>
+              <button type="button" id="next-page-btn" class="px-gutter-md py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle disabled:opacity-40">
+                <span data-design-text-token="label-md" class="text-label-md">Next</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ORDER DETAILS DRAWER -->
+  <div id="order-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-order-id" class="fixed inset-0 z-40 flex justify-end bg-primary-text/40">
+    <div class="bg-surface w-full max-w-xl min-h-[1024px] shadow-xl border-l border-border flex flex-col justify-between overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- DRAWER HEADER -->
+        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 id="drawer-order-id" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text font-mono tabular-nums">#TG-4821</h2>
+              <span id="drawer-status-badge" class="px-gutter-sm py-0.5 rounded-full text-label-sm shrink-0">Preparing</span>
+            </div>
+            <p id="drawer-created-at" data-design-text-token="body-sm" class="text-body-sm text-text-muted mt-1">Created 22 Dec 2026, 2:18 PM</p>
+          </div>
+          <button type="button" id="close-drawer-btn" aria-label="Close order details" class="w-9 h-9 rounded-full hover:bg-surface-subtle inline-flex items-center justify-center text-text-muted shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- CONFIRMATION & STATUS MANAGEMENT -->
+        <section class="rounded-lg p-gutter-md bg-background border border-border flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="label-md" class="text-label-md text-primary-text">Confirmation &amp; Status Management</p>
+              <p id="drawer-confirmation-status" data-design-text-token="body-sm" class="text-body-sm text-text-muted">Order confirmed by customer &amp; accepted by restaurant</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="drawer-status-select" class="sr-only">Update order status</label>
+            <select id="drawer-status-select" class="flex-1 min-w-[180px] h-10 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text focus:border-primary">
+              <option value="Order placed">Order placed</option>
+              <option value="Order accepted">Order accepted</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Ready">Ready</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button type="button" id="drawer-update-status-btn" class="px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">Update status</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CUSTOMER & RESTAURANT DETAILS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <section class="rounded-lg p-gutter-md border border-border bg-surface flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-1.5 text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+              <h3 data-design-text-token="label-lg" class="text-label-lg text-primary-text">Customer Details</h3>
+            </div>
+            <p id="drawer-cust-name" data-design-text-token="label-lg" class="text-label-lg text-primary-text">Andrew Thomas</p>
+            <p id="drawer-cust-contact" data-design-text-token="body-sm" class="text-body-sm text-text-muted">+91 98401 22190</p>
+            <p id="drawer-cust-email" data-design-text-token="body-sm" class="text-body-sm text-text-muted">andrew.thomas@example.in</p>
+            <p id="drawer-cust-allergens" data-design-text-token="label-sm" class="text-label-sm text-on-warning-container bg-warning-container px-2 py-1 rounded-md mt-1">Allergens excluded: Peanut, Tree nuts</p>
+          </section>
+
+          <section class="rounded-lg p-gutter-md border border-border bg-surface flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-1.5 text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <h3 data-design-text-token="label-lg" class="text-label-lg text-primary-text">Restaurant Details</h3>
+            </div>
+            <p id="drawer-rest-name" data-design-text-token="label-lg" class="text-label-lg text-primary-text">Mylapore Heritage Kitchen</p>
+            <p id="drawer-rest-city" data-design-text-token="body-sm" class="text-body-sm text-text-muted">Chennai • South Indian</p>
+            <p id="drawer-rest-address" data-design-text-token="body-sm" class="text-body-sm text-text-muted">42 Luz Church Road, Mylapore</p>
+            <p id="drawer-rest-status" data-design-text-token="label-sm" class="text-label-sm text-on-success-container bg-success-container px-2 py-1 rounded-md mt-1 inline-block w-fit">Open for orders</p>
+          </section>
+        </div>
+
+        <!-- ORDERED ITEMS & PRICE BREAKDOWN -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-primary-text">Ordered Items &amp; Price Breakdown</h3>
+          <div class="rounded-lg border border-border overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-background border-b border-border">
+                  <th scope="col" class="py-2 px-gutter-md text-label-sm text-text-muted font-semibold">Item</th>
+                  <th scope="col" class="py-2 px-gutter-sm text-label-sm text-text-muted font-semibold text-center">Qty</th>
+                  <th scope="col" class="py-2 px-gutter-md text-label-sm text-text-muted font-semibold text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="drawer-items-tbody" class="divide-y divide-border"></tbody>
+            </table>
+            <div class="bg-background px-gutter-md py-gutter-sm border-t border-border flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm text-text-muted">
+                <span>Item subtotal</span>
+                <span id="drawer-subtotal" class="tabular-nums">₹335</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm text-text-muted">
+                <span>Platform &amp; packaging fees</span>
+                <span id="drawer-fees" class="tabular-nums">₹60</span>
+              </div>
+              <div class="flex items-center justify-between text-label-lg text-primary-text pt-1 border-t border-border">
+                <span>Total amount</span>
+                <span id="drawer-total" class="tabular-nums">₹395</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CANCELLATION ELIGIBILITY & REASON -->
+        <section id="drawer-cancellation-box" class="rounded-lg p-gutter-md border flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span id="drawer-cancel-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <div>
+                <h3 data-design-text-token="label-lg" class="text-label-lg text-primary-text">Cancellation Eligibility</h3>
+                <p id="drawer-cancel-eligibility" data-design-text-token="body-sm" class="text-body-sm text-text-muted mt-0.5"></p>
+                <p id="drawer-cancel-reason" hidden data-design-text-token="label-md" class="text-label-md text-on-error-container mt-1"></p>
+              </div>
+            </div>
+            <button type="button" id="drawer-cancel-order-btn" hidden class="px-gutter-md py-1.5 rounded-md bg-error-solid text-on-error-solid hover:opacity-90 shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">Cancel order</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ORDER EVENT HISTORY -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-primary-text">Order Event History</h3>
+          <ol id="drawer-history-list" class="flex flex-col gap-gutter-sm border-l-2 border-border pl-gutter-md ml-2"></ol>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCEL ORDER CONFIRMATION MODAL -->
+  <div id="cancel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-primary-text/50">
+    <div class="bg-surface border border-border rounded-lg shadow-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+        </div>
+        <div>
+          <h2 id="cancel-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Cancel Order?</h2>
+          <p id="cancel-modal-desc" data-design-text-token="body-md" class="text-body-md text-text-muted text-pretty">Select a supported cancellation reason to record in the order audit log.</p>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="text-label-md text-primary-text">Cancellation reason</span>
+        <select id="cancel-reason-select" class="h-10 px-gutter-md rounded-md bg-background border border-border text-body-sm text-primary-text">
+          <option value="Customer requested cancellation before preparation">Customer requested cancellation before preparation</option>
+          <option value="Restaurant unable to fulfill order">Restaurant unable to fulfill order</option>
+          <option value="Allergen safety check failed">Allergen safety check failed</option>
+          <option value="Duplicate order placed by customer">Duplicate order placed by customer</option>
+        </select>
+      </label>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+        <button type="button" id="cancel-modal-keep" class="px-gutter-md py-gutter-sm rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle">
+          <span data-design-text-token="label-lg" class="text-label-lg">Keep order</span>
+        </button>
+        <button type="button" id="cancel-modal-confirm" class="px-gutter-md py-gutter-sm rounded-md bg-error-solid text-on-error-solid hover:opacity-90">
+          <span data-design-text-token="label-lg" class="text-label-lg">Confirm cancellation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ORDERS_DATA = [
+        {
+          id: '#TG-4825',
+          customer: 'Meera Krishnan',
+          phone: '+91 98402 44118',
+          email: 'meera.k@example.in',
+          allergens: 'No declared allergens',
+          restaurant: 'Mylapore Heritage Kitchen',
+          city: 'Chennai',
+          cuisine: 'South Indian',
+          address: '42 Luz Church Road, Mylapore',
+          restStatus: 'Open',
+          items: [
+            { name: 'Ghee Roast Masala Dosa', qty: 2, price: 190 },
+            { name: 'Madras Filter Coffee', qty: 2, price: 75 }
+          ],
+          fees: 50,
+          total: 580,
+          createdDate: '22 Dec 2026, 2:32 PM',
+          dateBucket: 'today',
+          status: 'Order placed',
+          confirmation: 'Confirmed by customer — awaiting restaurant acceptance',
+          canCancel: true,
+          cancelReason: '',
+          history: [
+            { time: '2:32 PM', event: 'Order placed by Meera Krishnan' }
+          ]
+        },
+        {
+          id: '#TG-4824',
+          customer: 'Rohan Deshmukh',
+          phone: '+91 98801 77234',
+          email: 'rohan.d@example.in',
+          allergens: 'Shellfish excluded',
+          restaurant: 'Dakshin Spice Courtyard',
+          city: 'Bengaluru',
+          cuisine: 'South Indian',
+          address: '14 Indiranagar 100ft Rd',
+          restStatus: 'Open',
+          items: [
+            { name: 'Saffron Paneer Tikka Bowl', qty: 1, price: 295 }
+          ],
+          fees: 45,
+          total: 340,
+          createdDate: '22 Dec 2026, 2:28 PM',
+          dateBucket: 'today',
+          status: 'Order placed',
+          confirmation: 'Confirmed by customer — awaiting restaurant acceptance',
+          canCancel: true,
+          cancelReason: '',
+          history: [
+            { time: '2:28 PM', event: 'Order placed by Rohan Deshmukh' }
+          ]
+        },
+        {
+          id: '#TG-4821',
+          customer: 'Andrew Thomas',
+          phone: '+91 98401 22190',
+          email: 'andrew.thomas@example.in',
+          allergens: 'Peanut, Tree nuts, Shellfish excluded',
+          restaurant: 'Mylapore Heritage Kitchen',
+          city: 'Chennai',
+          cuisine: 'South Indian',
+          address: '42 Luz Church Road, Mylapore',
+          restStatus: 'Open',
+          items: [
+            { name: 'Crispy Medu Vada Platter', qty: 1, price: 145 },
+            { name: 'Ghee Roast Masala Dosa', qty: 1, price: 190 }
+          ],
+          fees: 60,
+          total: 395,
+          createdDate: '22 Dec 2026, 2:18 PM',
+          dateBucket: 'today',
+          status: 'Preparing',
+          confirmation: 'Confirmed by customer & accepted by restaurant',
+          canCancel: false,
+          cancelReason: '',
+          history: [
+            { time: '2:21 PM', event: 'Kitchen began preparing order' },
+            { time: '2:19 PM', event: 'Order accepted by Mylapore Heritage Kitchen' },
+            { time: '2:18 PM', event: 'Order placed by Andrew Thomas' }
+          ]
+        },
+        {
+          id: '#TG-4819',
+          customer: 'Andrew Thomas',
+          phone: '+91 98401 22190',
+          email: 'andrew.thomas@example.in',
+          allergens: 'Peanut, Tree nuts, Shellfish excluded',
+          restaurant: 'Wok & Spice Bistro',
+          city: 'Chennai',
+          cuisine: 'Chinese',
+          address: '19 Nungambakkam High Rd',
+          restStatus: 'Open',
+          items: [
+            { name: 'Veg Hakka Noodles', qty: 1, price: 240 },
+            { name: 'Crispy Chilli Baby Corn', qty: 1, price: 185 }
+          ],
+          fees: 50,
+          total: 475,
+          createdDate: '22 Dec 2026, 2:24 PM',
+          dateBucket: 'today',
+          status: 'Order accepted',
+          confirmation: 'Confirmed by customer & accepted by restaurant',
+          canCancel: true,
+          cancelReason: '',
+          history: [
+            { time: '2:25 PM', event: 'Order accepted by Wok & Spice Bistro' },
+            { time: '2:24 PM', event: 'Order placed by Andrew Thomas' }
+          ]
+        },
+        {
+          id: '#TG-4815',
+          customer: 'Kavya Reddy',
+          phone: '+91 90004 51209',
+          email: 'kavya.reddy@example.in',
+          allergens: 'Dairy excluded',
+          restaurant: 'Coastal Curry House',
+          city: 'Hyderabad',
+          cuisine: 'Coastal',
+          address: '88 Jubilee Hills Rd No. 36',
+          restStatus: 'Open',
+          items: [
+            { name: 'Subz Saffron Dum Biryani', qty: 2, price: 310 }
+          ],
+          fees: 60,
+          total: 680,
+          createdDate: '22 Dec 2026, 1:54 PM',
+          dateBucket: 'today',
+          status: 'Ready',
+          confirmation: 'Confirmed & prepared — ready for pickup',
+          canCancel: false,
+          cancelReason: '',
+          history: [
+            { time: '2:16 PM', event: 'Order marked Ready by Coastal Curry House' },
+            { time: '1:58 PM', event: 'Kitchen began preparing order' },
+            { time: '1:55 PM', event: 'Order accepted by Coastal Curry House' },
+            { time: '1:54 PM', event: 'Order placed by Kavya Reddy' }
+          ]
+        },
+        {
+          id: '#TG-4792',
+          customer: 'Andrew Thomas',
+          phone: '+91 98401 22190',
+          email: 'andrew.thomas@example.in',
+          allergens: 'Peanut, Tree nuts, Shellfish excluded',
+          restaurant: 'Coastal Curry House',
+          city: 'Chennai',
+          cuisine: 'Coastal',
+          address: '12 Besant Nagar 2nd Ave',
+          restStatus: 'Open',
+          items: [
+            { name: 'Subz Saffron Dum Biryani', qty: 1, price: 310 },
+            { name: 'Warm Cardamom Gulab Jamun', qty: 1, price: 140 }
+          ],
+          fees: 60,
+          total: 510,
+          createdDate: '19 Dec 2026, 8:05 PM',
+          dateBucket: '7d',
+          status: 'Completed',
+          confirmation: 'Completed and closed',
+          canCancel: false,
+          cancelReason: '',
+          history: [
+            { time: '8:42 PM', event: 'Order marked Completed' },
+            { time: '8:30 PM', event: 'Order marked Ready' },
+            { time: '8:10 PM', event: 'Kitchen began preparing order' },
+            { time: '8:06 PM', event: 'Order accepted by Coastal Curry House' },
+            { time: '8:05 PM', event: 'Order placed by Andrew Thomas' }
+          ]
+        },
+        {
+          id: '#TG-4780',
+          customer: 'Vikram Menon',
+          phone: '+91 98450 31882',
+          email: 'vikram.m@example.in',
+          allergens: 'No declared allergens',
+          restaurant: 'Dakshin Spice Courtyard',
+          city: 'Bengaluru',
+          cuisine: 'South Indian',
+          address: '14 Indiranagar 100ft Rd',
+          restStatus: 'Open',
+          items: [
+            { name: 'Old Delhi Butter Chicken', qty: 1, price: 360 },
+            { name: 'Garlic Naan', qty: 2, price: 65 }
+          ],
+          fees: 50,
+          total: 540,
+          createdDate: '18 Dec 2026, 7:40 PM',
+          dateBucket: '7d',
+          status: 'Completed',
+          confirmation: 'Completed and closed',
+          canCancel: false,
+          cancelReason: '',
+          history: [
+            { time: '8:15 PM', event: 'Order marked Completed' },
+            { time: '7:42 PM', event: 'Order accepted by Dakshin Spice Courtyard' },
+            { time: '7:40 PM', event: 'Order placed by Vikram Menon' }
+          ]
+        },
+        {
+          id: '#TG-4761',
+          customer: 'Sneha Iyer',
+          phone: '+91 98409 11203',
+          email: 'sneha.iyer@example.in',
+          allergens: 'Gluten excluded',
+          restaurant: 'Mylapore Heritage Kitchen',
+          city: 'Chennai',
+          cuisine: 'South Indian',
+          address: '42 Luz Church Road, Mylapore',
+          restStatus: 'Open',
+          items: [
+            { name: 'Crispy Medu Vada Platter', qty: 2, price: 145 }
+          ],
+          fees: 40,
+          total: 330,
+          createdDate: '16 Dec 2026, 9:12 AM',
+          dateBucket: '7d',
+          status: 'Cancelled',
+          confirmation: 'Cancelled before kitchen preparation',
+          canCancel: false,
+          cancelReason: 'Customer requested cancellation before preparation',
+          history: [
+            { time: '9:14 AM', event: 'Order cancelled: Customer requested cancellation before preparation' },
+            { time: '9:12 AM', event: 'Order placed by Sneha Iyer' }
+          ]
+        },
+        {
+          id: '#TG-4738',
+          customer: 'Arjun Kapoor',
+          phone: '+91 99001 88412',
+          email: 'arjun.k@example.in',
+          allergens: 'Peanut excluded',
+          restaurant: 'Wok & Spice Bistro',
+          city: 'Bengaluru',
+          cuisine: 'Chinese',
+          address: '55 Koramangala 4th Block',
+          restStatus: 'Open',
+          items: [
+            { name: 'Veg Hakka Noodles', qty: 2, price: 240 }
+          ],
+          fees: 50,
+          total: 530,
+          createdDate: '10 Dec 2026, 1:15 PM',
+          dateBucket: '30d',
+          status: 'Completed',
+          confirmation: 'Completed and closed',
+          canCancel: false,
+          cancelReason: '',
+          history: [
+            { time: '1:50 PM', event: 'Order marked Completed' },
+            { time: '1:16 PM', event: 'Order accepted by Wok & Spice Bistro' },
+            { time: '1:15 PM', event: 'Order placed by Arjun Kapoor' }
+          ]
+        },
+        {
+          id: '#TG-4712',
+          customer: 'Divya Subramanian',
+          phone: '+91 98411 66702',
+          email: 'divya.s@example.in',
+          allergens: 'Soy excluded',
+          restaurant: 'Wok & Spice Bistro',
+          city: 'Chennai',
+          cuisine: 'Chinese',
+          address: '19 Nungambakkam High Rd',
+          restStatus: 'Open',
+          items: [
+            { name: 'Veg Hakka Noodles', qty: 1, price: 240 }
+          ],
+          fees: 40,
+          total: 280,
+          createdDate: '04 Dec 2026, 6:45 PM',
+          dateBucket: '30d',
+          status: 'Cancelled',
+          confirmation: 'Cancelled due to allergen safety verification',
+          canCancel: false,
+          cancelReason: 'Allergen safety check failed',
+          history: [
+            { time: '6:47 PM', event: 'Order cancelled: Allergen safety check failed' },
+            { time: '6:45 PM', event: 'Order placed by Divya Subramanian' }
+          ]
+        }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 6;
+      let activeOrderId = null;
+
+      const tbody = document.getElementById('orders-tbody');
+      const emptyEl = document.getElementById('orders-empty');
+      const paginationBar = document.getElementById('pagination-bar');
+      const paginationSummary = document.getElementById('pagination-summary');
+      const pageNumbers = document.getElementById('page-numbers');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+
+      const topbarSearch = document.getElementById('topbar-search');
+      const fOrderId = document.getElementById('filter-order-id');
+      const fCustomer = document.getElementById('filter-customer');
+      const fRestaurant = document.getElementById('filter-restaurant');
+      const fCity = document.getElementById('filter-city');
+      const fDate = document.getElementById('filter-date');
+      const fStatus = document.getElementById('filter-status');
+
+      const drawer = document.getElementById('order-drawer');
+      const cancelModal = document.getElementById('cancel-modal');
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Order placed': return 'bg-warning-container text-on-warning-container';
+          case 'Order accepted': return 'bg-secondary-container text-on-secondary-container';
+          case 'Preparing': return 'bg-accent-container text-on-accent-container';
+          case 'Ready': return 'bg-primary-container text-on-primary-container';
+          case 'Completed': return 'bg-success-container text-on-success-container';
+          case 'Cancelled': return 'bg-error-container text-on-error-container';
+          default: return 'bg-surface-subtle text-primary-text';
+        }
+      }
+
+      function updateStats() {
+        const total = ORDERS_DATA.length;
+        const pending = ORDERS_DATA.filter(o => o.status === 'Order placed').length;
+        const active = ORDERS_DATA.filter(o => ['Order accepted', 'Preparing', 'Ready'].includes(o.status)).length;
+        const completed = ORDERS_DATA.filter(o => o.status === 'Completed').length;
+        const cancelled = ORDERS_DATA.filter(o => o.status === 'Cancelled').length;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-pending').textContent = pending;
+        document.getElementById('stat-active').textContent = active;
+        document.getElementById('stat-completed').textContent = completed;
+        document.getElementById('stat-cancelled').textContent = cancelled;
+        document.getElementById('sidebar-active-count').textContent = pending + active;
+      }
+
+      function getFilteredOrders() {
+        const topQ = topbarSearch.value.trim().toLowerCase();
+        const idQ = fOrderId.value.trim().toLowerCase();
+        const custQ = fCustomer.value.trim().toLowerCase();
+        const restVal = fRestaurant.value;
+        const cityVal = fCity.value;
+        const dateVal = fDate.value;
+        const statusVal = fStatus.value;
+
+        return ORDERS_DATA.filter(o => {
+          if (topQ && !o.id.toLowerCase().includes(topQ) && !o.customer.toLowerCase().includes(topQ)) return false;
+          if (idQ && !o.id.toLowerCase().includes(idQ)) return false;
+          if (custQ && !o.customer.toLowerCase().includes(custQ)) return false;
+          if (restVal !== 'all' && o.restaurant !== restVal) return false;
+          if (cityVal !== 'all' && o.city !== cityVal) return false;
+          if (dateVal === 'today' && o.dateBucket !== 'today') return false;
+          if (dateVal === '7d' && o.dateBucket === '30d') return false;
+          if (statusVal !== 'all' && o.status !== statusVal) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        updateStats();
+        const filtered = getFilteredOrders();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        if (total === 0) {
+          tbody.innerHTML = '';
+          emptyEl.hidden = false;
+          paginationBar.hidden = true;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        paginationBar.hidden = false;
+
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        tbody.innerHTML = pageItems.map(o => {
+          const itemSummary = o.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+          const badgeClass = getStatusBadgeClass(o.status);
+          return `
+            <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+              <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-primary-text whitespace-nowrap">${o.id}</td>
+              <td class="py-gutter-sm px-gutter-md">
+                <p class="text-body-md font-semibold text-primary-text whitespace-nowrap">${o.customer}</p>
+                <p class="text-label-sm text-text-muted whitespace-nowrap">${o.city}</p>
+              </td>
+              <td class="py-gutter-sm px-gutter-md">
+                <p class="text-body-md text-primary-text whitespace-nowrap">${o.restaurant}</p>
+              </td>
+              <td class="py-gutter-sm px-gutter-md max-w-[240px]">
+                <p class="text-body-sm text-text-muted truncate" title="${itemSummary}">${itemSummary}</p>
+              </td>
+              <td class="py-gutter-sm px-gutter-md text-body-md font-semibold text-primary-text tabular-nums whitespace-nowrap">₹${o.total}</td>
+              <td class="py-gutter-sm px-gutter-md text-body-sm text-text-muted whitespace-nowrap">${o.createdDate}</td>
+              <td class="py-gutter-sm px-gutter-md whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm ${badgeClass}">${o.status}</span>
+              </td>
+              <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                <button type="button" data-open-order="${o.id}" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                  <span class="text-label-md">View details</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        paginationSummary.textContent = `Showing ${start + 1}–${Math.min(start + pageSize, total)} of ${total} orders`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+
+        pageNumbers.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
+          const p = idx + 1;
+          const active = p === currentPage;
+          return `<button type="button" data-page="${p}" class="w-8 h-8 rounded-md text-label-md ${active ? 'bg-primary text-on-primary' : 'border border-border bg-surface text-primary-text hover:bg-surface-subtle'}">${p}</button>`;
+        }).join('');
+      }
+
+      function openDrawer(orderId) {
+        const order = ORDERS_DATA.find(o => o.id === orderId);
+        if (!order) return;
+        activeOrderId = orderId;
+
+        document.getElementById('drawer-order-id').textContent = order.id;
+        const badge = document.getElementById('drawer-status-badge');
+        badge.textContent = order.status;
+        badge.className = `px-gutter-sm py-0.5 rounded-full text-label-sm shrink-0 ${getStatusBadgeClass(order.status)}`;
+
+        document.getElementById('drawer-created-at').textContent = `Created ${order.createdDate}`;
+        document.getElementById('drawer-confirmation-status').textContent = order.confirmation;
+        document.getElementById('drawer-status-select').value = order.status;
+
+        document.getElementById('drawer-cust-name').textContent = order.customer;
+        document.getElementById('drawer-cust-contact').textContent = order.phone;
+        document.getElementById('drawer-cust-email').textContent = order.email;
+        document.getElementById('drawer-cust-allergens').textContent = `Allergens: ${order.allergens}`;
+
+        document.getElementById('drawer-rest-name').textContent = order.restaurant;
+        document.getElementById('drawer-rest-city').textContent = `${order.city} • ${order.cuisine}`;
+        document.getElementById('drawer-rest-address').textContent = order.address;
+        document.getElementById('drawer-rest-status').textContent = `${order.restStatus} for orders`;
+
+        const itemsTbody = document.getElementById('drawer-items-tbody');
+        let subtotal = 0;
+        itemsTbody.innerHTML = order.items.map(item => {
+          const lineTotal = item.qty * item.price;
+          subtotal += lineTotal;
+          return `
+            <tr>
+              <td class="py-2 px-gutter-md text-body-sm text-primary-text">${item.name}</td>
+              <td class="py-2 px-gutter-sm text-body-sm text-primary-text text-center tabular-nums">${item.qty}</td>
+              <td class="py-2 px-gutter-md text-body-sm text-primary-text text-right tabular-nums">₹${lineTotal}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('drawer-subtotal').textContent = `₹${subtotal}`;
+        document.getElementById('drawer-fees').textContent = `₹${order.fees}`;
+        document.getElementById('drawer-total').textContent = `₹${order.total}`;
+
+        const cancelBox = document.getElementById('drawer-cancellation-box');
+        const cancelIcon = document.getElementById('drawer-cancel-icon');
+        const cancelElig = document.getElementById('drawer-cancel-eligibility');
+        const cancelReasonEl = document.getElementById('drawer-cancel-reason');
+        const cancelOrderBtn = document.getElementById('drawer-cancel-order-btn');
+
+        if (order.status === 'Cancelled') {
+          cancelBox.className = 'rounded-lg p-gutter-md border border-error bg-error-container flex flex-col gap-gutter-sm';
+          cancelIcon.textContent = 'cancel';
+          cancelIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-on-error-container';
+          cancelElig.textContent = 'Order is cancelled.';
+          cancelReasonEl.textContent = `Reason: ${order.cancelReason || 'Recorded by operations'}`;
+          cancelReasonEl.hidden = false;
+          cancelOrderBtn.hidden = true;
+        } else if (order.canCancel) {
+          cancelBox.className = 'rounded-lg p-gutter-md border border-warning bg-warning-container flex flex-col gap-gutter-sm';
+          cancelIcon.textContent = 'info';
+          cancelIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-on-warning-container';
+          cancelElig.textContent = 'Eligible for cancellation — kitchen preparation has not started.';
+          cancelReasonEl.hidden = true;
+          cancelOrderBtn.hidden = false;
+        } else {
+          cancelBox.className = 'rounded-lg p-gutter-md border border-border bg-background flex flex-col gap-gutter-sm';
+          cancelIcon.textContent = 'block';
+          cancelIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-text-muted';
+          cancelElig.textContent = 'Not eligible for cancellation — order is already in preparation, ready, or completed.';
+          cancelReasonEl.hidden = true;
+          cancelOrderBtn.hidden = true;
+        }
+
+        const historyList = document.getElementById('drawer-history-list');
+        historyList.innerHTML = order.history.map(h => `
+          <li class="relative">
+            <p class="text-label-sm text-text-muted tabular-nums">${h.time}</p>
+            <p class="text-body-sm text-primary-text">${h.event}</p>
+          </li>
+        `).join('');
+
+        drawer.hidden = false;
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-order]');
+        if (btn) openDrawer(btn.getAttribute('data-open-order'));
+      });
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        drawer.hidden = true;
+      });
+
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) drawer.hidden = true;
+      });
+
+      document.getElementById('drawer-update-status-btn').addEventListener('click', () => {
+        const order = ORDERS_DATA.find(o => o.id === activeOrderId);
+        if (!order) return;
+        const nextStatus = document.getElementById('drawer-status-select').value;
+        if (nextStatus === 'Cancelled') {
+          cancelModal.hidden = false;
+          return;
+        }
+        order.status = nextStatus;
+        order.canCancel = (nextStatus === 'Order placed' || nextStatus === 'Order accepted');
+        order.confirmation = nextStatus === 'Completed' ? 'Completed and closed' : `Updated to ${nextStatus} by Admin`;
+        order.history.unshift({ time: 'Just now', event: `Status updated to ${nextStatus} by Priya Nair (Admin)` });
+        renderTable();
+        openDrawer(order.id);
+      });
+
+      document.getElementById('drawer-cancel-order-btn').addEventListener('click', () => {
+        cancelModal.hidden = false;
+      });
+
+      document.getElementById('cancel-modal-keep').addEventListener('click', () => {
+        cancelModal.hidden = true;
+      });
+
+      document.getElementById('cancel-modal-confirm').addEventListener('click', () => {
+        const order = ORDERS_DATA.find(o => o.id === activeOrderId);
+        if (!order) return;
+        const reason = document.getElementById('cancel-reason-select').value;
+        order.status = 'Cancelled';
+        order.canCancel = false;
+        order.cancelReason = reason;
+        order.confirmation = 'Cancelled by operations';
+        order.history.unshift({ time: 'Just now', event: `Order cancelled: ${reason}` });
+        cancelModal.hidden = true;
+        renderTable();
+        openDrawer(order.id);
+      });
+
+      [topbarSearch, fOrderId, fCustomer, fRestaurant, fCity, fDate, fStatus].forEach(el => {
+        el.addEventListener('input', () => { currentPage = 1; renderTable(); });
+        el.addEventListener('change', () => { currentPage = 1; renderTable(); });
+      });
+
+      function resetFilters() {
+        topbarSearch.value = '';
+        fOrderId.value = '';
+        fCustomer.value = '';
+        fRestaurant.value = 'all';
+        fCity.value = 'all';
+        fDate.value = 'all';
+        fStatus.value = 'all';
+        currentPage = 1;
+        renderTable();
+      }
+
+      document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; renderTable(); }
+      });
+      nextBtn.addEventListener('click', () => {
+        currentPage++; renderTable();
+      });
+      pageNumbers.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page]');
+        if (btn) {
+          currentPage = Number(btn.getAttribute('data-page'));
+          renderTable();
+        }
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

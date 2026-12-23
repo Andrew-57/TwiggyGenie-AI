@@ -1,0 +1,708 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Restaurants — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED CUSTOMER SIDEBAR -->
+    <aside data-component-id="navigation-default" data-component-type="navigation" data-component-variant="sidebar" aria-label="Customer navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">AI Food Concierge</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Home</span>
+          </a>
+          <a href="../ai-genie/AiGenieAssistant.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">AI Genie</span>
+            </span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">Live</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore Restaurants</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Cart</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent">
+              <span data-design-text-token="label-sm" class="text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Favorites</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help and Support</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Good afternoon, Andrew!</p>
+          <button type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-border text-on-primary-container hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="text-label-md">Chennai, India</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search restaurants or dishes" placeholder="Search restaurants or dishes..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <a href="#" aria-label="Andrew&#39;s profile" class="shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVm_8N46U1pEfFRR-UTPsITJTKKMAtYkcUN4jop31VZsBajgpSN4miICO9XdtDQzg558eSI7_d0uu3LDrkv7Wa3jjwNPS0VV_Q3rLsqTrbp0lBvf9BxfrAXv2oEg8rX9AXBQ9IbT-ZWmbIR9ma_0ngQly0SOi8U5F4U5lOqgy6usBNM_PRsD8KAxr3J8QHIAHlX_aMTwNyV_oD9HOTEknGDRV5KtJ-5IIbebK2u-LnGM0DATAlA" alt="Andrew&#39;s profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container">
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1220px] w-full mx-auto">
+
+        <!-- PAGE HEADING & SEARCH BAR -->
+        <section class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text">Explore Restaurants</h1>
+              <p data-design-text-token="body-lg" class="text-body-lg text-text-muted">Discover delicious food around you.</p>
+            </div>
+            <a href="../ai-genie/AiGenieAssistant.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Ask Genie to pick</span>
+            </a>
+          </div>
+
+          <!-- Search & Quick Discovery Bar -->
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+              <div class="md:col-span-6 relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+                <input id="restaurant-search" type="search" aria-label="Search restaurant name" placeholder="Search restaurant name (e.g. Mylapore, Wok, Tandoor)..." class="w-full h-11 pl-11 pr-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              </div>
+
+              <div class="md:col-span-3">
+                <select id="city-selector" aria-label="City selector" class="w-full h-11 px-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value="Chennai" selected>Chennai, India</option>
+                  <option value="Bengaluru">Bengaluru, India</option>
+                  <option value="Mumbai">Mumbai, India</option>
+                  <option value="Hyderabad">Hyderabad, India</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <select id="sort-selector" aria-label="Sort restaurants" class="w-full h-11 px-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  <option value="recommended" selected>Sort: Recommended</option>
+                  <option value="delivery">Fastest Delivery</option>
+                  <option value="budget-low">Price: Low to High</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Quick Collection Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-border">
+              <button type="button" data-collection="all" class="collection-pill px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary">
+                <span data-design-text-token="label-md" class="text-label-md">All restaurants</span>
+              </button>
+              <button type="button" data-collection="recommended" class="collection-pill px-gutter-md py-gutter-xs rounded-full bg-surface-subtle text-on-primary-container hover:bg-primary-container">
+                <span data-design-text-token="label-md" class="text-label-md">Recommended restaurants</span>
+              </button>
+              <button type="button" data-collection="budget" class="collection-pill px-gutter-md py-gutter-xs rounded-full bg-background border border-border text-primary-text hover:bg-surface-hover">
+                <span data-design-text-token="label-md" class="text-label-md">Budget-friendly restaurants</span>
+              </button>
+              <button type="button" data-collection="vegetarian" class="collection-pill px-gutter-md py-gutter-xs rounded-full bg-background border border-border text-primary-text hover:bg-surface-hover">
+                <span data-design-text-token="label-md" class="text-label-md">Vegetarian restaurants</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILTER SIDEBAR + RESTAURANT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- FILTER SIDEBAR -->
+          <aside aria-label="Restaurant filters" class="lg:col-span-3 bg-surface border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+              <h2 data-design-text-token="title-md" class="text-title-md text-primary-text">Filters</h2>
+              <button id="reset-filters-btn" type="button" class="text-primary hover:text-primary-hover">
+                <span data-design-text-token="label-md" class="text-label-md">Reset</span>
+              </button>
+            </div>
+
+            <!-- Cuisine Filter -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="text-label-md text-text-muted">Cuisine</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" name="cuisine" value="South Indian" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">South Indian</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" name="cuisine" value="North Indian" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">North Indian</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" name="cuisine" value="Coastal" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Coastal</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" name="cuisine" value="Indo-Chinese" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Indo-Chinese</span>
+              </label>
+            </div>
+
+            <!-- Dietary Suitability -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+              <h3 data-design-text-token="label-md" class="text-label-md text-text-muted">Dietary preferences</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" id="filter-vegetarian" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Vegetarian</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" id="filter-vegan" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Vegan</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" id="filter-jain" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Jain-friendly</span>
+              </label>
+            </div>
+
+            <!-- Budget Filter -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+              <h3 data-design-text-token="label-md" class="text-label-md text-text-muted">Budget (for two)</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="budget" value="all" checked class="border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Any budget</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="budget" value="under-250" class="border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Under ₹250</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="budget" value="250-500" class="border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">₹250 – ₹500</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="budget" value="500-plus" class="border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">₹500+</span>
+              </label>
+            </div>
+
+            <!-- Availability Filter -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+              <h3 data-design-text-token="label-md" class="text-label-md text-text-muted">Availability</h3>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" id="filter-open" class="rounded border-border-strong text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="text-body-md text-primary-text">Open now only</span>
+              </label>
+            </div>
+
+            <button id="preview-empty-btn" type="button" class="mt-gutter-xs w-full py-gutter-xs px-gutter-md rounded-md border border-border text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="text-label-sm">Test empty results state</span>
+            </button>
+          </aside>
+
+          <!-- RESTAURANT GRID + EMPTY STATE -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+            <div class="flex items-center justify-between">
+              <p id="results-count" data-design-text-token="body-md" class="text-body-md text-text-muted">Showing 6 restaurants in Chennai</p>
+            </div>
+
+            <!-- Restaurant Grid -->
+            <div id="restaurant-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+              <!-- Card 1 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Kitchen: Mylapore Tiffin" data-cuisine="South Indian" data-veg="true" data-vegan="true" data-jain="true" data-budget="200" data-open="true" data-recommended="true" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAxW8zCc5F1OEaU-dm57w9JlVUgLpWLfra7pHTl5vB-MD578o-17L1M0Cipi34TojJdMwCFG-FfYAXyjlcusAznBrh2l4EQ0amR6LIPF7cdOnhWb40Ljsny86EwvJQkS9z-Jim_aUE_rKRLx1eEzGqA_r7yeRn2Wm_8g2RWVsvvPPZNUfG3tqUynFvA719f0cEfTKW3CwzOc5QEiL3lzlD5jSWrE2Vr6A4-ikDI-uB1AwzcnumWz7PyZ1S" alt="Sample Kitchen: Mylapore Tiffin" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Open now</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Mylapore Tiffin</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">South Indian · Mylapore, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹200 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                      </span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Jain-friendly</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 2 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Kitchen: Bamboo Wok" data-cuisine="Indo-Chinese" data-veg="true" data-vegan="true" data-jain="false" data-budget="450" data-open="true" data-recommended="true" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrgfA8z_vADT-6JvHJuVQ9zudZq_SfwcKmDESvvd2TPqJC-_pM0nOcSvYXaM2j0adSvgefoEIDRD-S3qrMQp7hur6TifiWLwGWb1p89-5o9lm6Eedta1DJgfonqMS6nDsRwkW-qVPrkDfHZnJJ0Yk6lnUrboxXl-lM1tW8lsks7hdNNM1T4i_wvgnPcR_8rikjAHoODeSdf0oOungoHzzUZjkPMxo1Xd8sSuKpqAJxDVgBUDAHtl0FQw" alt="Sample Kitchen: Bamboo Wok" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Open now</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Bamboo Wok</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Indo-Chinese · Nungambakkam, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹450 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                      </span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegan</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 3 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Bistro: Coastal Curry" data-cuisine="Coastal" data-veg="false" data-vegan="false" data-jain="false" data-budget="550" data-open="true" data-recommended="true" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJzBUbQoJTrX5WQ5Vj2rWpyeWJxtwsrOoCrjwhRQDWuUukgQSesv-MTWfyPlC-w8kwPNru0pRBmCzqFFw-UTk9Owmpa8rKsENCf_NgSLt81qbO-OG-0ru8SgWuVf1wbvTJV-WTcSnJkMD_feye2OKNQOtk8EW7Jp3A-aXRooMhZGHRQYy8_jXIaj3Ak5lz4APwlNEotNMnSKZJaVde_k1eYbHi31mkekmmc1dxvtS92I27bi2IFT_HFJj5" alt="Sample Bistro: Coastal Curry" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Open now</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Bistro: Coastal Curry</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Coastal · Besant Nagar, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹550 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Non-Vegetarian</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 4 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Kitchen: Tandoor Craft" data-cuisine="North Indian" data-veg="true" data-vegan="false" data-jain="true" data-budget="380" data-open="true" data-recommended="false" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZT1SRPBGAcPCznNoHrUAplc4jzE0xypQfowJoZJ3aGu4Gy1m8KgR7GX3VnY7YfJxU9C-oaMwi_bR83TS5sKqyw7MRWXGKdjTpXSodpqBkQ9psS-iw4Tz7JosDVxBRSUuXCoBbgH1X_ghY_uzq2UOKDRGOxsGDOAxNY7zkbLRMLXgbARKZjmGy8iqxozerkg7qQszZWKU1AZyfrdEcoSwVtl4kNSzA-vAlwyrk3zsKutKJfDkiS2axkc4" alt="Sample Kitchen: Tandoor Craft" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Open now</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Tandoor Craft</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">North Indian · Adyar, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹380 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                      </span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Jain-friendly</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 5 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Kitchen: Copper Handi" data-cuisine="North Indian" data-veg="false" data-vegan="false" data-jain="false" data-budget="490" data-open="false" data-recommended="false" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA84uX-X6Rzv8xd429hA3BSEbNHVMGlIZjyr9rly-UOpsTnYLQTUyenUqUxI2oMSZCubM6Arc-I21OlXoJENhYNsvbOCru9zfeVC5mlxdcvpE3IGY0l8C7YLplHNjAPOsnD02yI7a4kDydOx2HupTrhJoXqZfC2P7k5PhW-IasBB6WWQTRAo8TztokmyaERSf_jBen-gyUBRQQYipvET_cOIweOD9VPYlbJmvme-HFo95lEqRpr4spljGH0fE0" alt="Sample Kitchen: Copper Handi" class="w-full h-full object-cover opacity-85">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Closed · Opens 6 PM</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Copper Handi</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">North Indian · T. Nagar, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹490 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Non-Vegetarian</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md border border-border-strong text-primary-text hover:bg-surface-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 6 -->
+              <article data-component-id="card-restaurant" data-component-type="card" data-component-variant="elevated" data-name="Sample Kitchen: Madras Dosai Co." data-cuisine="South Indian" data-veg="true" data-vegan="true" data-jain="true" data-budget="180" data-open="true" data-recommended="true" class="restaurant-card h-full bg-surface border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong transition-colors duration-state-change flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-surface-subtle">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj9oLCh6niRKcQatHNia4H9Ex9Do0Quwh5Ujcuhlf5R5P7Z_fVCVKy4YsaNkh8H7ck9Rnn9c5F0c2u8FLIs60IQi9Fkd8kDKHtm03JZ4tsXz0fKUEqR9hS0g57SAMM5deM1l3BTGpYF2LJ_XvXj9flvW6V6wkYSECFNGRJthoSrgSt8bmC09FyEMDiyv1Dz4PejrWCua6kk9MaY_wXIbopqQiMCauP1uk8-nDbGnx-4cpDAXqKk_MdyVU" alt="Sample Kitchen: Madras Dosai Co." class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="text-label-sm">Open now</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="text-title-md text-primary-text">Sample Kitchen: Madras Dosai Co.</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">South Indian · Alwarpet, Chennai</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-primary-text tabular-nums">₹180 for two</p>
+                    <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegetarian</span>
+                      </span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span data-design-text-token="label-sm" class="text-label-sm">Vegan</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">View menu</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+
+            <!-- EMPTY SEARCH RESULTS STATE -->
+            <div id="empty-results-state" hidden data-component-id="empty-state-default" data-component-type="empty-state" data-component-variant="default" class="bg-surface border border-border rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="text-title-lg text-primary-text">No restaurants match these filters</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-text-muted">Try clearing a dietary or budget filter, or ask Genie to find similar kitchens nearby.</p>
+              </div>
+              <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Reset all filters</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RECENTLY VIEWED RESTAURANTS -->
+        <section aria-labelledby="recently-viewed-heading" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-border">
+          <div class="flex items-center justify-between">
+            <h2 id="recently-viewed-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Recently viewed restaurants</h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Pick up where you left off</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <a href="#" class="bg-surface border border-border rounded-lg p-gutter-md flex items-center gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAxW8zCc5F1OEaU-dm57w9JlVUgLpWLfra7pHTl5vB-MD578o-17L1M0Cipi34TojJdMwCFG-FfYAXyjlcusAznBrh2l4EQ0amR6LIPF7cdOnhWb40Ljsny86EwvJQkS9z-Jim_aUE_rKRLx1eEzGqA_r7yeRn2Wm_8g2RWVsvvPPZNUfG3tqUynFvA719f0cEfTKW3CwzOc5QEiL3lzlD5jSWrE2Vr6A4-ikDI-uB1AwzcnumWz7PyZ1S" alt="Sample Kitchen: Mylapore Tiffin" class="w-16 h-16 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="text-title-md text-primary-text truncate">Sample Kitchen: Mylapore Tiffin</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">South Indian · Open now</p>
+              </div>
+            </a>
+            <a href="#" class="bg-surface border border-border rounded-lg p-gutter-md flex items-center gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrgfA8z_vADT-6JvHJuVQ9zudZq_SfwcKmDESvvd2TPqJC-_pM0nOcSvYXaM2j0adSvgefoEIDRD-S3qrMQp7hur6TifiWLwGWb1p89-5o9lm6Eedta1DJgfonqMS6nDsRwkW-qVPrkDfHZnJJ0Yk6lnUrboxXl-lM1tW8lsks7hdNNM1T4i_wvgnPcR_8rikjAHoODeSdf0oOungoHzzUZjkPMxo1Xd8sSuKpqAJxDVgBUDAHtl0FQw" alt="Sample Kitchen: Bamboo Wok" class="w-16 h-16 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="text-title-md text-primary-text truncate">Sample Kitchen: Bamboo Wok</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Indo-Chinese · Open now</p>
+              </div>
+            </a>
+            <a href="#" class="bg-surface border border-border rounded-lg p-gutter-md flex items-center gap-gutter-md hover:border-border-strong transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJzBUbQoJTrX5WQ5Vj2rWpyeWJxtwsrOoCrjwhRQDWuUukgQSesv-MTWfyPlC-w8kwPNru0pRBmCzqFFw-UTk9Owmpa8rKsENCf_NgSLt81qbO-OG-0ru8SgWuVf1wbvTJV-WTcSnJkMD_feye2OKNQOtk8EW7Jp3A-aXRooMhZGHRQYy8_jXIaj3Ak5lz4APwlNEotNMnSKZJaVde_k1eYbHi31mkekmmc1dxvtS92I27bi2IFT_HFJj5" alt="Sample Bistro: Coastal Curry" class="w-16 h-16 rounded-md object-cover shrink-0">
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="text-title-md text-primary-text truncate">Sample Bistro: Coastal Curry</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Coastal · Open now</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('restaurant-search');
+      var vegFilter = document.getElementById('filter-vegetarian');
+      var veganFilter = document.getElementById('filter-vegan');
+      var jainFilter = document.getElementById('filter-jain');
+      var openFilter = document.getElementById('filter-open');
+      var cuisineBoxes = document.querySelectorAll('input[name="cuisine"]');
+      var budgetRadios = document.querySelectorAll('input[name="budget"]');
+      var cards = document.querySelectorAll('.restaurant-card');
+      var emptyState = document.getElementById('empty-results-state');
+      var grid = document.getElementById('restaurant-grid');
+      var countLabel = document.getElementById('results-count');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var previewEmptyBtn = document.getElementById('preview-empty-btn');
+
+      function applyFilters(forceEmpty) {
+        if (forceEmpty) {
+          cards.forEach(function (c) { c.hidden = true; });
+          grid.hidden = true;
+          emptyState.hidden = false;
+          countLabel.textContent = 'Showing 0 restaurants in Chennai';
+          return;
+        }
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var selectedCuisines = Array.from(cuisineBoxes).filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+        var budgetVal = document.querySelector('input[name="budget"]:checked').value;
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var name = card.dataset.name.toLowerCase();
+          var cuisine = card.dataset.cuisine;
+          var price = parseInt(card.dataset.budget, 10);
+          var ok = true;
+          if (q && name.indexOf(q) === -1 && cuisine.toLowerCase().indexOf(q) === -1) ok = false;
+          if (selectedCuisines.length && selectedCuisines.indexOf(cuisine) === -1) ok = false;
+          if (vegFilter.checked && card.dataset.veg !== 'true') ok = false;
+          if (veganFilter.checked && card.dataset.vegan !== 'true') ok = false;
+          if (jainFilter.checked && card.dataset.jain !== 'true') ok = false;
+          if (openFilter.checked && card.dataset.open !== 'true') ok = false;
+          if (budgetVal === 'under-250' && price >= 250) ok = false;
+          if (budgetVal === '250-500' && (price < 250 || price > 500)) ok = false;
+          if (budgetVal === '500-plus' && price <= 500) ok = false;
+
+          card.hidden = !ok;
+          if (ok) visible++;
+        });
+
+        grid.hidden = visible === 0;
+        emptyState.hidden = visible > 0;
+        countLabel.textContent = 'Showing ' + visible + ' restaurant' + (visible === 1 ? '' : 's') + ' in Chennai';
+      }
+
+      function resetAll() {
+        searchInput.value = '';
+        cuisineBoxes.forEach(function (b) { b.checked = false; });
+        vegFilter.checked = false;
+        veganFilter.checked = false;
+        jainFilter.checked = false;
+        openFilter.checked = false;
+        document.querySelector('input[name="budget"][value="all"]').checked = true;
+        applyFilters(false);
+      }
+
+      searchInput.addEventListener('input', function () { applyFilters(false); });
+      cuisineBoxes.forEach(function (b) { b.addEventListener('change', function () { applyFilters(false); }); });
+      budgetRadios.forEach(function (r) { r.addEventListener('change', function () { applyFilters(false); }); });
+      [vegFilter, veganFilter, jainFilter, openFilter].forEach(function (el) {
+        el.addEventListener('change', function () { applyFilters(false); });
+      });
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+      previewEmptyBtn.addEventListener('click', function () { applyFilters(true); });
+    })();
+  </script>
+
+
+</body></html>

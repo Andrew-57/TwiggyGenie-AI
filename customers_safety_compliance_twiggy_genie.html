@@ -1,0 +1,756 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Management &amp; Safety Compliance — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ADMIN LEFT SIDEBAR -->
+    <aside data-component-id="navigation-admin" data-component-type="navigation" data-component-variant="sidebar" aria-label="Admin navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-accent-text font-semibold">Admin Console</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+          </a>
+          <a href="../admin-restaurants/AdminRestaurants.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Restaurants</span>
+          </a>
+          <a href="../admin-menu/AdminMenu.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Menu Management</span>
+          </a>
+          <a href="../admin-orders/AdminOrders.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Orders</span>
+            </span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container shrink-0">
+              <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">5</span>
+            </span>
+          </a>
+          <a href="#customers-section" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Customers</span>
+          </a>
+          <a href="#safety-section" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Safety &amp; Compliance</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">AI Configuration</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">System Logs</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Customer App</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Admin Console</p>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Safety &amp; Allergen Guardrails Active</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" aria-label="Search customers or safety events" placeholder="Search customers or event IDs..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">PN</div>
+            <div class="hidden md:block">
+              <p data-design-text-token="label-md" class="text-label-md text-primary-text leading-tight">Priya Nair</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Platform Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1220px] w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text">Customers &amp; Safety Compliance</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-text-muted">Manage customer dietary profiles and monitor real-time safety, budget, and access guardrails.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs p-1 rounded-full bg-surface border border-border">
+            <a href="#safety-section" class="px-gutter-md py-1.5 rounded-full bg-primary text-on-primary text-label-md">Safety Monitoring</a>
+            <a href="#customers-section" class="px-gutter-md py-1.5 rounded-full text-primary-text hover:bg-surface-subtle text-label-md">Customer Directory</a>
+          </div>
+        </section>
+
+        <!-- PRIVACY & AUTHORIZATION NOTICE -->
+        <div role="note" class="rounded-lg p-gutter-md bg-surface-subtle border border-border-strong flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">lock</span>
+          <p data-design-text-token="body-md" class="text-body-md text-primary-text text-pretty">
+            <strong>Authorized Admin Access Only:</strong> Customer passwords, access tokens, and API keys are strictly excluded. Safety events use privacy-safe masked references where required.
+          </p>
+        </div>
+
+        <!-- SAFETY & COMPLIANCE SECTION -->
+        <section id="safety-section" aria-label="Safety and compliance monitoring" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Safety &amp; Compliance Monitoring</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sample guardrail rejections and security blocks across ordering workflows.</p>
+            </div>
+          </div>
+
+          <!-- 6 MONITORING CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Allergen validation failures</span>
+                <span class="w-9 h-9 rounded-md bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">14</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-error-container bg-error-container px-2 py-0.5 rounded-full w-fit">Blocked before cart add</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Dietary restriction rejections</span>
+                <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">9</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-warning-container bg-warning-container px-2 py-0.5 rounded-full w-fit">Jain / Vegan mismatch</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Budget restriction rejections</span>
+                <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">11</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-warning-container bg-warning-container px-2 py-0.5 rounded-full w-fit">Exceeded INR cap</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Closed restaurant order attempts</span>
+                <span class="w-9 h-9 rounded-md bg-accent-container text-on-accent-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">store_mall_directory</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">6</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-accent-container bg-accent-container px-2 py-0.5 rounded-full w-fit">Outside operating hours</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Invalid confirmation attempts</span>
+                <span class="w-9 h-9 rounded-md bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">gpp_maybe</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">3</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-error-container bg-error-container px-2 py-0.5 rounded-full w-fit">Missing explicit review</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Unauthorized access attempts</span>
+                <span class="w-9 h-9 rounded-md bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_lock</span>
+                </span>
+              </div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-text tabular-nums">2</p>
+              <p data-design-text-token="label-sm" class="text-label-sm text-on-error-container bg-error-container px-2 py-0.5 rounded-full w-fit">Denied at policy layer</p>
+            </div>
+          </div>
+
+          <!-- SAFETY EVENTS FILTERS & TABLE -->
+          <div class="bg-surface border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+            <div class="p-gutter-md border-b border-border flex flex-wrap items-end justify-between gap-gutter-sm bg-background">
+              <div class="flex flex-wrap items-end gap-gutter-sm">
+                <label class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Event category</span>
+                  <select id="filter-event-cat" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                    <option value="all">All Categories</option>
+                    <option value="Allergen validation">Allergen validation</option>
+                    <option value="Dietary restriction">Dietary restriction</option>
+                    <option value="Budget restriction">Budget restriction</option>
+                    <option value="Closed restaurant">Closed restaurant</option>
+                    <option value="Invalid confirmation">Invalid confirmation</option>
+                    <option value="Unauthorized access">Unauthorized access</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Severity</span>
+                  <select id="filter-event-sev" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                    <option value="all">All Severities</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-text-muted">Date</span>
+                  <select id="filter-event-date" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                    <option value="all">All Dates</option>
+                    <option value="today">Today (22 Dec 2026)</option>
+                    <option value="7d">Last 7 Days</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" id="reset-events-btn" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                <span data-design-text-token="label-md" class="text-label-md">Reset</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Event ID</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Event Type</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Timestamp</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Privacy-Safe Reference</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Result</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="events-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+
+            <div id="events-empty" hidden class="p-gutter-lg text-center text-body-md text-text-muted">
+              No safety events match the selected filters.
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER MANAGEMENT SECTION -->
+        <section id="customers-section" aria-label="Customer management" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Customer Management</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Inspect customer dietary profiles, declared allergens, and order history.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label class="sr-only" for="customer-status-filter">Account status</label>
+              <select id="customer-status-filter" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                <option value="all">All Account Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Restricted">Restricted</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-background">
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Customer ID</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Name</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Email</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Registration Date</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold whitespace-nowrap">Account Status</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold text-center whitespace-nowrap">Orders</th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md text-label-md text-text-muted font-semibold text-right whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CUSTOMER DETAILS DRAWER -->
+  <div id="customer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-cust-title" class="fixed inset-0 z-40 flex justify-end bg-primary-text/40">
+    <div class="bg-surface w-full max-w-lg min-h-[1024px] shadow-xl border-l border-border flex flex-col justify-between overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-border">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 id="drawer-cust-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">Andrew Thomas</h2>
+              <span id="drawer-cust-status" class="px-gutter-sm py-0.5 rounded-full text-label-sm bg-success-container text-on-success-container shrink-0">Active</span>
+            </div>
+            <p id="drawer-cust-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted mt-1">CUST-1042</p>
+          </div>
+          <button type="button" id="close-cust-drawer" aria-label="Close customer details" class="w-9 h-9 rounded-full hover:bg-surface-subtle inline-flex items-center justify-center text-text-muted shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- PROFILE -->
+        <section class="rounded-lg p-gutter-md bg-background border border-border flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-primary-text">Authorized Profile</h3>
+          <p id="drawer-cust-email" data-design-text-token="body-sm" class="text-body-sm text-primary-text">andrew.thomas@example.in</p>
+          <p id="drawer-cust-meta" data-design-text-token="body-sm" class="text-body-sm text-text-muted">Chennai, India • Registered 14 Aug 2026</p>
+        </section>
+
+        <!-- FOOD PREFERENCES & DIETARY -->
+        <section class="rounded-lg p-gutter-md border border-border bg-surface flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-lg" class="text-label-lg text-primary-text">Food Preferences &amp; Dietary Requirements</h3>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Dietary classification</p>
+              <p id="drawer-cust-diet" data-design-text-token="body-md" class="text-body-md text-primary-text">Vegetarian</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Default meal budget</p>
+              <p id="drawer-cust-budget" data-design-text-token="body-md" class="text-body-md text-primary-text tabular-nums">₹600</p>
+            </div>
+            <div class="col-span-2">
+              <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Preferred cuisines &amp; spice</p>
+              <p id="drawer-cust-prefs" data-design-text-token="body-sm" class="text-body-sm text-primary-text">South Indian, Coastal • Medium spice</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- DECLARED ALLERGENS -->
+        <section class="rounded-lg p-gutter-md border border-warning bg-warning-container flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-1.5 text-on-warning-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <h3 data-design-text-token="label-lg" class="text-label-lg text-on-warning-container">Declared Allergens (Enforced)</h3>
+          </div>
+          <div id="drawer-cust-allergens" class="flex flex-wrap gap-gutter-xs mt-1"></div>
+        </section>
+
+        <!-- ORDER HISTORY -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-primary-text">Recent Order History</h3>
+          <div id="drawer-cust-orders" class="flex flex-col gap-gutter-xs"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SAFETY_EVENTS = [
+        { id: 'EVT-9041', category: 'Allergen validation', type: 'Allergen validation failure (Peanut trace)', time: '22 Dec 2026, 2:29 PM', bucket: 'today', userRef: 'usr_8f2a•••19', result: 'Blocked', severity: 'Critical' },
+        { id: 'EVT-9038', category: 'Unauthorized access', type: 'Unauthorized admin route access attempt', time: '22 Dec 2026, 1:47 PM', bucket: 'today', userRef: 'anon_ip•••44', result: 'Denied', severity: 'Critical' },
+        { id: 'EVT-9035', category: 'Budget restriction', type: 'Budget restriction rejection (> ₹600 cap)', time: '22 Dec 2026, 1:12 PM', bucket: 'today', userRef: 'CUST-1042 (Masked)', result: 'Rejected', severity: 'Medium' },
+        { id: 'EVT-9029', category: 'Closed restaurant', type: 'Closed restaurant order attempt', time: '21 Dec 2026, 11:18 PM', bucket: '7d', userRef: 'usr_3c91•••07', result: 'Blocked', severity: 'Low' },
+        { id: 'EVT-9022', category: 'Dietary restriction', type: 'Dietary restriction rejection (Non-Jain item)', time: '20 Dec 2026, 8:04 PM', bucket: '7d', userRef: 'usr_7b14•••82', result: 'Rejected', severity: 'High' },
+        { id: 'EVT-9015', category: 'Invalid confirmation', type: 'Invalid order confirmation attempt (Unreviewed)', time: '19 Dec 2026, 6:51 PM', bucket: '7d', userRef: 'usr_5d02•••31', result: 'Blocked', severity: 'High' }
+      ];
+
+      const CUSTOMERS = [
+        {
+          id: 'CUST-1042',
+          name: 'Andrew Thomas',
+          email: 'andrew.thomas@example.in',
+          city: 'Chennai, India',
+          regDate: '14 Aug 2026',
+          status: 'Active',
+          ordersCount: 18,
+          diet: 'Vegetarian',
+          budget: '₹600',
+          prefs: 'South Indian, Coastal • Medium spice',
+          allergens: ['Peanut', 'Tree nuts', 'Shellfish'],
+          orders: [
+            { id: '#TG-4821', restaurant: 'Mylapore Heritage Kitchen', date: '22 Dec 2026', total: 395, status: 'Preparing' },
+            { id: '#TG-4819', restaurant: 'Wok & Spice Bistro', date: '22 Dec 2026', total: 475, status: 'Order accepted' },
+            { id: '#TG-4792', restaurant: 'Coastal Curry House', date: '19 Dec 2026', total: 510, status: 'Completed' }
+          ]
+        },
+        {
+          id: 'CUST-1039',
+          name: 'Meera Krishnan',
+          email: 'meera.k@example.in',
+          city: 'Chennai, India',
+          regDate: '02 Sep 2026',
+          status: 'Active',
+          ordersCount: 12,
+          diet: 'Jain',
+          budget: '₹750',
+          prefs: 'South Indian, North Indian • Mild spice',
+          allergens: ['None declared'],
+          orders: [
+            { id: '#TG-4825', restaurant: 'Mylapore Heritage Kitchen', date: '22 Dec 2026', total: 580, status: 'Order placed' }
+          ]
+        },
+        {
+          id: 'CUST-1034',
+          name: 'Kavya Reddy',
+          email: 'kavya.reddy@example.in',
+          city: 'Hyderabad, India',
+          regDate: '19 Sep 2026',
+          status: 'Active',
+          ordersCount: 9,
+          diet: 'Vegan',
+          budget: '₹800',
+          prefs: 'Coastal, South Indian • Spicy',
+          allergens: ['Dairy'],
+          orders: [
+            { id: '#TG-4815', restaurant: 'Coastal Curry House', date: '22 Dec 2026', total: 680, status: 'Ready' }
+          ]
+        },
+        {
+          id: 'CUST-1028',
+          name: 'Divya Subramanian',
+          email: 'divya.s@example.in',
+          city: 'Chennai, India',
+          regDate: '05 Oct 2026',
+          status: 'Restricted',
+          ordersCount: 4,
+          diet: 'Vegetarian',
+          budget: '₹500',
+          prefs: 'Chinese, Fast Food • Medium spice',
+          allergens: ['Soy', 'Gluten'],
+          orders: [
+            { id: '#TG-4712', restaurant: 'Wok & Spice Bistro', date: '04 Dec 2026', total: 280, status: 'Cancelled' }
+          ]
+        }
+      ];
+
+      const eventsTbody = document.getElementById('events-tbody');
+      const eventsEmpty = document.getElementById('events-empty');
+      const customersTbody = document.getElementById('customers-tbody');
+
+      const globalSearch = document.getElementById('global-search');
+      const fCat = document.getElementById('filter-event-cat');
+      const fSev = document.getElementById('filter-event-sev');
+      const fDate = document.getElementById('filter-event-date');
+      const custStatusFilter = document.getElementById('customer-status-filter');
+
+      function sevBadge(sev) {
+        if (sev === 'Critical' || sev === 'High') return 'bg-error-container text-on-error-container';
+        if (sev === 'Medium') return 'bg-warning-container text-on-warning-container';
+        return 'bg-surface-subtle text-primary-text';
+      }
+
+      function renderEvents() {
+        const q = globalSearch.value.trim().toLowerCase();
+        const cat = fCat.value;
+        const sev = fSev.value;
+        const dt = fDate.value;
+
+        const filtered = SAFETY_EVENTS.filter(ev => {
+          if (q && !ev.id.toLowerCase().includes(q) && !ev.type.toLowerCase().includes(q) && !ev.userRef.toLowerCase().includes(q)) return false;
+          if (cat !== 'all' && ev.category !== cat) return false;
+          if (sev !== 'all' && ev.severity !== sev) return false;
+          if (dt !== 'all' && ev.bucket !== dt) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          eventsTbody.innerHTML = '';
+          eventsEmpty.hidden = false;
+          return;
+        }
+        eventsEmpty.hidden = true;
+        eventsTbody.innerHTML = filtered.map(ev => `
+          <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+            <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-primary-text whitespace-nowrap">${ev.id}</td>
+            <td class="py-gutter-sm px-gutter-md text-body-sm text-primary-text">${ev.type}</td>
+            <td class="py-gutter-sm px-gutter-md text-body-sm text-text-muted whitespace-nowrap">${ev.time}</td>
+            <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-text-muted whitespace-nowrap">${ev.userRef}</td>
+            <td class="py-gutter-sm px-gutter-md text-body-sm text-primary-text whitespace-nowrap">${ev.result}</td>
+            <td class="py-gutter-sm px-gutter-md whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm ${sevBadge(ev.severity)}">${ev.severity}</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderCustomers() {
+        const q = globalSearch.value.trim().toLowerCase();
+        const st = custStatusFilter.value;
+
+        const filtered = CUSTOMERS.filter(c => {
+          if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q) && !c.email.toLowerCase().includes(q)) return false;
+          if (st !== 'all' && c.status !== st) return false;
+          return true;
+        });
+
+        customersTbody.innerHTML = filtered.map(c => {
+          const stClass = c.status === 'Active' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container';
+          return `
+            <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+              <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-primary-text whitespace-nowrap">${c.id}</td>
+              <td class="py-gutter-sm px-gutter-md text-body-md text-primary-text whitespace-nowrap">${c.name}</td>
+              <td class="py-gutter-sm px-gutter-md text-body-sm text-text-muted whitespace-nowrap">${c.email}</td>
+              <td class="py-gutter-sm px-gutter-md text-body-sm text-text-muted whitespace-nowrap">${c.regDate}</td>
+              <td class="py-gutter-sm px-gutter-md whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm ${stClass}">${c.status}</span>
+              </td>
+              <td class="py-gutter-sm px-gutter-md text-body-md text-primary-text text-center tabular-nums whitespace-nowrap">${c.ordersCount}</td>
+              <td class="py-gutter-sm px-gutter-md text-right whitespace-nowrap">
+                <button type="button" data-open-cust="${c.id}" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                  <span class="text-label-md">View details</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const custDrawer = document.getElementById('customer-drawer');
+      function openCustomerDrawer(custId) {
+        const c = CUSTOMERS.find(x => x.id === custId);
+        if (!c) return;
+        document.getElementById('drawer-cust-title').textContent = c.name;
+        const stBadge = document.getElementById('drawer-cust-status');
+        stBadge.textContent = c.status;
+        stBadge.className = `px-gutter-sm py-0.5 rounded-full text-label-sm shrink-0 ${c.status === 'Active' ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'}`;
+
+        document.getElementById('drawer-cust-id').textContent = c.id;
+        document.getElementById('drawer-cust-email').textContent = c.email;
+        document.getElementById('drawer-cust-meta').textContent = `${c.city} • Registered ${c.regDate}`;
+        document.getElementById('drawer-cust-diet').textContent = c.diet;
+        document.getElementById('drawer-cust-budget').textContent = c.budget;
+        document.getElementById('drawer-cust-prefs').textContent = c.prefs;
+
+        document.getElementById('drawer-cust-allergens').innerHTML = c.allergens.map(a =>
+          `<span class="px-2.5 py-0.5 rounded-full bg-surface text-primary-text text-label-sm border border-border">${a}</span>`
+        ).join('');
+
+        document.getElementById('drawer-cust-orders').innerHTML = c.orders.map(o => `
+          <div class="p-gutter-sm rounded-md border border-border bg-background flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-mono text-mono-sm text-primary-text">${o.id} • <span class="font-body text-body-sm">${o.restaurant}</span></p>
+              <p class="text-label-sm text-text-muted">${o.date} • ${o.status}</p>
+            </div>
+            <p class="text-label-lg text-primary-text tabular-nums">₹${o.total}</p>
+          </div>
+        `).join('');
+
+        custDrawer.hidden = false;
+      }
+
+      customersTbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-cust]');
+        if (btn) openCustomerDrawer(btn.getAttribute('data-open-cust'));
+      });
+
+      document.getElementById('close-cust-drawer').addEventListener('click', () => {
+        custDrawer.hidden = true;
+      });
+      custDrawer.addEventListener('click', (e) => {
+        if (e.target === custDrawer) custDrawer.hidden = true;
+      });
+
+      document.getElementById('reset-events-btn').addEventListener('click', () => {
+        fCat.value = 'all';
+        fSev.value = 'all';
+        fDate.value = 'all';
+        globalSearch.value = '';
+        renderEvents();
+        renderCustomers();
+      });
+
+      [globalSearch, fCat, fSev, fDate].forEach(el => {
+        el.addEventListener('input', () => { renderEvents(); renderCustomers(); });
+        el.addEventListener('change', () => { renderEvents(); });
+      });
+      custStatusFilter.addEventListener('change', renderCustomers);
+
+      renderEvents();
+      renderCustomers();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Twiggy Genie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4E0078',
+        'primary-container': '#FCECFF',
+        'on-primary-container': '#4E0078',
+        'secondary': '#8E44AD',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEEBFF',
+        'on-secondary-container': '#520071',
+        'accent': '#FF8A3D',
+        'on-accent': '#24212B',
+        'accent-hover': '#E07226',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#763300',
+        'accent-text': '#9A4600',
+        'background': '#F8F8FC',
+        'on-background': '#24212B',
+        'surface': '#FFFFFF',
+        'on-surface': '#24212B',
+        'surface-subtle': '#F3EEFF',
+        'surface-hover': '#F8F8FC',
+        'primary-text': '#24212B',
+        'secondary-text': '#777482',
+        'text-muted': '#5F5D6A',
+        'border': '#EAE8EF',
+        'border-strong': '#C9C4D4',
+        'success': '#239B70',
+        'on-success': '#002114',
+        'success-container': '#E6F7F0',
+        'on-success-container': '#005138',
+        'warning': '#F2A541',
+        'on-warning': '#2B1700',
+        'warning-container': '#FFEEDF',
+        'on-warning-container': '#663E00',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-solid': '#AF2E32',
+        'on-error-solid': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8D131D',
+        'dev-bg': '#0C111E',
+        'dev-surface': '#141926',
+        'dev-elevated': '#1C2333',
+        'dev-border': '#2A334A',
+        'dev-text': '#F3F5FA',
+        'dev-muted': '#A0AAC2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+        'sidebar-width': '260px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'toast-slide': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-primary-text font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED CUSTOMER SIDEBAR -->
+    <aside data-component-id="navigation-default" data-component-type="navigation" data-component-variant="sidebar" aria-label="Customer navigation" class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-surface border-r border-border p-gutter-md flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Twiggy Genie</p>
+            <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">AI Food Concierge</p>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../customer-dashboard/CustomerDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Home</span>
+          </a>
+          <a href="../ai-genie/AiGenieAssistant.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">AI Genie</span>
+            </span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">Live</span>
+          </a>
+          <a href="../explore-restaurants/ExploreRestaurants.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore Restaurants</span>
+          </a>
+          <a href="../my-cart/MyCart.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Cart</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent">
+              <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+            </span>
+          </a>
+          <a href="../my-orders/MyOrders.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Orders</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Favorites</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-border">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-surface-hover hover:text-primary-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help and Support</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-text-muted hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION -->
+      <header data-component-id="navigation-topbar" data-component-type="header" data-component-variant="topbar" class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text leading-tight">Good afternoon, Andrew!</p>
+          <button type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-subtle border border-border text-on-primary-container hover:border-border-strong transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="text-label-md">Chennai, India</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-xl">
+          <form role="search" class="relative flex items-center flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search restaurants or dishes" placeholder="Search restaurants or dishes..." class="w-full h-10 pl-10 pr-gutter-md rounded-full bg-background border border-border text-body-sm text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </form>
+
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+
+          <a href="#" aria-label="Andrew&#39;s profile" class="shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVm_8N46U1pEfFRR-UTPsITJTKKMAtYkcUN4jop31VZsBajgpSN4miICO9XdtDQzg558eSI7_d0uu3LDrkv7Wa3jjwNPS0VV_Q3rLsqTrbp0lBvf9BxfrAXv2oEg8rX9AXBQ9IbT-ZWmbIR9ma_0ngQly0SOi8U5F4U5lOqgy6usBNM_PRsD8KAxr3J8QHIAHlX_aMTwNyV_oD9HOTEknGDRV5KtJ-5IIbebK2u-LnGM0DATAlA" alt="Andrew&#39;s profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container">
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1220px] w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text">My Profile &amp; Preferences</h1>
+            <p data-design-text-token="body-lg" class="text-body-lg text-text-muted">Manage your personal details, dietary rules, allergen safeguards, and security.</p>
+          </div>
+
+          <button type="button" id="save-all-btn" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Save Preferences</span>
+          </button>
+        </section>
+
+        <!-- SAVE TOAST BANNER -->
+        <div id="save-toast" hidden role="status" class="rounded-lg p-gutter-md bg-success-container text-on-success-container border border-success flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Your profile, allergen safeguards, and budget preferences have been updated.</span>
+          </div>
+        </div>
+
+        <!-- SETTINGS GRID -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT COLUMN (7 cols) -->
+          <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- 1. PERSONAL INFORMATION -->
+            <section aria-labelledby="personal-info-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">badge</span>
+                  <h2 id="personal-info-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Personal Information</h2>
+                </div>
+                <button type="button" id="edit-profile-btn" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-md bg-surface-subtle text-on-primary-container hover:bg-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Edit profile</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVm_8N46U1pEfFRR-UTPsITJTKKMAtYkcUN4jop31VZsBajgpSN4miICO9XdtDQzg558eSI7_d0uu3LDrkv7Wa3jjwNPS0VV_Q3rLsqTrbp0lBvf9BxfrAXv2oEg8rX9AXBQ9IbT-ZWmbIR9ma_0ngQly0SOi8U5F4U5lOqgy6usBNM_PRsD8KAxr3J8QHIAHlX_aMTwNyV_oD9HOTEknGDRV5KtJ-5IIbebK2u-LnGM0DATAlA" alt="Andrew Thomas profile photo" class="w-20 h-20 rounded-full object-cover border-2 border-primary-container shrink-0">
+                <div class="flex flex-col gap-1">
+                  <p data-design-text-token="title-md" class="font-headline text-title-md text-primary-text">Andrew Thomas</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Chennai, India • Member since 2025</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Full name</span>
+                  <input id="input-fullname" type="text" value="Andrew Thomas" readonly class="profile-input h-10 px-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                </label>
+
+                <label class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Email</span>
+                  <input id="input-email" type="email" value="andrew.thomas@chennaimail.in" readonly class="profile-input h-10 px-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                </label>
+
+                <label class="flex flex-col gap-1 sm:col-span-2">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Phone number</span>
+                  <input id="input-phone" type="tel" value="+91 98401 24680" readonly class="profile-input h-10 px-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text tabular-nums focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                </label>
+              </div>
+            </section>
+
+            <!-- 2. FOOD PREFERENCES -->
+            <section aria-labelledby="food-prefs-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm border-b border-border pb-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">restaurant_menu</span>
+                <h2 id="food-prefs-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Food Preferences</h2>
+              </div>
+
+              <!-- Dietary Mode -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Dietary Preference</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Dietary preference">
+                  <button type="button" role="radio" aria-checked="true" data-diet="Vegetarian" class="diet-choice px-gutter-md py-gutter-sm rounded-md border border-primary bg-primary-container text-on-primary-container text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Vegetarian</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-diet="Vegan" class="diet-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Vegan</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-diet="Non-vegetarian" class="diet-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Non-vegetarian</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-diet="Jain" class="diet-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Jain</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preferred Cuisines -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Preferred Cuisines</span>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <button type="button" aria-pressed="true" class="cuisine-pill px-gutter-md py-1.5 rounded-full border border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">South Indian</span>
+                  </button>
+                  <button type="button" aria-pressed="true" class="cuisine-pill px-gutter-md py-1.5 rounded-full border border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Coastal</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="cuisine-pill px-gutter-md py-1.5 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">North Indian</span>
+                  </button>
+                  <button type="button" aria-pressed="true" class="cuisine-pill px-gutter-md py-1.5 rounded-full border border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Chinese</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="cuisine-pill px-gutter-md py-1.5 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Millet Bowls</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preferred Spice Level -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Preferred Spice Level</span>
+                <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Preferred spice level">
+                  <button type="button" role="radio" aria-checked="false" class="spice-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Mild</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="true" class="spice-choice px-gutter-md py-gutter-sm rounded-md border border-accent bg-accent-container text-on-accent-container text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Medium</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="spice-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change">
+                    <span data-design-text-token="label-md" class="text-label-md">Spicy</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. ALLERGEN SETTINGS -->
+            <section aria-labelledby="allergen-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm border-b border-border pb-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">health_and_safety</span>
+                <h2 id="allergen-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Allergen Settings</h2>
+              </div>
+
+              <!-- Enforcement Warning -->
+              <div role="note" class="p-gutter-md rounded-md bg-warning-container text-on-warning-container border border-warning flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <p data-design-text-token="body-md" class="text-body-md text-pretty">
+                  <strong>Active Safety Enforcement:</strong> Allergen preferences are enforced during AI Genie recommendations, menu filtering, and cart checkout validation.
+                </p>
+              </div>
+
+              <!-- Multi-select Allergen Checkboxes -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="group" aria-label="Allergens to exclude">
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-border bg-background cursor-pointer hover:border-primary">
+                  <input type="checkbox" class="rounded border-border-strong text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Dairy</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-border bg-background cursor-pointer hover:border-primary">
+                  <input type="checkbox" class="rounded border-border-strong text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Gluten</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-border bg-background cursor-pointer hover:border-primary">
+                  <input type="checkbox" class="rounded border-border-strong text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Soy</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-primary bg-primary-container cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-primary text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-primary-container">Peanut</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-primary bg-primary-container cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-primary text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-primary-container">Tree nuts</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-border bg-background cursor-pointer hover:border-primary">
+                  <input type="checkbox" class="rounded border-border-strong text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-primary-text">Egg</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-gutter-sm rounded-md border border-primary bg-primary-container cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-primary text-primary focus:ring-primary">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-primary-container">Shellfish</span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN (5 cols) -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- 4. BUDGET SETTINGS -->
+            <section aria-labelledby="budget-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>
+                  <h2 id="budget-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Budget Settings</h2>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-primary-text">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-mono">Currency: INR</span>
+                </span>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Default meal budget (₹)</span>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3.5 text-body-md text-text-muted font-mono">₹</span>
+                  <input id="input-budget" type="number" value="600" min="100" step="50" class="w-full h-10 pl-8 pr-gutter-md rounded-md bg-background border border-border text-body-md text-primary-text tabular-nums focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                </div>
+              </label>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-budget="300" class="budget-preset px-gutter-md py-1 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹300</span>
+                </button>
+                <button type="button" data-budget="500" class="budget-preset px-gutter-md py-1 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹500</span>
+                </button>
+                <button type="button" data-budget="600" class="budget-preset px-gutter-md py-1 rounded-full border border-primary bg-primary-container text-on-primary-container">
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹600</span>
+                </button>
+                <button type="button" data-budget="1000" class="budget-preset px-gutter-md py-1 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle">
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹1,000</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 5. NOTIFICATIONS -->
+            <section aria-labelledby="notifications-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm border-b border-border pb-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">notifications_active</span>
+                <h2 id="notifications-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Notifications</h2>
+              </div>
+
+              <label class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-background border border-border cursor-pointer">
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">Order updates</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Kitchen acceptance, prep, and ready alerts</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded border-border-strong text-primary focus:ring-primary">
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-background border border-border cursor-pointer">
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">Account notifications</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Sign-in alerts and preference confirmations</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded border-border-strong text-primary focus:ring-primary">
+              </label>
+            </section>
+
+            <!-- 6. ACCOUNT SECURITY -->
+            <section aria-labelledby="security-heading" class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm border-b border-border pb-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">lock</span>
+                <h2 id="security-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-text">Account Security</h2>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="label-lg" class="text-label-lg text-primary-text">Password</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Last changed 45 days ago</p>
+                </div>
+                <button type="button" id="toggle-pw-btn" class="shrink-0 px-gutter-md py-1.5 rounded-md border border-border bg-surface text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Change password</span>
+                </button>
+              </div>
+
+              <!-- Inline Change Password Form -->
+              <div id="change-pw-panel" hidden class="p-gutter-md rounded-md bg-background border border-border flex flex-col gap-gutter-sm">
+                <input type="password" placeholder="Current password" aria-label="Current password" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                <input type="password" placeholder="New password" aria-label="New password" class="h-9 px-gutter-md rounded-md bg-surface border border-border text-body-sm text-primary-text">
+                <button type="button" id="save-pw-btn" class="self-end px-gutter-md py-1.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover">
+                  <span data-design-text-token="label-md" class="text-label-md">Update password</span>
+                </button>
+              </div>
+
+              <!-- Active Sessions -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border">
+                <span data-design-text-token="label-md" class="text-label-md text-primary-text">Active sessions</span>
+                <div class="p-gutter-sm rounded-md bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">laptop_mac</span>
+                    <div>
+                      <p data-design-text-token="label-md" class="text-label-md text-primary-text">Chrome on macOS</p>
+                      <p data-design-text-token="label-sm" class="text-label-sm text-text-muted">Chennai, India • Current session</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Active</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-border">
+                <a href="#" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-error-container text-on-error-container hover:opacity-90 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Logout</span>
+                </a>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const editBtn = document.getElementById('edit-profile-btn');
+      const inputs = Array.from(document.querySelectorAll('.profile-input'));
+      let editing = false;
+
+      editBtn.addEventListener('click', function () {
+        editing = !editing;
+        inputs.forEach(function (inp) {
+          inp.readOnly = !editing;
+          inp.classList.toggle('bg-surface', editing);
+          inp.classList.toggle('bg-background', !editing);
+        });
+        editBtn.querySelector('span[data-design-text-token]').textContent = editing ? 'Done editing' : 'Edit profile';
+        if (editing) inputs[0].focus();
+      });
+
+      document.querySelectorAll('.diet-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.diet-choice').forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active
+              ? 'diet-choice px-gutter-md py-gutter-sm rounded-md border border-primary bg-primary-container text-on-primary-container text-center transition-colors duration-state-change'
+              : 'diet-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change';
+          });
+        });
+      });
+
+      document.querySelectorAll('.cuisine-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          btn.className = !pressed
+            ? 'cuisine-pill px-gutter-md py-1.5 rounded-full border border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change'
+            : 'cuisine-pill px-gutter-md py-1.5 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle transition-colors duration-state-change';
+        });
+      });
+
+      document.querySelectorAll('.spice-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.spice-choice').forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active
+              ? 'spice-choice px-gutter-md py-gutter-sm rounded-md border border-accent bg-accent-container text-on-accent-container text-center transition-colors duration-state-change'
+              : 'spice-choice px-gutter-md py-gutter-sm rounded-md border border-border bg-background text-primary-text hover:bg-surface-subtle text-center transition-colors duration-state-change';
+          });
+        });
+      });
+
+      const budgetInput = document.getElementById('input-budget');
+      document.querySelectorAll('.budget-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          budgetInput.value = btn.dataset.budget;
+          document.querySelectorAll('.budget-preset').forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'budget-preset px-gutter-md py-1 rounded-full border border-primary bg-primary-container text-on-primary-container'
+              : 'budget-preset px-gutter-md py-1 rounded-full border border-border bg-background text-primary-text hover:bg-surface-subtle';
+          });
+        });
+      });
+
+      const pwBtn = document.getElementById('toggle-pw-btn');
+      const pwPanel = document.getElementById('change-pw-panel');
+      pwBtn.addEventListener('click', function () {
+        pwPanel.hidden = !pwPanel.hidden;
+      });
+      document.getElementById('save-pw-btn').addEventListener('click', function () {
+        pwPanel.hidden = true;
+      });
+
+      const saveToast = document.getElementById('save-toast');
+      document.getElementById('save-all-btn').addEventListener('click', function () {
+        saveToast.hidden = false;
+        setTimeout(function () { saveToast.hidden = true; }, 3000);
+      });
+    })();
+  </script>
+
+
+</body></html>

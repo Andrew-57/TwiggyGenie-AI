@@ -1,0 +1,53 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
+  theme: {
+    extend: {
+      colors: {
+        primary: "#6A1B9A",
+        "on-primary": "#FFFFFF",
+        "primary-hover": "#4E0078",
+        "primary-container": "#FCECFF",
+        "on-primary-container": "#4E0078",
+        secondary: "#8E44AD",
+        "on-secondary": "#FFFFFF",
+        "secondary-container": "#FEEBFF",
+        "on-secondary-container": "#520071",
+        accent: "#FF8A3D",
+        "on-accent": "#24212B",
+        "accent-hover": "#E07226",
+        "accent-container": "#FFEDE5",
+        "on-accent-container": "#763300",
+        "accent-text": "#9A4600",
+        background: "#F8F8FC",
+        "on-background": "#24212B",
+        surface: "#FFFFFF",
+        "on-surface": "#24212B",
+        "surface-subtle": "#F3EEFF",
+        "surface-hover": "#F8F8FC",
+        "primary-text": "#24212B",
+        "secondary-text": "#777482",
+        "text-muted": "#5F5D6A",
+        border: "#EAE8EF",
+        "border-strong": "#C9C4D4",
+        success: "#239B70",
+        "success-container": "#E6F7F0",
+        "on-success-container": "#005138",
+        warning: "#F2A541",
+        "warning-container": "#FFEEDF",
+        "on-warning-container": "#663E00",
+        error: "#E05252",
+        "error-container": "#FFEDEB",
+        "on-error-container": "#8D131D",
+      },
+      fontFamily: {
+        display: ['"Wix Madefor Display"', "sans-serif"],
+        sans: ['"Inter"', "sans-serif"],
+        mono: ['"Red Hat Mono"', "monospace"],
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;
