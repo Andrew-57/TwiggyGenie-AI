@@ -43,32 +43,6 @@ export default function LoginPage() {
     setFieldErrors({});
   };
 
-  const quickDemo = async (role: "customer" | "admin") => {
-    setLoading(true);
-    setError("");
-    setSuccess("");
-    setFieldErrors({});
-    try {
-      const data = await apiFetch<{ token: string }>("/api/eval/token", {
-        method: "POST",
-        body: JSON.stringify({
-          diet: "veg",
-          allergens: ["peanut"],
-          city: "Bengaluru",
-          budget: 500,
-          role,
-        }),
-      });
-      setToken(data.token);
-      setSuccess("Signed in successfully. Redirecting...");
-      router.push(role === "admin" ? "/admin" : "/");
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const validate = () => {
     const errs: Record<string, string> = {};
     const email = form.email.trim();
@@ -331,7 +305,7 @@ export default function LoginPage() {
                     )}
                   </label>
 
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center text-xs">
                     <label className="inline-flex items-center gap-2 cursor-pointer select-none">
                       <input
                         type="checkbox"
@@ -341,13 +315,6 @@ export default function LoginPage() {
                       />
                       <span className="text-primary-text">Remember me</span>
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => quickDemo("customer")}
-                      className="font-semibold text-primary hover:text-primary-hover transition"
-                    >
-                      Try instant demo
-                    </button>
                   </div>
 
                   <motion.button
@@ -525,29 +492,6 @@ export default function LoginPage() {
                 </motion.form>
               )}
             </AnimatePresence>
-
-            {/* Quick Customer Demo Strip */}
-            <div className="pt-4 border-t border-border space-y-2">
-              <motion.button
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                transition={SPRING_SNAPPY}
-                type="button"
-                disabled={loading}
-                onClick={() => quickDemo("customer")}
-                className="w-full py-2.5 px-4 rounded-xl bg-primary-container hover:bg-secondary-container text-primary text-xs font-semibold transition"
-              >
-                Instant Customer Demo (Veg, No Peanuts)
-              </motion.button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => quickDemo("admin")}
-                className="w-full py-2 px-3 rounded-xl bg-background border border-border hover:border-primary/40 text-secondary-text hover:text-primary-text text-[11px] font-semibold transition"
-              >
-                Admin Demo
-              </button>
-            </div>
           </div>
         </motion.div>
       </main>
