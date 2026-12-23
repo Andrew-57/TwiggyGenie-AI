@@ -18,6 +18,7 @@ interface Message {
   content: string;
   tool_calls?: any[];
   model?: string;
+  fallback_reason?: string;
 }
 
 function renderInline(text: string): React.ReactNode[] {
@@ -110,7 +111,13 @@ export default function GenieChatPage() {
       });
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: data.reply, tool_calls: data.tool_calls, model: data.model },
+        {
+          role: "assistant",
+          content: data.reply,
+          tool_calls: data.tool_calls,
+          model: data.model,
+          fallback_reason: data.fallback_reason,
+        },
       ]);
       if (data.cart) setCart(data.cart);
     } catch (err: any) {
@@ -173,7 +180,9 @@ export default function GenieChatPage() {
                     {m.role === "assistant" ? <SafeMarkdown content={m.content} /> : m.content}
                     {m.role === "assistant" && m.model && (
                       <div className="mt-2 pt-1.5 border-t border-border/60 text-[10px] font-mono text-secondary-text">
-                        {m.model === "fallback-deterministic"
+                        {m.fallback_reason
+                          ? m.fallback_reason
+                          : m.model === "fallback-deterministic"
                           ? "Mode: deterministic fallback (live LLM unavailable)"
                           : `Model: ${m.model}`}
                       </div>

@@ -646,9 +646,17 @@ async def run_genie_agent(db: Session, user: User, messages: List[Dict[str, str]
         final_state = app_graph.invoke({"messages": lc_messages})
         reply = final_state["messages"][-1].content
     except Exception as exc:
-        _record_trace(db, user.id, "openrouter_llm", "error", int((time.time() - start) * 1000), type(exc).__name__)
+        err_name = type(exc).__name__
+        _record_trace(db, user.id, "openrouter_llm", "error", int((time.time() - start) * 1000), err_name)
+        if not traces:
+            fallback_res = await _run_fallback_agent(db, user, messages)
+            fallback_res["error"] = err_name
+            fallback_res["fallback_reason"] = f"Live LLM ({model_name}) unavailable ({err_name}); using deterministic fallback."
+            fallback_res["model"] = "fallback-deterministic"
+            fallback_res["latency_ms"] = int((time.time() - start) * 1000)
+            return fallback_res
         return {
-            "reply": "I'm having trouble reaching the AI provider right now. Please try again in a moment.",
+            "reply": "The AI provider stopped mid-request. Please review your cart before trying again.",
             "tool_calls": traces,
             "cart": commerce.view_cart(db, user),
             "latency_ms": int((time.time() - start) * 1000),
@@ -658,7 +666,7 @@ async def run_genie_agent(db: Session, user: User, messages: List[Dict[str, str]
             "total_tokens": usage_totals["total_tokens"],
             "tokens_used": usage_totals["total_tokens"],
             "estimated_cost_usd": None,
-            "error": type(exc).__name__,
+            "error": err_name,
         }
 
     return {
