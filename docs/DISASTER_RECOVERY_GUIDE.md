@@ -21,7 +21,6 @@ Tested live on 2026-12-23 into `/tmp/restored.db` (`restored_ok: ok`, `120` rest
    ```
 2. Stop writers: `docker compose stop backend`.
 3. Copy verified backup to `/data/twiggy.db`, remove stale `-wal`/`-shm` files, ensure `chown 10001:10001 /data/twiggy.db`.
-4. Start backend: `docker compose start backend` and verify `GET /api/developer/health`.
 
 ## Note on Off-Host Backups
 Schedule daily `backup.db` copies to encrypted off-host object storage (e.g., S3/GCS) before public production launch.

@@ -14,5 +14,5 @@
   - Soft Sage: `#E5EFEA` (subtle containers)
   - Tomato Coral: `#E36D50` (promotional highlights)
   - White: `#FFFFFF` (cards & surfaces)
-- **Backend**: FastAPI + SQLAlchemy + SQLite/PostgreSQL (`backend/`), with JWT auth, role-based access (`customer`, `admin`, `developer`), Commerce API, Admin API, Developer/Telemetry API, and LangGraph + OpenRouter Genie Agent.
+- **Backend**: FastAPI + SQLAlchemy + SQLite/PostgreSQL (`backend/`), with JWT auth, role-based access (`customer`, `admin`), Commerce API, Admin API/Telemetry API, and LangGraph + OpenRouter Genie Agent.
 - **MCP Server**: Official Python MCP SDK (`FastMCP` Streamable HTTP) at `/mcp` (`mcp_server/`).

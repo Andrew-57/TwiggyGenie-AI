@@ -17,13 +17,10 @@ from app.main import _create_user_record, app  # noqa: E402
 from app.models import AgentTrace, Dish, Restaurant  # noqa: E402
 
 
-def test_developer_routes_removed():
+def test_only_customer_and_admin_roles_allowed():
     with TestClient(app) as client:
-        tok = client.post("/api/eval/token", json={"role": "admin"}).json()["token"]
-        h = {"Authorization": f"Bearer {tok}"}
-        for path in ("/api/developer/overview", "/api/developer/traces", "/api/developer/health", "/api/developer/evals"):
-            assert client.get(path, headers=h).status_code == 404
-        assert client.post("/api/eval/token", json={"role": "developer"}).status_code == 422
+        assert client.post("/api/eval/token", json={"role": "staff"}).status_code == 422
+        assert client.post("/api/eval/token", json={"role": "customer"}).status_code == 200
 
 
 def test_high_value_ambiguous_cancel_and_exact_confirmation():

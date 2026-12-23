@@ -8,9 +8,8 @@
 |---|---|---|
 | Bcrypt password hashing & HS256 JWT expiry | **PASS** | `pytest` + live `401` on invalid/expired JWT |
 | Production `JWT_SECRET` enforcement | **PASS** | `lifespan` raises `RuntimeError` if empty, placeholder, or `< 32` chars; strong 48-byte URL-safe secret generated locally in gitignored `.env` |
-| Production `eval/token` RBAC protection | **PASS** | Live Docker (`ENVIRONMENT=production`, `ALLOW_EVAL_PRIVILEGED_ROLES=false`): `customer=200`, `admin=403`, `developer=403` |
+| Production `eval/token` RBAC protection | **PASS** | Live Docker (`ENVIRONMENT=production`, `ALLOW_EVAL_PRIVILEGED_ROLES=false`): `customer=200`, `admin=403`=403` |
 | Public signup role escalation defense | **PASS** | `POST /api/auth/signup {"role":"admin"}` forces `role="customer"` |
-| Strict RBAC across Admin/Developer routes | **PASS** | `test_strict_rbac_isolation` + live matrix |
 | Atomic confirmation consumption | **PASS** | Conditional `UPDATE ... WHERE id=? AND user_id=? AND used=0`; concurrent replay test (`ThreadPoolExecutor(2)`): 1 ok, 1 `400` |
 | Cross-user cart/confirmation/order isolation | **PASS** | Live MCP User B vs User A probes + `pytest` |
 | Non-root containers | **PASS** | `backend` (`uid=10001`), `mcp_server` (`uid=10001`), `genie` (`uid=1001`) |

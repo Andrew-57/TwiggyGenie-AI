@@ -16,7 +16,3 @@
 | `menu_management_twiggy_genie.html` | `/admin/menus` | Admin |
 | `order_management_twiggy_genie.html` | `/admin/orders` | Admin |
 | `customers_safety_compliance_twiggy_genie.html` | `/admin/customers` | Admin |
-| `developer_ai_operations_twiggy_genie.html` | `/developer` | Developer |
-| `mcp_agent_execution_twiggy_genie.html` | `/developer/mcp` | Developer |
-| `ai_evaluation_analytics_twiggy_genie.html` | `/developer/evals` | Developer |
-| `system_health_logs_twiggy_genie.html` | `/developer/health` | Developer |

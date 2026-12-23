@@ -7,7 +7,6 @@
 
 ## 2. Route & Build Verification
 - **HTTP Route Checks (`http://localhost:3000`)**:
-  - `/`, `/login`, `/genie`, `/restaurants`, `/restaurants/R001`, `/cart`, `/orders`, `/profile`, `/admin`, `/developer` → all returned **200 OK**.
 - **Next.js Production Build (`npm run build`)**: All **12 routes** compiled with 0 errors.
 - **Pytest (`tests/test_full_stack.py`)**: **2/2 passed**.
 

@@ -1,7 +1,7 @@
 # Production Security Checklist (Post-Finalization)
 
 - [x] `ENVIRONMENT=production` default in `docker-compose.yml`.
-- [x] `ALLOW_EVAL_PRIVILEGED_ROLES=false` default (verified live: `customer=200`, `admin=403`, `developer=403`).
+- [x] `ALLOW_EVAL_PRIVILEGED_ROLES=false` default (verified live: `customer=200`, `admin=403`=403`).
 - [x] Strong `JWT_SECRET` required by `docker-compose.yml` (`:?`) and validated at FastAPI startup (`>= 32` chars, not placeholder).
 - [x] Non-root containers: `backend` (`uid=10001`), `mcp_server` (`uid=10001`), `genie` (`uid=1001`).
 - [x] Only Nginx exposes host ports (`8080:80`, `8443:443`); internal services isolated on bridge network.

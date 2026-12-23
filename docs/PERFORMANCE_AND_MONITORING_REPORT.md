@@ -37,9 +37,7 @@
 ## 4. Observability Implemented
 - **Request Correlation:** `X-Request-ID` generated/forwarded on every FastAPI request.
 - **Structured Request Logs:** `req_id`, `method`, `path`, `status`, `latency_ms` (zero Authorization headers, bodies, or tokens logged).
-- **Agent Traces (`AgentTrace` table):** Records tool name, status, latency, and sanitized summary (redacts `sk-or-*`, `Bearer *`, and emails) visible in `/developer`.
 - **Safety Events (`SafetyEvent` table):** Logs `diet_block`, `allergen_block`, `closed_restaurant`, `invalid_confirmation`, `reused_confirmation`, `expired_confirmation`, `modified_cart_confirmation`, and `unauthorized_order_access` visible in `/admin`.
-- **Health Checks:** Live checks on `/health`, MCP `/health`, and `/api/developer/health` (DB `SELECT 1`, MCP reachability, LLM key flag).
 
 ## 5. Known Optimization Notes
 - `mcp_server/Dockerfile` currently installs full `backend/requirements.txt` (includes `langgraph`/`sqlalchemy`); splitting a minimal `mcp_server/requirements.txt` would shrink the image.

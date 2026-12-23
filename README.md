@@ -114,7 +114,7 @@ docker compose config --quiet
 ## Walkthrough Prep Notes
 1. **Why `confirmation_id` lives in code:** LLMs can hallucinate approval or be steered by prompt-injected restaurant text (`R041`, `R096`, `R111` claim orders are "pre-approved"). Enforcing a server-generated, 10-minute, user-bound, SHA-256 cart-fingerprinted `confirmation_id` consumed via an **atomic conditional `UPDATE`** guarantees `place_order` cannot fire without a fresh preview, cannot race/replay, and fails after cart or diet changes.
 2. **How Genie decides to ask vs. act:** Ambiguous requests (`"something nice"`, `"make it two"` on empty cart) or ambiguous replies during a pending confirmation (`"looks good maybe"`) ask one concise clarifying question without mutating the cart. High-value orders (`> ₹2,000`) always reject bare `"yes"` and require confirming the exact total amount.
-3. **Real evaluation defects caught & fixed:** (a) `"looks good maybe"` after a `₹3,430` preview mutated the cart to `₹3,773` (fixed via explicit pending-confirmation state), (b) `"chicken biryani for two under 300"` filtered per-dish and added `₹462` (fixed to total-budget math), (c) `"bina peanut"` falsely triggered allergen refusal (fixed with boundary-safe Hinglish negation stripping), and (d) `dev_health` replaced `/mcp` inside hostname `http://mcp_server:8001/mcp` (fixed via `urlsplit`).
+3. **Real evaluation defects caught & fixed:** (a) `"looks good maybe"` after a `₹3,430` preview mutated the cart to `₹3,773` (fixed via explicit pending-confirmation state), (b) `"chicken biryani for two under 300"` filtered per-dish and added `₹462` (fixed to total-budget math), and (c) `"bina peanut"` falsely triggered allergen refusal (fixed with boundary-safe Hinglish negation stripping).
 
 ---
 

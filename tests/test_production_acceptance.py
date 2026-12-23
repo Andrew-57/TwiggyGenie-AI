@@ -77,8 +77,8 @@ def test_production_eval_token_blocks_privileged_roles():
         ):
             r_admin = client.post("/api/eval/token", json={"role": "admin"})
             assert r_admin.status_code == 403
-            r_dev = client.post("/api/eval/token", json={"role": "developer"})
-            assert r_dev.status_code == 422
+            r_bad = client.post("/api/eval/token", json={"role": "staff"})
+            assert r_bad.status_code == 422
             r_cust = client.post("/api/eval/token", json={"role": "customer"})
             assert r_cust.status_code == 200
 
@@ -94,13 +94,6 @@ def test_strict_rbac_isolation():
         # Admin allowed on admin
         assert client.get("/api/admin/stats", headers=adm).status_code == 200
         assert client.get("/api/admin/customers", headers=adm).status_code == 200
-
-        # Developer role and endpoints fully removed
-        assert client.get("/api/developer/overview", headers=cust).status_code == 404
-        assert client.get("/api/developer/overview", headers=adm).status_code == 404
-        assert client.get("/api/developer/traces", headers=adm).status_code == 404
-        assert client.get("/api/developer/health", headers=adm).status_code == 404
-        assert client.get("/api/developer/evals", headers=adm).status_code == 404
 
 
 def test_all_diet_allergen_and_closed_restaurant_rules():

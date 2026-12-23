@@ -18,5 +18,4 @@
 1. Open Chrome and navigate to `chrome://inspect/#remote-debugging` to enable remote debugging (or open `http://localhost:3000/login` directly).
 2. Click **Instant Customer Demo (Veg, No Peanuts)** → verify `/`, `/genie`, `/restaurants`, `/restaurants/R001`, `/cart`, `/orders`, and `/profile`.
 3. Sign out, click **Admin Demo** → verify `/admin` stats, restaurant open/close toggle, orders, and safety events.
-4. Sign out, click **Developer Demo** → verify `/developer` API health, MCP tool count, and agent traces.
 5. In Chrome DevTools (`F12`), check **Console** for 0 errors and test responsive presets (`1440×900`, `1280×800`, `768×1024`, `375×812`).

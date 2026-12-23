@@ -13,7 +13,7 @@ Replaced the temporary Forest Green / Saffron theme with the official **Twiggy G
 - `genie/tailwind.config.ts`
 - `genie/app/layout.tsx`
 - `genie/components/DashboardShell.tsx`
-- All 11 Next.js App Router pages (`genie/app/**/page.tsx`) across Customer, Admin, and Developer dashboards.
+- All 11 Next.js App Router pages (`genie/app/**/page.tsx`) across Customer, Admins.
 
 ## 3. Verification
 - `genie/` `npm run build`: All 12 routes compiled with 0 errors.

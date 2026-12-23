@@ -17,5 +17,4 @@
   - `/cart` → `200`
   - `/orders` → `200`
   - `/admin` → `200`
-  - `/developer` → `200`
 - **Backend Tests (`pytest tests/test_full_stack.py`)**: `2 passed`.

@@ -68,5 +68,4 @@ User B: `{"diet": "nonveg", "allergens": [], "city": "Bengaluru", "budget": 500}
 ## 4. Notable Findings
 
 1. **Error detail masking:** MCP SDK v2.4.0 returns generic `"Error executing tool <name>"` (`isError: true`) when tool functions raise `ValueError(detail)`. Guardrails work reliably, though raising `ToolError` (or returning structured error detail) would help external AI assistants explain *why* a dish or order was blocked.
-2. **Developer health URL bug:** Backend `GET /api/developer/health` falsely reports `mcp_server: "unreachable"` because `backend/app/main.py:444` runs `.replace("/mcp", "/health")` on `http://mcp_server:8001/mcp` → `http://health_server:8001/health`. Directly probing `http://mcp_server:8001/health` inside `aiopen2026-backend-1` returned `200 {"status":"ok","service":"twiggy-genie-mcp","tools":8}`.
 3. **Architecture note:** `mcp_server/server.py` has zero direct database access and forwards the caller's Bearer JWT to `backend:8000`. Note that the in-app Genie agent (`backend/app/agent.py`) binds to `commerce.*` in-process rather than making loopback HTTP calls to `/mcp`.

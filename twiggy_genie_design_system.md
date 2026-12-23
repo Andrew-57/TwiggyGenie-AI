@@ -1,11 +1,11 @@
 ---
 name: "Twiggy Genie"
-description: "A warm, intelligent UI design system uniting conversational AI food ordering with modern SaaS precision across customer, admin, and developer surfaces."
+description: "A warm, intelligent UI design system uniting conversational AI food ordering with modern SaaS precision across customer, admin surfaces."
 ---
 
 ## Overview
 
-Twiggy Genie is an AI-powered food ordering platform where customers discover restaurants, explore menus, receive personalized recommendations, manage carts, and place orders through natural conversation—supported by unified admin and developer operations dashboards.
+Twiggy Genie is an AI-powered food ordering platform where customers discover restaurants, explore menus, receive personalized recommendations, manage carts, and place orders through natural conversation—supported by unified admin operations dashboards.
 
 The visual identity pairs the **sensory warmth of premium food delivery** with the **structural clarity of modern SaaS**. Deep regal purple anchors brand authority and AI intelligence, vibrant orchid purple highlights active states and conversational intelligence, and warm tangerine orange sparks appetite and primary conversion moments. Crisp white surfaces float over a cool, whisper-light lavender-tinted canvas (`#F8F8FC`), framed by hairline borders (`#EAE8EF`) and generous whitespace so food photography, conversational threads, and operational metrics all breathe effortlessly.
 
@@ -72,7 +72,7 @@ colors:
 
 ## Typography
 
-Twiggy Genie pairs **Wix Madefor Display** for expressive, geometric headings with **Inter** for ultra-legible UI controls, menus, tables, and conversational chat, and **Red Hat Mono** for developer API keys, tool-execution payloads, and tabular order metrics (`tabular-nums`).
+Twiggy Genie pairs **Wix Madefor Display** for expressive, geometric headings with **Inter** for ultra-legible UI controls, menus, tables, and conversational chat, and **Red Hat Mono** for API keys, tool-execution payloads, and tabular order metrics (`tabular-nums`).
 
 Every display and headline level above `32px` defines an explicit `-mobile` counterpart so responsive layouts scale cleanly without crowding small viewports.
 
@@ -185,7 +185,7 @@ The platform is **desktop-first, optimized for 1440px** viewports using a 12-col
   - `>= 1280px` (Desktop): Persistent `260px` left sidebar, 12-column content grid, optional `360px` right-hand Genie chat/cart rail.
   - `768px – 1279px` (Tablet): Collapsible icon-rail sidebar (`72px`) or slide-over drawer, 8-column grid, 2-column restaurant/food card grids.
   - `< 768px` (Mobile): Bottom tab bar or drawer navigation, 4-column grid, single-column stacked cards, `16px` page padding.
-- **Density Modes:** Customer discovery and menu views use comfortable `24px` card padding; Admin and Developer tables support a compact `12px` vertical cell rhythm for high-density operational scanning.
+- **Density Modes:** Customer discovery and menu views use comfortable `24px` card padding; Admin tables support a compact `12px` vertical cell rhythm for high-density operational scanning.
 
 ```yaml
 spacing:
@@ -251,10 +251,10 @@ motion:
 
 - **Tone of Voice:** Warm, intelligent, and concise. Genie sounds like a thoughtful culinary concierge—helpful without being chatty ("Found 3 wood-fired spots open near you" rather than "Woohoo! I searched everywhere and found these amazing places!").
 - **Capitalisation:** Sentence case for headings, buttons, navigation items, table headers, and toast messages. Title case only for proper restaurant and dish names.
-- **Terminology:** Use **Genie** for the AI assistant, **Bag** or **Cart** consistently (prefer **Cart** across customer and admin), **Order** for placed transactions, and **Tool Call** for developer execution traces.
+- **Terminology:** Use **Genie** for the AI assistant, **Bag** or **Cart** consistently (prefer **Cart** across customer and admin), **Order** for placed transactions, and **Tool Call** for execution traces.
 - **Action Labels:** Specific verb-object labels ("Add to cart", "Confirm order", "Revoke API key") rather than generic "OK" or "Submit".
 - **Empty & Error States:** Every empty state pairs a friendly icon, a clear one-line explanation, and a primary recovery action. Every error state states what happened and the next step.
-- **Numbers & Formatting:** Currency formatted with two decimals (`$18.50`), delivery estimates as ranges (`20–30 min`), and developer latencies in milliseconds (`142 ms`) using monospace tabular figures.
+- **Numbers & Formatting:** Currency formatted with two decimals (`$18.50`), delivery estimates as ranges (`20–30 min`) latencies in milliseconds (`142 ms`) using monospace tabular figures.
 
 ## Components
 

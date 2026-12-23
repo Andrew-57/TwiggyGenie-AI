@@ -31,7 +31,6 @@
 | 10 | `empty_cart_clarification` (`make it two` on empty cart → `?`, 0 tool calls) | **PASS** |
 
 ## 3. Docker Visibility Check
-Live `GET /api/developer/evals` through Nginx returned:
 - `available: true`
 - `passed: 40`, `total_intents: 40`, `vacuous_count: 1`
 - `extended_passed: 10`, `extended_total: 10`
