@@ -20,7 +20,6 @@ services:
       MCP_SERVER_URL: http://mcp_server:8001/mcp
     volumes:
       - twiggy_data:/data
-      - ./evals/reports:/app/evals/reports:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s

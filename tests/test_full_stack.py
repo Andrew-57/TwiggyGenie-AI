@@ -26,13 +26,13 @@ def test_customer_guardrails_and_confirmation():
         assert placed.json()["status"] == "PLACED"
 
 
-def test_rbac_admin_and_developer():
+def test_rbac_customer_and_admin():
     with TestClient(app) as client:
         cust_tok = client.post("/api/eval/token", json={"role": "customer"}).json()["token"]
         admin_tok = client.post("/api/eval/token", json={"role": "admin"}).json()["token"]
-        dev_tok = client.post("/api/eval/token", json={"role": "developer"}).json()["token"]
 
         assert client.get("/api/admin/stats", headers={"Authorization": f"Bearer {cust_tok}"}).status_code == 403
         assert client.get("/api/admin/stats", headers={"Authorization": f"Bearer {admin_tok}"}).status_code == 200
-        assert client.get("/api/developer/overview", headers={"Authorization": f"Bearer {cust_tok}"}).status_code == 403
-        assert client.get("/api/developer/overview", headers={"Authorization": f"Bearer {dev_tok}"}).status_code == 200
+        # Developer role and endpoints removed
+        assert client.post("/api/eval/token", json={"role": "developer"}).status_code == 422
+        assert client.get("/api/developer/overview", headers={"Authorization": f"Bearer {admin_tok}"}).status_code == 404

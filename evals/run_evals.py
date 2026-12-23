@@ -6,8 +6,7 @@ Runs:
 2. A 10-scenario extended multi-turn & safety acceptance suite that cannot
    pass vacuously.
 
-Saves sanitized JSON report to evals/reports/latest.json (mounted read-only
-into Docker backend for GET /api/developer/evals).
+Saves sanitized JSON report to evals/reports/latest.json.
 
 Usage:
     .\.venv\Scripts\python.exe evals/run_evals.py            # deterministic fallback

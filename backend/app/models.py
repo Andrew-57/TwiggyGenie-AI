@@ -26,7 +26,7 @@ class User(Base):
     email = Column(String(255), unique=True, nullable=False, index=True)
     password_hash = Column(String(255), nullable=False)
     name = Column(String(255), nullable=False)
-    role = Column(String(32), nullable=False, default="customer")  # customer, admin, developer
+    role = Column(String(32), nullable=False, default="customer")  # customer, admin
     city = Column(String(100), nullable=False, default="Bengaluru")
     address = Column(String(255), nullable=False, default="Central Bengaluru")
     lat = Column(Float, nullable=False, default=12.9716)

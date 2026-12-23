@@ -7,7 +7,7 @@ Twiggy Genie is a full-stack AI food-ordering platform spanning 6 Indian cities 
 It ships three integrated services behind an Nginx reverse proxy (non-root containers, only Nginx publishes host ports):
 1. **Twiggy Commerce API** (`backend/` — FastAPI + SQLAlchemy + SQLite WAL, `uid=10001`): Auth, profile, restaurant/menu filtering with distance-based ETA (`prep_minutes + travel_minutes`), cart, atomic single-use `confirmation_id` order placement, and order lifecycle simulation (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`).
 2. **Twiggy MCP Server** (`mcp_server/` — Official Python MCP SDK v2.4.0, Streamable HTTP at `/mcp`, `uid=10001`): Per-user Bearer-authenticated remote MCP server exposing all 8 required tools with full search filter parity and sanitized `ToolError` guardrail details.
-3. **Genie Web App** (`genie/` — Next.js 15.5.31 + TypeScript + Tailwind CSS, `uid=1001`): Customer, Admin, and Developer dashboards styled with the official Twiggy Genie design system (`#6A1B9A`, `#8E44AD`, `#FF8A3D`, `#F8F8FC`), safe Markdown chat, visible tool-call traces, live cart, Your Usual (`G2`), Time-of-Day Picks (`Bonus`), and fetch-based SSE live order tracking (`G3`).
+3. **Genie Web App** (`genie/` — Next.js 15.5.31 + TypeScript + Tailwind CSS, `uid=1001`): **Customer** and **Admin** dashboards styled with the official Twiggy Genie design system (`#6A1B9A`, `#8E44AD`, `#FF8A3D`, `#F8F8FC`), Framer Motion animations, safe Markdown chat, visible tool-call traces, live cart, Your Usual (`G2`), Time-of-Day Picks (`Bonus`), and fetch-based SSE live order tracking (`G3`).
 
 ---
 
@@ -24,7 +24,7 @@ docker compose up -d --build
 
 | Service | URL (via Nginx) | Notes |
 |---|---|---|
-| **Web App (Customer / Admin / Developer)** | `http://localhost:8080` | `/login` (note: non-customer demo buttons require `ALLOW_EVAL_PRIVILEGED_ROLES=true`) |
+| **Web App (Customer / Admin)** | `http://localhost:8080` | `/login` (note: Admin demo button requires `ALLOW_EVAL_PRIVILEGED_ROLES=true`) |
 | **Commerce API & Health** | `http://localhost:8080/api/...` & `/health` | Only Nginx exposes host ports (`8080`/`8443`) |
 | **Remote MCP Endpoint (Streamable HTTP)** | `http://localhost:8080/mcp` | Requires `Authorization: Bearer <token>` |
 
@@ -106,7 +106,7 @@ docker compose config --quiet
 - **Next.js build:** `tsc --noEmit` exit `0`, `npm run build` exit `0` (**12/12 routes**).
 - **MCP Acceptance via Nginx (`http://localhost:8080/mcp`):** `401` on missing/malformed/invalid tokens, `8/8` tools with input/output schemas, search parity filters, sanitized `ToolError` guardrail text, full order & cancel flow, cross-user isolation **PASS**.
 - **Isolated Headless Chrome QA:** 10/10 routes, 0 horizontal overflow across `1440×900`, `1280×800`, `768×1024`, `375×812`.
-- **Docker Non-Root Runtime:** `backend` (`uid=10001`), `mcp_server` (`uid=10001`), `genie` (`uid=1001`), `nginx` (`8080:80`, `8443:443`). `/api/developer/health` reports `api/database/mcp_server` all `healthy`. `/api/developer/evals` reads mounted `./evals/reports/latest.json`.
+- **Docker Non-Root Runtime:** `backend` (`uid=10001`), `mcp_server` (`uid=10001`), `genie` (`uid=1001`), `nginx` (`8080:80`, `8443:443`). Two-role model: **`customer`** and **`admin`** only.
 - **Dependency Audit (`npm audit --omit=dev`):** 2 findings (`1` moderate, `1` high) in `postcss <=8.5.22` bundled via `next@15.5.31` (fix requires breaking upgrade to `next@16.5.3`). `pip-audit` was not installed in `.venv`.
 
 ---

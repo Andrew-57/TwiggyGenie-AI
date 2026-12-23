@@ -4,13 +4,9 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import json
 import logging
-from pathlib import Path
-import re
 import time
 from typing import Optional
-from urllib.parse import urlsplit, urlunsplit
 import uuid
-import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -19,7 +15,7 @@ from sqlalchemy.orm import Session
 from app import commerce
 from app.config import settings
 from app.db import Base, SessionLocal, engine, get_db
-from app.models import AgentTrace, Dish, Order, Restaurant, SafetyEvent, User, UserPreference
+from app.models import Dish, Order, Restaurant, SafetyEvent, User, UserPreference
 from app.schemas import (
     AddToCartRequest,
     ChatRequest,
@@ -39,18 +35,6 @@ logger = logging.getLogger("twiggy.api")
 
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 _RATE_LIMITED_PATHS = ("/api/auth/login", "/api/auth/signup", "/api/genie/chat", "/api/eval/token")
-
-
-def _build_mcp_health_url(mcp_url: str) -> Optional[str]:
-    try:
-        parsed = urlsplit((mcp_url or "").strip())
-        if parsed.scheme not in ("http", "https") or not parsed.netloc:
-            return None
-        path = re.sub(r"/mcp/?$", "", parsed.path.rstrip("/"))
-        health_path = f"{path}/health" if path else "/health"
-        return urlunsplit((parsed.scheme, parsed.netloc, health_path, "", ""))
-    except Exception:
-        return None
 
 
 @asynccontextmanager
@@ -507,81 +491,3 @@ def admin_safety_events(limit: int = 50, _admin: User = Depends(require_role("ad
             for e in rows
         ]
     }
-
-
-# --- Developer Endpoints (Role: developer) ---
-@app.get("/api/developer/overview")
-def dev_overview(_dev: User = Depends(require_role("developer")), db: Session = Depends(get_db)):
-    total_traces = db.query(AgentTrace).count()
-    error_traces = db.query(AgentTrace).filter(AgentTrace.status == "error").count()
-    return {
-        "total_tool_calls": total_traces,
-        "error_tool_calls": error_traces,
-        "mcp_tools_count": 8,
-        "api_status": "healthy",
-        "llm_mode": "openrouter_configured" if bool(settings.OPENROUTER_API_KEY) else "fallback-deterministic",
-        "configured_model": settings.OPENROUTER_MODEL or settings.MODEL_NAME,
-    }
-
-
-@app.get("/api/developer/traces")
-def dev_traces(
-    status_filter: Optional[str] = None,
-    tool_name: Optional[str] = None,
-    limit: int = 50,
-    _dev: User = Depends(require_role("developer")),
-    db: Session = Depends(get_db),
-):
-    q = db.query(AgentTrace)
-    if status_filter in ("ok", "error"):
-        q = q.filter(AgentTrace.status == status_filter)
-    if tool_name:
-        q = q.filter(AgentTrace.tool_name == tool_name)
-    rows = q.order_by(AgentTrace.created_at.desc()).limit(max(1, min(200, limit))).all()
-    return {
-        "traces": [
-            {"id": t.id, "tool_name": t.tool_name, "status": t.status, "latency_ms": t.latency_ms, "summary": t.summary, "created_at": t.created_at.isoformat()}
-            for t in rows
-        ]
-    }
-
-
-@app.get("/api/developer/health")
-async def dev_health(_dev: User = Depends(require_role("developer")), db: Session = Depends(get_db)):
-    db_ok = True
-    try:
-        db.execute(text("SELECT 1"))
-    except Exception:
-        db_ok = False
-
-    mcp_status = "unreachable"
-    mcp_health_url = _build_mcp_health_url(settings.MCP_SERVER_URL)
-    if not mcp_health_url:
-        mcp_status = "invalid_config"
-    else:
-        try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
-                r = await client.get(mcp_health_url)
-                mcp_status = "healthy" if r.status_code == 200 else f"http_{r.status_code}"
-        except Exception:
-            mcp_status = "unreachable"
-
-    return {
-        "api": "healthy",
-        "database": "healthy" if db_ok else "error",
-        "mcp_server": mcp_status,
-        "llm_configured": bool(settings.OPENROUTER_API_KEY),
-        "llm_model": settings.OPENROUTER_MODEL or settings.MODEL_NAME,
-    }
-
-
-@app.get("/api/developer/evals")
-def dev_evals(_dev: User = Depends(require_role("developer"))):
-    candidates = [
-        Path(__file__).resolve().parents[1] / "evals" / "reports" / "latest.json",
-        Path(__file__).resolve().parents[2] / "evals" / "reports" / "latest.json",
-    ]
-    report_path = next((p for p in candidates if p.exists()), None)
-    if report_path is None:
-        return {"available": False, "report": None}
-    return {"available": True, "report": json.loads(report_path.read_text(encoding="utf-8"))}

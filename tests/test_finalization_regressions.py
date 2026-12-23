@@ -13,17 +13,17 @@ from app import commerce  # noqa: E402
 from app.agent import run_genie_agent  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.db import SessionLocal  # noqa: E402
-from app.main import _build_mcp_health_url, _create_user_record, app  # noqa: E402
+from app.main import _create_user_record, app  # noqa: E402
 from app.models import AgentTrace, Dish, Restaurant  # noqa: E402
 
 
-def test_build_mcp_health_url_preserves_host():
-    assert _build_mcp_health_url("http://mcp_server:8001/mcp") == "http://mcp_server:8001/health"
-    assert _build_mcp_health_url("http://mcp_server:8001/mcp/") == "http://mcp_server:8001/health"
-    assert _build_mcp_health_url("https://mcp.example.com:443/v1/mcp") == "https://mcp.example.com:443/v1/health"
-    assert _build_mcp_health_url("http://localhost:8001/mcp") == "http://localhost:8001/health"
-    assert _build_mcp_health_url("not-a-url") is None
-    assert _build_mcp_health_url("") is None
+def test_developer_routes_removed():
+    with TestClient(app) as client:
+        tok = client.post("/api/eval/token", json={"role": "admin"}).json()["token"]
+        h = {"Authorization": f"Bearer {tok}"}
+        for path in ("/api/developer/overview", "/api/developer/traces", "/api/developer/health", "/api/developer/evals"):
+            assert client.get(path, headers=h).status_code == 404
+        assert client.post("/api/eval/token", json={"role": "developer"}).status_code == 422
 
 
 def test_high_value_ambiguous_cancel_and_exact_confirmation():

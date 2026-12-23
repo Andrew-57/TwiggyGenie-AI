@@ -25,7 +25,7 @@ Only **Nginx** publishes host ports (`8080:80`, `8443:443`). `backend`, `mcp_ser
 - **`models.py`**: 12 SQLAlchemy tables — `users`, `user_preferences`, `restaurants`, `dishes`, `carts`, `cart_items`, `confirmations`, `orders`, `order_items`, `order_events`, `safety_events`, `agent_traces`.
 - **`db.py`**: Enables SQLite `PRAGMA foreign_keys=ON`, `PRAGMA journal_mode=WAL`, and `PRAGMA busy_timeout=5000` on every connection. Persistent volume `twiggy_data` mounts at `/data/twiggy.db` (owned by `10001:10001`).
 - **`seed.py`**: Idempotent loader for `dataset/twiggy_genie_v1/` (120 restaurants, 3,000 dishes, 9 closed, 8 injected descriptions).
-- **`security.py`**: Bcrypt hashing, HS256 JWT validation, `get_current_user`, `require_role("admin" | "developer")`. Production startup fails fast if `JWT_SECRET` is empty, placeholder, or `< 32` chars. Public `/api/auth/signup` always forces `role="customer"`. `/api/eval/token` blocks privileged roles when `ENVIRONMENT=="production"` and `ALLOW_EVAL_PRIVILEGED_ROLES==false`, while preserving customer eval token creation.
+- **`security.py`**: Bcrypt hashing, HS256 JWT validation, `get_current_user`, `require_role("admin")`. Production startup fails fast if `JWT_SECRET` is empty, placeholder, or `< 32` chars. Public `/api/auth/signup` always forces `role="customer"`. `/api/eval/token` accepts only `customer` and `admin` roles, blocking `admin` when `ENVIRONMENT=="production"` and `ALLOW_EVAL_PRIVILEGED_ROLES==false`, while preserving customer eval token creation.
 - **`commerce.py`**: Final authority for all business rules:
   - Distance-based ETA (`prep_minutes + estimate_travel_minutes` via Haversine formula).
   - Diet filtering (`veg`, `jain`, `eggetarian`, `nonveg`) and allergen blocking (all 7 dataset allergens).
@@ -51,7 +51,7 @@ Only **Nginx** publishes host ports (`8080:80`, `8443:443`). `backend`, `mcp_ser
 ### 3. Genie Web App (`genie/`)
 - Next.js 15.5.31 App Router (`output: "standalone"`), TypeScript, Tailwind CSS.
 - Official Purple (`#6A1B9A`), Orchid (`#8E44AD`), Tangerine (`#FF8A3D`), and Lavender-gray (`#F8F8FC`) design system.
-- Safe React Markdown rendering in `/genie` (no `dangerouslySetInnerHTML`), expandable tool-call trace pills, Your Usual (`G2`) & Time-of-Day Picks (`Bonus`) on `/`, fetch-based authenticated SSE live tracking on `/orders` (stops at terminal state, falls back on disconnect), and structured evaluation metrics card on `/developer`.
+- Safe React Markdown rendering in `/genie` (no `dangerouslySetInnerHTML`), expandable tool-call trace pills, Your Usual (`G2`) & Time-of-Day Picks (`Bonus`) on `/`, fetch-based authenticated SSE live tracking on `/orders` (stops at terminal state, falls back on disconnect), and **Admin Console** (`/admin`). Two roles only: `customer` and `admin`.
 
 ---
 

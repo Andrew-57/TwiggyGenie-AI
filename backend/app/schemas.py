@@ -2,7 +2,7 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, Field, field_validator
 
 DietType = Literal["veg", "jain", "eggetarian", "nonveg"]
-RoleType = Literal["customer", "admin", "developer"]
+RoleType = Literal["customer", "admin"]
 
 
 class SignupRequest(BaseModel):

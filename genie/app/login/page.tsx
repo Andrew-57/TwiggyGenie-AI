@@ -43,7 +43,7 @@ export default function LoginPage() {
     setFieldErrors({});
   };
 
-  const quickDemo = async (role: "customer" | "admin" | "developer") => {
+  const quickDemo = async (role: "customer" | "admin") => {
     setLoading(true);
     setError("");
     setSuccess("");
@@ -61,7 +61,7 @@ export default function LoginPage() {
       });
       setToken(data.token);
       setSuccess("Signed in successfully. Redirecting...");
-      router.push(role === "admin" ? "/admin" : role === "developer" ? "/developer" : "/");
+      router.push(role === "admin" ? "/admin" : "/");
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -126,7 +126,7 @@ export default function LoginPage() {
         localStorage.setItem("twiggy_remember", "1");
       }
       setSuccess(mode === "login" ? "Signed in successfully." : "Account created successfully.");
-      router.push(data.user.role === "admin" ? "/admin" : data.user.role === "developer" ? "/developer" : "/");
+      router.push(data.user.role === "admin" ? "/admin" : "/");
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -539,24 +539,14 @@ export default function LoginPage() {
               >
                 Instant Customer Demo (Veg, No Peanuts)
               </motion.button>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => quickDemo("admin")}
-                  className="py-1.5 px-3 rounded-xl bg-background border border-border hover:border-primary/40 text-secondary-text hover:text-primary-text text-[11px] font-semibold transition"
-                >
-                  Admin Demo
-                </button>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => quickDemo("developer")}
-                  className="py-1.5 px-3 rounded-xl bg-accent-container hover:bg-accent/25 text-accent-text text-[11px] font-semibold transition"
-                >
-                  Developer Demo
-                </button>
-              </div>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => quickDemo("admin")}
+                className="w-full py-2 px-3 rounded-xl bg-background border border-border hover:border-primary/40 text-secondary-text hover:text-primary-text text-[11px] font-semibold transition"
+              >
+                Admin Demo
+              </button>
             </div>
           </div>
         </motion.div>

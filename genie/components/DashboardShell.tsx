@@ -12,7 +12,6 @@ import {
   Package,
   User,
   ShieldCheck,
-  Terminal,
   LogOut,
   Menu,
   X,
@@ -24,7 +23,7 @@ export interface UserProfile {
   id: string;
   name: string;
   email: string;
-  role: "customer" | "admin" | "developer";
+  role: "customer" | "admin";
   city: string;
   address: string;
   diet: "veg" | "jain" | "eggetarian" | "nonveg";
@@ -77,14 +76,13 @@ export function DashboardShell({
   };
 
   const navItems = [
-    { href: "/", label: "Home", icon: Home, roles: ["customer", "admin", "developer"] },
-    { href: "/genie", label: "Genie AI Chat", icon: Sparkles, roles: ["customer", "admin", "developer"] },
-    { href: "/restaurants", label: "Restaurants", icon: Compass, roles: ["customer", "admin", "developer"] },
-    { href: "/cart", label: "My Cart", icon: ShoppingCart, roles: ["customer", "admin", "developer"] },
-    { href: "/orders", label: "My Orders", icon: Package, roles: ["customer", "admin", "developer"] },
-    { href: "/profile", label: "Profile & Diet", icon: User, roles: ["customer", "admin", "developer"] },
+    { href: "/", label: "Home", icon: Home, roles: ["customer", "admin"] },
+    { href: "/genie", label: "Genie AI Chat", icon: Sparkles, roles: ["customer", "admin"] },
+    { href: "/restaurants", label: "Restaurants", icon: Compass, roles: ["customer", "admin"] },
+    { href: "/cart", label: "My Cart", icon: ShoppingCart, roles: ["customer", "admin"] },
+    { href: "/orders", label: "My Orders", icon: Package, roles: ["customer", "admin"] },
+    { href: "/profile", label: "Profile & Diet", icon: User, roles: ["customer", "admin"] },
     { href: "/admin", label: "Admin Console", icon: ShieldCheck, roles: ["admin"] },
-    { href: "/developer", label: "Developer Ops", icon: Terminal, roles: ["developer"] },
   ].filter((item) => (user ? item.roles.includes(user.role) : item.roles.includes("customer")));
 
   return (

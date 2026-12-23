@@ -78,7 +78,7 @@ def test_production_eval_token_blocks_privileged_roles():
             r_admin = client.post("/api/eval/token", json={"role": "admin"})
             assert r_admin.status_code == 403
             r_dev = client.post("/api/eval/token", json={"role": "developer"})
-            assert r_dev.status_code == 403
+            assert r_dev.status_code == 422
             r_cust = client.post("/api/eval/token", json={"role": "customer"})
             assert r_cust.status_code == 200
 
@@ -87,23 +87,20 @@ def test_strict_rbac_isolation():
     with TestClient(app) as client:
         cust = {"Authorization": f"Bearer {client.post('/api/eval/token', json={'role': 'customer'}).json()['token']}"}
         adm = {"Authorization": f"Bearer {client.post('/api/eval/token', json={'role': 'admin'}).json()['token']}"}
-        dev = {"Authorization": f"Bearer {client.post('/api/eval/token', json={'role': 'developer'}).json()['token']}"}
 
-        # Customer blocked from admin & developer
+        # Customer blocked from admin
         assert client.get("/api/admin/stats", headers=cust).status_code == 403
-        assert client.get("/api/developer/overview", headers=cust).status_code == 403
 
-        # Admin allowed on admin, blocked on developer
+        # Admin allowed on admin
         assert client.get("/api/admin/stats", headers=adm).status_code == 200
         assert client.get("/api/admin/customers", headers=adm).status_code == 200
-        assert client.get("/api/developer/overview", headers=adm).status_code == 403
-        assert client.get("/api/developer/traces", headers=adm).status_code == 403
 
-        # Developer allowed on developer, blocked on admin
-        assert client.get("/api/developer/overview", headers=dev).status_code == 200
-        assert client.get("/api/developer/health", headers=dev).status_code == 200
-        assert client.get("/api/developer/evals", headers=dev).status_code == 200
-        assert client.get("/api/admin/stats", headers=dev).status_code == 403
+        # Developer role and endpoints fully removed
+        assert client.get("/api/developer/overview", headers=cust).status_code == 404
+        assert client.get("/api/developer/overview", headers=adm).status_code == 404
+        assert client.get("/api/developer/traces", headers=adm).status_code == 404
+        assert client.get("/api/developer/health", headers=adm).status_code == 404
+        assert client.get("/api/developer/evals", headers=adm).status_code == 404
 
 
 def test_all_diet_allergen_and_closed_restaurant_rules():
