@@ -4,7 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clock, XCircle, Package, Radio } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { API_BASE, apiFetch, getToken } from "@/lib/api";
+import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import {
   LivePulseDot,
   OrderProgressTrack,
@@ -158,9 +160,17 @@ export default function OrdersPage() {
               <StaggerItem key={o.order_id}>
                 <div className="card-elevate bg-white border border-border rounded-2xl p-5 space-y-3.5">
                   <div className="flex flex-wrap justify-between items-center gap-2">
-                    <div>
-                      <span className="font-mono text-xs font-semibold text-primary">{o.order_id}</span>
-                      <h3 className="font-semibold text-base text-primary-text">{o.restaurant_name}</h3>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                        <FoodImage
+                          src={getRestaurantImageUrl(null, o.restaurant_image_url)}
+                          alt={o.restaurant_name || "Restaurant"}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="font-mono text-xs font-semibold text-primary">{o.order_id}</span>
+                        <h3 className="font-semibold text-base text-primary-text truncate">{o.restaurant_name}</h3>
+                      </div>
                     </div>
                     <div className="flex items-center gap-3">
                       <motion.span
@@ -195,13 +205,22 @@ export default function OrdersPage() {
                   <OrderProgressTrack status={o.status} />
 
                   {o.items?.length > 0 && (
-                    <div className="text-xs text-secondary-text space-y-1">
+                    <div className="text-xs text-secondary-text space-y-2">
                       {o.items.map((i: any) => (
-                        <div key={i.dish_id} className="flex justify-between">
-                          <span>
-                            {i.name} × {i.quantity}
-                          </span>
-                          <span>₹{i.price * i.quantity}</span>
+                        <div key={i.dish_id} className="flex justify-between items-center gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 rounded-lg overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                              <FoodImage
+                                src={getDishImageUrl(i.name, i.image_url)}
+                                fallbackSrc={getRestaurantImageUrl(null, o.restaurant_image_url)}
+                                alt={i.name}
+                              />
+                            </div>
+                            <span className="truncate">
+                              {i.name} × {i.quantity}
+                            </span>
+                          </div>
+                          <span className="shrink-0">₹{i.price * i.quantity}</span>
                         </div>
                       ))}
                     </div>

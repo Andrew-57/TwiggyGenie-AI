@@ -10,6 +10,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import update
 from sqlalchemy.orm import Session
 from app.db import SessionLocal
+from app.media import get_dish_image_url, get_restaurant_image_url
 from app.models import (
     Cart,
     CartItem,
@@ -147,6 +148,7 @@ def search_restaurants(
                 "is_open": r.is_open,
                 "price_band": r.price_band,
                 "travel_minutes": travel,
+                "image_url": get_restaurant_image_url(r.cuisine),
             }
         )
         if len(results) >= safe_limit:
@@ -213,6 +215,7 @@ def get_menu(
                 "prep_minutes": d.prep_minutes,
                 "eta_minutes": eta,
                 "rating": d.rating,
+                "image_url": get_dish_image_url(d.name, rest.cuisine),
             }
         )
 
@@ -228,6 +231,7 @@ def get_menu(
             "is_open": rest.is_open,
             "price_band": rest.price_band,
             "travel_minutes": travel_min,
+            "image_url": get_restaurant_image_url(rest.cuisine),
         },
         "dishes": filtered,
         "allergen_note": "Filtered using dataset-declared allergen metadata only; cross-contamination cannot be ruled out.",
@@ -279,12 +283,14 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
                 "price": d.price,
                 "quantity": ci.quantity,
                 "subtotal": subtotal,
+                "image_url": get_dish_image_url(d.name, rest.cuisine if rest else None),
             }
         )
 
     return {
         "restaurant_id": cart.restaurant_id,
         "restaurant_name": rest.name if rest else None,
+        "restaurant_image_url": get_restaurant_image_url(rest.cuisine) if rest else None,
         "items": items_out,
         "subtotal": total,
         "delivery_fee": 0,
@@ -434,6 +440,7 @@ def preview_order(db: Session, user: User) -> Dict[str, Any]:
         "expires_at": expires_at.isoformat(),
         "restaurant_id": summary["restaurant_id"],
         "restaurant_name": summary["restaurant_name"],
+        "restaurant_image_url": summary.get("restaurant_image_url"),
         "delivery_address": user.address,
         "items": summary["items"],
         "subtotal": summary["subtotal"],
@@ -583,11 +590,18 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
         "order_id": order.id,
         "restaurant_id": order.restaurant_id,
         "restaurant_name": order.restaurant.name if order.restaurant else None,
+        "restaurant_image_url": get_restaurant_image_url(order.restaurant.cuisine) if order.restaurant else None,
         "total_amount": order.total_amount,
         "eta_minutes": order.eta_minutes,
         "status": order.status,
         "items": [
-            {"dish_id": i.dish_id, "name": i.dish_name, "price": i.unit_price, "quantity": i.quantity}
+            {
+                "dish_id": i.dish_id,
+                "name": i.dish_name,
+                "price": i.unit_price,
+                "quantity": i.quantity,
+                "image_url": get_dish_image_url(i.dish_name, order.restaurant.cuisine if order.restaurant else None),
+            }
             for i in order.items
         ],
         "events": [

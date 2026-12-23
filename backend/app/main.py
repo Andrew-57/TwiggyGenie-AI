@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app import commerce
+from app.media import get_restaurant_image_url
 from app.config import settings
 from app.db import Base, SessionLocal, engine, get_db
 from app.models import Dish, Order, Restaurant, SafetyEvent, User, UserPreference
@@ -359,7 +360,7 @@ def usual_orders(user: User = Depends(get_current_user), db: Session = Depends(g
     counts: dict[str, dict] = {}
     for o in rows:
         key = o.restaurant_id
-        entry = counts.setdefault(key, {"restaurant_id": key, "restaurant_name": o.restaurant.name if o.restaurant else key, "count": 0, "last_items": [i.dish_name for i in o.items]})
+        entry = counts.setdefault(key, {"restaurant_id": key, "restaurant_name": o.restaurant.name if o.restaurant else key, "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg", "count": 0, "last_items": [i.dish_name for i in o.items]})
         entry["count"] += 1
     top = max(counts.values(), key=lambda x: x["count"])
     return {"has_usual": True, "usual": top, "prompt": f"Order your usual from {top['restaurant_name']}?"}
@@ -434,7 +435,7 @@ def admin_restaurants(
     rows = q.order_by(Restaurant.id.asc()).limit(safe_limit).all()
     return {
         "restaurants": [
-            {"id": r.id, "name": r.name, "city": r.city, "cuisine": r.cuisine, "rating": r.rating, "is_open": r.is_open, "price_band": r.price_band}
+            {"id": r.id, "name": r.name, "city": r.city, "cuisine": r.cuisine, "rating": r.rating, "is_open": r.is_open, "price_band": r.price_band, "image_url": get_restaurant_image_url(r.cuisine)}
             for r in rows
         ]
     }
@@ -457,7 +458,7 @@ def admin_orders(limit: int = 50, _admin: User = Depends(require_role("admin")),
     rows = db.query(Order).order_by(Order.created_at.desc()).limit(max(1, min(200, limit))).all()
     return {
         "orders": [
-            {"order_id": o.id, "user_id": o.user_id, "restaurant_name": o.restaurant.name if o.restaurant else o.restaurant_id, "total_amount": o.total_amount, "status": o.status, "created_at": o.created_at.isoformat()}
+            {"order_id": o.id, "user_id": o.user_id, "restaurant_name": o.restaurant.name if o.restaurant else o.restaurant_id, "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg", "total_amount": o.total_amount, "status": o.status, "created_at": o.created_at.isoformat()}
             for o in rows
         ]
     }

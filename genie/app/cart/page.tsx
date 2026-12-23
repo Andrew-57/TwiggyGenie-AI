@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus, Trash2, ShoppingCart, CheckCircle2 } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import { AnimatedNumber, EASE_OUT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
 export default function CartPage() {
@@ -102,7 +104,15 @@ export default function CartPage() {
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="bg-white border border-border rounded-2xl p-6 space-y-4 shadow-sm shadow-primary/5"
           >
-            <div className="text-sm font-bold text-primary">{cart.restaurant_name}</div>
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-border shrink-0">
+                <FoodImage
+                  src={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                  alt={cart.restaurant_name || "Restaurant"}
+                />
+              </div>
+              <div className="text-sm font-bold text-primary">{cart.restaurant_name}</div>
+            </div>
             <div className="divide-y divide-border">
               <AnimatePresence initial={false}>
                 {cart.items.map((item: any) => (
@@ -115,9 +125,18 @@ export default function CartPage() {
                     transition={SPRING_SNAPPY}
                     className="py-3 flex items-center justify-between gap-2 overflow-hidden"
                   >
-                    <div className="min-w-0">
-                      <div className="font-semibold text-sm text-primary-text truncate">{item.name}</div>
-                      <div className="text-xs text-secondary-text">₹{item.price} each</div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-14 h-12 rounded-xl overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                        <FoodImage
+                          src={getDishImageUrl(item.name, item.image_url)}
+                          fallbackSrc={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                          alt={item.name}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-semibold text-sm text-primary-text truncate">{item.name}</div>
+                        <div className="text-xs text-secondary-text">₹{item.price} each</div>
+                      </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <motion.button

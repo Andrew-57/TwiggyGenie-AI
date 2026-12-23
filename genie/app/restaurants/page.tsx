@@ -5,7 +5,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, Star, MapPin } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getRestaurantImageUrl } from "@/lib/media";
 import { SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 export default function RestaurantsPage() {
@@ -108,7 +110,7 @@ export default function RestaurantsPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className="h-28 rounded-2xl skeleton-shimmer border border-border" />
+              <div key={n} className="h-60 rounded-2xl skeleton-shimmer border border-border" />
             ))}
           </div>
         ) : restaurants.length === 0 ? (
@@ -129,26 +131,38 @@ export default function RestaurantsPage() {
               <StaggerItem key={r.id}>
                 <Link
                   href={`/restaurants/${r.id}`}
-                  className="card-elevate h-full bg-white border border-border rounded-2xl p-5 hover:border-primary flex flex-col justify-between"
+                  className="card-elevate group h-full bg-white border border-border rounded-2xl overflow-hidden hover:border-primary flex flex-col justify-between"
                 >
-                  <div>
-                    <div className="flex justify-between items-start gap-2 mb-1">
-                      <h3 className="font-semibold text-base text-primary-text">{r.name}</h3>
-                      <span className="flex items-center gap-1 text-xs font-semibold bg-primary-container text-primary px-2 py-0.5 rounded-full shrink-0">
-                        <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
-                      </span>
-                    </div>
-                    <p className="text-xs text-secondary-text mb-3">
-                      {r.cuisine} • {r.city}
-                    </p>
-                  </div>
-                  <div className="flex justify-between items-center text-xs pt-3 border-t border-border">
-                    <span className="flex items-center gap-1 text-secondary-text">
-                      <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
+                    <FoodImage
+                      src={getRestaurantImageUrl(r.cuisine, r.image_url)}
+                      alt={`${r.name} — ${r.cuisine} in ${r.city}`}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute top-2.5 right-2.5 flex items-center gap-1 text-xs font-semibold bg-white/95 backdrop-blur-sm text-primary px-2 py-0.5 rounded-full shadow-sm">
+                      <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
                     </span>
-                    <span className={r.is_open ? "text-primary font-semibold" : "text-error font-semibold"}>
+                    <span
+                      className={`absolute bottom-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shadow-sm ${
+                        r.is_open ? "bg-success text-white" : "bg-error text-white"
+                      }`}
+                    >
                       {r.is_open ? "Open" : "Closed"}
                     </span>
+                  </div>
+                  <div className="p-4 flex flex-col flex-1 justify-between">
+                    <div>
+                      <h3 className="font-semibold text-base text-primary-text">{r.name}</h3>
+                      <p className="text-xs text-secondary-text mt-0.5 mb-3">
+                        {r.cuisine} • {r.city}
+                      </p>
+                    </div>
+                    <div className="flex justify-between items-center text-xs pt-3 border-t border-border">
+                      <span className="flex items-center gap-1 text-secondary-text">
+                        <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
+                      </span>
+                      <span className="text-primary font-semibold group-hover:underline">View menu</span>
+                    </div>
                   </div>
                 </Link>
               </StaggerItem>

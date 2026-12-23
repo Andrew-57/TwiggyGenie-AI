@@ -5,7 +5,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, Star, MapPin, ArrowRight, ShoppingCart, Package, Clock, History } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getRestaurantImageUrl } from "@/lib/media";
 import { AnimatedNumber, EASE_OUT, SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 export default function CustomerHomePage() {
@@ -135,14 +137,22 @@ export default function CustomerHomePage() {
                   <History className="w-3.5 h-3.5" /> Your Usual
                 </div>
                 {usual?.has_usual && usual.usual ? (
-                  <>
-                    <h3 className="font-display font-bold text-base text-primary-text">
-                      {usual.prompt || `Order again from ${usual.usual.restaurant_name}?`}
-                    </h3>
-                    <p className="text-xs text-secondary-text mt-1">
-                      {usual.usual.count} past order(s) • Last items: {(usual.usual.last_items || []).join(", ")}
-                    </p>
-                  </>
+                  <div className="flex items-center gap-3 mt-1">
+                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-border shrink-0">
+                      <FoodImage
+                        src={getRestaurantImageUrl(null, usual.usual.restaurant_image_url)}
+                        alt={usual.usual.restaurant_name}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-base text-primary-text">
+                        {usual.prompt || `Order again from ${usual.usual.restaurant_name}?`}
+                      </h3>
+                      <p className="text-xs text-secondary-text mt-1">
+                        {usual.usual.count} past order(s) • Last items: {(usual.usual.last_items || []).join(", ")}
+                      </p>
+                    </div>
+                  </div>
                 ) : (
                   <>
                     <h3 className="font-semibold text-sm text-primary-text">No usual order yet</h3>
@@ -186,9 +196,14 @@ export default function CustomerHomePage() {
                     >
                       <Link
                         href={`/restaurants/${sr.id}`}
-                        className="flex justify-between items-center text-xs py-1.5 px-2.5 rounded-lg bg-background hover:border-primary hover:translate-x-1 border border-transparent transition-all"
+                        className="flex justify-between items-center gap-2.5 text-xs py-1.5 px-2.5 rounded-lg bg-background hover:border-primary hover:translate-x-1 border border-transparent transition-all"
                       >
-                        <span className="font-semibold text-primary-text truncate">{sr.name}</span>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-9 h-9 rounded-lg overflow-hidden border border-border shrink-0">
+                            <FoodImage src={getRestaurantImageUrl(sr.cuisine, sr.image_url)} alt={sr.name} />
+                          </div>
+                          <span className="font-semibold text-primary-text truncate">{sr.name}</span>
+                        </div>
                         <span className="text-secondary-text shrink-0">
                           {sr.travel_minutes}m • ★ {sr.rating}
                         </span>
@@ -218,7 +233,7 @@ export default function CustomerHomePage() {
           {restaurants.length === 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="h-28 rounded-2xl skeleton-shimmer border border-border" />
+                <div key={n} className="h-56 rounded-2xl skeleton-shimmer border border-border" />
               ))}
             </div>
           ) : (
@@ -227,24 +242,36 @@ export default function CustomerHomePage() {
                 <StaggerItem key={r.id}>
                   <Link
                     href={`/restaurants/${r.id}`}
-                    className="card-elevate h-full bg-white border border-border rounded-2xl p-4 hover:border-primary flex flex-col justify-between"
+                    className="card-elevate group h-full bg-white border border-border rounded-2xl overflow-hidden hover:border-primary flex flex-col justify-between"
                   >
-                    <div>
-                      <div className="flex justify-between items-start gap-2 mb-2">
-                        <h4 className="font-semibold text-sm text-primary-text">{r.name}</h4>
-                        <span className="flex items-center gap-1 text-xs font-semibold bg-primary-container text-primary px-2 py-0.5 rounded-full shrink-0">
-                          <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
-                        </span>
-                      </div>
-                      <p className="text-xs text-secondary-text mb-3">{r.cuisine}</p>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-secondary-text pt-2 border-t border-border">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
+                      <FoodImage
+                        src={getRestaurantImageUrl(r.cuisine, r.image_url)}
+                        alt={`${r.name} — ${r.cuisine} restaurant`}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute top-2.5 right-2.5 flex items-center gap-1 text-xs font-semibold bg-white/95 backdrop-blur-sm text-primary px-2 py-0.5 rounded-full shadow-sm">
+                        <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
                       </span>
-                      <span className={r.is_open ? "text-primary font-semibold" : "text-error font-semibold"}>
+                      <span
+                        className={`absolute bottom-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shadow-sm ${
+                          r.is_open ? "bg-success text-white" : "bg-error text-white"
+                        }`}
+                      >
                         {r.is_open ? "Open" : "Closed"}
                       </span>
+                    </div>
+                    <div className="p-4 flex flex-col flex-1 justify-between">
+                      <div>
+                        <h4 className="font-semibold text-sm text-primary-text">{r.name}</h4>
+                        <p className="text-xs text-secondary-text mt-0.5 mb-3">{r.cuisine}</p>
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-secondary-text pt-2 border-t border-border">
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
+                        </span>
+                        <span className="text-primary font-semibold group-hover:underline">View menu</span>
+                      </div>
                     </div>
                   </Link>
                 </StaggerItem>

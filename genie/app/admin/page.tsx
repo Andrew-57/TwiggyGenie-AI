@@ -4,7 +4,9 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getRestaurantImageUrl } from "@/lib/media";
 import {
   AnimatedNumber,
   EASE_OUT,
@@ -162,7 +164,14 @@ export default function AdminDashboardPage() {
                 {restaurants.map((r) => (
                   <tr key={r.id} className="hover:bg-background/70 transition-colors">
                     <td className="py-2.5 pr-3 font-mono">{r.id}</td>
-                    <td className="py-2.5 pr-3 font-semibold">{r.name}</td>
+                    <td className="py-2.5 pr-3 font-semibold">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-7 rounded-md overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                          <FoodImage src={getRestaurantImageUrl(r.cuisine, r.image_url)} alt={r.name} />
+                        </div>
+                        <span>{r.name}</span>
+                      </div>
+                    </td>
                     <td className="py-2.5 pr-3">{r.city}</td>
                     <td className="py-2.5 pr-3">{r.cuisine}</td>
                     <td className="py-2.5 pr-3">
@@ -197,10 +206,18 @@ export default function AdminDashboardPage() {
                   <div className="text-secondary-text">No orders yet.</div>
                 ) : (
                   orders.map((o) => (
-                    <div key={o.order_id} className="flex justify-between py-2 border-b border-border gap-2">
-                      <span className="font-mono truncate">
-                        {o.order_id} • {o.restaurant_name}
-                      </span>
+                    <div key={o.order_id} className="flex justify-between items-center py-2 border-b border-border gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-7 rounded-md overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                          <FoodImage
+                            src={getRestaurantImageUrl(null, o.restaurant_image_url)}
+                            alt={o.restaurant_name || "Restaurant"}
+                          />
+                        </div>
+                        <span className="font-mono truncate">
+                          {o.order_id} • {o.restaurant_name}
+                        </span>
+                      </div>
                       <span className="font-semibold text-primary shrink-0">
                         ₹{o.total_amount} ({o.status})
                       </span>

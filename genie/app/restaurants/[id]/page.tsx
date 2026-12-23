@@ -6,7 +6,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Star, Clock, Flame, ShoppingCart, Check } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import { SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 export default function RestaurantMenuPage() {
@@ -65,6 +67,34 @@ export default function RestaurantMenuPage() {
             </Link>
           </motion.div>
         </div>
+
+        {restaurant && (
+          <div className="relative h-44 md:h-52 rounded-2xl overflow-hidden border border-border shadow-sm">
+            <FoodImage
+              src={getRestaurantImageUrl(restaurant.cuisine, restaurant.image_url)}
+              alt={`${restaurant.name} — ${restaurant.cuisine}`}
+              eager
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2 text-white">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-white/80">
+                  {restaurant.cuisine} • {restaurant.city}
+                </div>
+                <h2 className="font-display font-bold text-2xl">{restaurant.name}</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="flex items-center gap-1 text-xs font-semibold bg-white/95 text-primary px-2.5 py-1 rounded-full">
+                  <Star className="w-3.5 h-3.5 fill-primary text-primary" /> {restaurant.rating}
+                </span>
+                <span className="text-xs font-semibold bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                  {restaurant.travel_minutes} mins travel
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
 
         <AnimatePresence>
           {restaurant && !restaurant.is_open && (
@@ -125,30 +155,40 @@ export default function RestaurantMenuPage() {
               const justAdded = addedId === d.id;
               return (
                 <StaggerItem key={d.id}>
-                  <div className="card-elevate h-full bg-white border border-border rounded-2xl p-4 flex justify-between items-center gap-4 hover:border-primary/50">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-sm text-primary-text">{d.name}</span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-container text-primary uppercase">
-                          {d.veg_type}
-                          {d.jain_friendly ? " • Jain" : ""}
-                        </span>
+                  <div className="card-elevate h-full bg-white border border-border rounded-2xl p-3.5 flex justify-between items-center gap-3.5 hover:border-primary/50">
+                    <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                      <div className="w-20 h-20 rounded-xl overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                        <FoodImage
+                          src={getDishImageUrl(d.name, d.image_url, restaurant?.cuisine)}
+                          fallbackSrc={getRestaurantImageUrl(restaurant?.cuisine, restaurant?.image_url)}
+                          alt={d.name}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                      <div className="text-xs text-secondary-text flex flex-wrap items-center gap-3">
-                        <span className="font-bold text-primary-text">₹{d.price}</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" /> {d.eta_minutes}m
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Flame className="w-3 h-3 text-error" /> {d.spice_level}/5
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Star className="w-3 h-3 text-accent fill-accent" /> {d.rating}
-                        </span>
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-sm text-primary-text">{d.name}</span>
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary-container text-primary uppercase">
+                            {d.veg_type}
+                            {d.jain_friendly ? " • Jain" : ""}
+                          </span>
+                        </div>
+                        <div className="text-xs text-secondary-text flex flex-wrap items-center gap-3">
+                          <span className="font-bold text-primary-text">₹{d.price}</span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3" /> {d.eta_minutes}m
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-error" /> {d.spice_level}/5
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Star className="w-3 h-3 text-accent fill-accent" /> {d.rating}
+                          </span>
+                        </div>
+                        {d.allergens?.length > 0 && (
+                          <div className="text-[11px] text-error">Allergens: {d.allergens.join(", ")}</div>
+                        )}
                       </div>
-                      {d.allergens?.length > 0 && (
-                        <div className="text-[11px] text-error">Allergens: {d.allergens.join(", ")}</div>
-                      )}
                     </div>
                     <motion.button
                       whileHover={restaurant && !restaurant.is_open ? undefined : { scale: 1.06 }}

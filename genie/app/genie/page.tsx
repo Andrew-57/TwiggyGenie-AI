@@ -5,7 +5,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Send, Wrench, CheckCircle2, ShoppingCart, AlertTriangle } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import {
   AnimatedNumber,
   EASE_OUT,
@@ -281,7 +283,15 @@ export default function GenieChatPage() {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="text-xs font-semibold text-primary">{cart.restaurant_name}</div>
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg overflow-hidden border border-border shrink-0">
+                    <FoodImage
+                      src={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                      alt={cart.restaurant_name || "Restaurant"}
+                    />
+                  </div>
+                  <div className="text-xs font-semibold text-primary truncate">{cart.restaurant_name}</div>
+                </div>
                 <AnimatePresence initial={false}>
                   {cart.items.map((item: any) => (
                     <motion.div
@@ -290,12 +300,21 @@ export default function GenieChatPage() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -12 }}
                       transition={SPRING_SNAPPY}
-                      className="flex justify-between text-xs border-b border-border pb-2"
+                      className="flex justify-between items-center gap-2 text-xs border-b border-border pb-2"
                     >
-                      <span>
-                        {item.name} × {item.quantity}
-                      </span>
-                      <span className="font-semibold">₹{item.subtotal}</span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="w-9 h-9 rounded-lg overflow-hidden border border-border shrink-0 bg-surface-subtle">
+                          <FoodImage
+                            src={getDishImageUrl(item.name, item.image_url)}
+                            fallbackSrc={getRestaurantImageUrl(null, cart.restaurant_image_url)}
+                            alt={item.name}
+                          />
+                        </div>
+                        <span className="truncate">
+                          {item.name} × {item.quantity}
+                        </span>
+                      </div>
+                      <span className="font-semibold shrink-0">₹{item.subtotal}</span>
                     </motion.div>
                   ))}
                 </AnimatePresence>
