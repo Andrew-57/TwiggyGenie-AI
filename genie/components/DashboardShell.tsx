@@ -87,6 +87,12 @@ export function DashboardShell({
 
   return (
     <div className="min-h-screen flex bg-background text-primary-text">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-[260px] bg-white border-r border-border flex-col justify-between p-5 shrink-0">
         <div>
@@ -274,7 +280,7 @@ export function DashboardShell({
           )}
         </header>
 
-        <main className="flex-1 p-4 lg:p-8 overflow-y-auto overflow-x-hidden">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 lg:p-8 overflow-y-auto overflow-x-hidden">
           <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>

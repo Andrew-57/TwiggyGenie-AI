@@ -211,7 +211,7 @@ export default function CustomerHomePage() {
         <div>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display font-bold text-lg text-primary-text">Top Restaurants Near You</h3>
-            <Link href="/restaurants" className="group text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+            <Link href="/restaurants" className="group py-1.5 px-1 text-xs font-semibold text-primary hover:underline flex items-center gap-1 min-h-[28px]">
               View all <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

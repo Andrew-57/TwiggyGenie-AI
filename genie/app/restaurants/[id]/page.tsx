@@ -53,7 +53,7 @@ export default function RestaurantMenuPage() {
     >
       <div className="space-y-6 max-w-5xl">
         <div className="flex items-center justify-between">
-          <Link href="/restaurants" className="group text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
+          <Link href="/restaurants" className="group py-1.5 px-1 min-h-[28px] text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" /> Back to Restaurants
           </Link>
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={SPRING_SNAPPY}>

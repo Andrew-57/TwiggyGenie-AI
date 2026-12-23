@@ -303,7 +303,7 @@ export default function LoginPage() {
                         type="button"
                         onClick={() => setShowPw((s) => !s)}
                         aria-label={showPw ? "Hide password" : "Show password"}
-                        className="absolute right-3 text-text-muted hover:text-primary-text transition"
+                        className="absolute right-2 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-text-muted hover:text-primary-text transition"
                       >
                         {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -342,7 +342,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => switchMode("signup")}
-                      className="font-semibold text-primary hover:text-primary-hover"
+                      className="inline-flex items-center min-h-[28px] px-1 font-semibold text-primary hover:text-primary-hover"
                     >
                       Create account
                     </button>
@@ -425,7 +425,7 @@ export default function LoginPage() {
                           type="button"
                           onClick={() => setShowConfirmPw((s) => !s)}
                           aria-label={showConfirmPw ? "Hide confirm password" : "Show confirm password"}
-                          className="absolute right-2.5 text-text-muted hover:text-primary-text"
+                          className="absolute right-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-text-muted hover:text-primary-text"
                         >
                           {showConfirmPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         </button>
@@ -492,7 +492,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => switchMode("login")}
-                      className="font-semibold text-primary hover:text-primary-hover"
+                      className="inline-flex items-center min-h-[28px] px-1 font-semibold text-primary hover:text-primary-hover"
                     >
                       Log in
                     </button>

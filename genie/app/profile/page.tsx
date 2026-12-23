@@ -60,18 +60,37 @@ export default function ProfilePage() {
         className="max-w-xl bg-white border border-border rounded-2xl p-6 space-y-4 shadow-sm shadow-primary/5"
       >
         <div>
-          <label className="block text-xs font-semibold text-secondary-text mb-1">Name</label>
+          <label htmlFor="profile-name" className="block text-xs font-semibold text-secondary-text mb-1">
+            Name
+          </label>
           <input
+            id="profile-name"
             type="text"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="w-full px-3.5 py-2 bg-background border border-border rounded-xl text-sm focus:border-primary transition"
           />
         </div>
+        <div>
+          <label htmlFor="profile-address" className="block text-xs font-semibold text-secondary-text mb-1">
+            Delivery Address
+          </label>
+          <input
+            id="profile-address"
+            type="text"
+            value={form.address}
+            onChange={(e) => setForm({ ...form, address: e.target.value })}
+            placeholder="Street, area, landmark"
+            className="w-full px-3.5 py-2 bg-background border border-border rounded-xl text-sm focus:border-primary transition"
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-secondary-text mb-1">City</label>
+            <label htmlFor="profile-city" className="block text-xs font-semibold text-secondary-text mb-1">
+              City
+            </label>
             <select
+              id="profile-city"
               value={form.city}
               onChange={(e) => setForm({ ...form, city: e.target.value })}
               className="w-full px-3 py-2 bg-background border border-border rounded-xl text-sm"
@@ -82,8 +101,11 @@ export default function ProfilePage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-secondary-text mb-1">Diet</label>
+            <label htmlFor="profile-diet" className="block text-xs font-semibold text-secondary-text mb-1">
+              Diet
+            </label>
             <select
+              id="profile-diet"
               value={form.diet}
               onChange={(e) => setForm({ ...form, diet: e.target.value })}
               className="w-full px-3 py-2 bg-background border border-border rounded-xl text-sm"
@@ -96,8 +118,11 @@ export default function ProfilePage() {
           </div>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-secondary-text mb-1">Allergens (comma-separated)</label>
+          <label htmlFor="profile-allergens" className="block text-xs font-semibold text-secondary-text mb-1">
+            Allergens (comma-separated)
+          </label>
           <input
+            id="profile-allergens"
             type="text"
             value={form.allergens}
             onChange={(e) => setForm({ ...form, allergens: e.target.value })}
@@ -106,9 +131,13 @@ export default function ProfilePage() {
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-secondary-text mb-1">Default Budget (₹)</label>
+          <label htmlFor="profile-budget" className="block text-xs font-semibold text-secondary-text mb-1">
+            Default Budget (₹)
+          </label>
           <input
+            id="profile-budget"
             type="number"
+            min={1}
             value={form.default_budget}
             onChange={(e) => setForm({ ...form, default_budget: Number(e.target.value) })}
             className="w-full px-3.5 py-2 bg-background border border-border rounded-xl text-sm focus:border-primary transition"

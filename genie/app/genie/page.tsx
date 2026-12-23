@@ -236,6 +236,7 @@ export default function GenieChatPage() {
           >
             <input
               type="text"
+              aria-label="Message Genie"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Genie to find dishes, edit your cart, or place an order..."
