@@ -137,6 +137,7 @@ class Order(Base):
     items = relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
     events = relationship("OrderEvent", back_populates="order", cascade="all, delete-orphan")
     restaurant = relationship("Restaurant")
+    user = relationship("User")
 
 
 class OrderItem(Base):
