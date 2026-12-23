@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Search, Star, MapPin } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiFetch } from "@/lib/api";
+import { SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 export default function RestaurantsPage() {
   const [restaurants, setRestaurants] = useState<any[]>([]);
@@ -41,7 +43,7 @@ export default function RestaurantsPage() {
             e.preventDefault();
             load();
           }}
-          className="bg-white border border-border rounded-2xl p-4 flex flex-wrap gap-3 items-center"
+          className="bg-white border border-border rounded-2xl p-4 flex flex-wrap gap-3 items-center shadow-sm shadow-primary/5"
         >
           <div className="flex-1 min-w-[200px] relative">
             <Search className="w-4 h-4 text-secondary-text absolute left-3 top-3" />
@@ -51,7 +53,7 @@ export default function RestaurantsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search restaurant or cuisine..."
-              className="w-full pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm"
+              className="w-full pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:border-primary transition"
             />
           </div>
           <select
@@ -62,7 +64,9 @@ export default function RestaurantsPage() {
           >
             <option value="">My City</option>
             {["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"].map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>
+                {c}
+              </option>
             ))}
           </select>
           <select
@@ -72,17 +76,27 @@ export default function RestaurantsPage() {
             className="px-3 py-2 bg-background border border-border rounded-xl text-sm"
           >
             <option value="">All Cuisines</option>
-            {["South Indian", "North Indian", "Chinese", "Biryani", "Desserts", "Street Food", "Healthy", "Seafood"].map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
+            {["South Indian", "North Indian", "Chinese", "Biryani", "Desserts", "Street Food", "Healthy", "Seafood"].map(
+              (c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              )
+            )}
           </select>
-          <label className="flex items-center gap-2 text-xs font-medium text-primary-text cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-medium text-primary-text cursor-pointer select-none">
             <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} />
             Open Now
           </label>
-          <button type="submit" className="px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-xl text-sm font-semibold">
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={SPRING_SNAPPY}
+            type="submit"
+            className="btn-shine px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-xl text-sm font-semibold transition"
+          >
             Search
-          </button>
+          </motion.button>
         </form>
 
         {error && (
@@ -93,42 +107,53 @@ export default function RestaurantsPage() {
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="h-28 bg-white border border-border rounded-2xl animate-pulse" />
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div key={n} className="h-28 rounded-2xl skeleton-shimmer border border-border" />
             ))}
           </div>
         ) : restaurants.length === 0 ? (
-          <div className="bg-white border border-border rounded-2xl p-10 text-center text-sm text-secondary-text">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white border border-border rounded-2xl p-10 text-center text-sm text-secondary-text"
+          >
             No restaurants matched your filters.
-          </div>
+          </motion.div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <StaggerGrid
+            key={`${city}-${cuisine}-${openOnly}-${restaurants.length}`}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            stagger={0.03}
+          >
             {restaurants.map((r) => (
-              <Link
-                key={r.id}
-                href={`/restaurants/${r.id}`}
-                className="bg-white border border-border rounded-2xl p-5 hover:border-primary transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-1">
-                    <h3 className="font-semibold text-base text-primary-text">{r.name}</h3>
-                    <span className="flex items-center gap-1 text-xs font-semibold bg-primary-container text-primary px-2 py-0.5 rounded-full shrink-0">
-                      <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
+              <StaggerItem key={r.id}>
+                <Link
+                  href={`/restaurants/${r.id}`}
+                  className="card-elevate h-full bg-white border border-border rounded-2xl p-5 hover:border-primary flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex justify-between items-start gap-2 mb-1">
+                      <h3 className="font-semibold text-base text-primary-text">{r.name}</h3>
+                      <span className="flex items-center gap-1 text-xs font-semibold bg-primary-container text-primary px-2 py-0.5 rounded-full shrink-0">
+                        <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
+                      </span>
+                    </div>
+                    <p className="text-xs text-secondary-text mb-3">
+                      {r.cuisine} • {r.city}
+                    </p>
+                  </div>
+                  <div className="flex justify-between items-center text-xs pt-3 border-t border-border">
+                    <span className="flex items-center gap-1 text-secondary-text">
+                      <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
+                    </span>
+                    <span className={r.is_open ? "text-primary font-semibold" : "text-error font-semibold"}>
+                      {r.is_open ? "Open" : "Closed"}
                     </span>
                   </div>
-                  <p className="text-xs text-secondary-text mb-3">{r.cuisine} • {r.city}</p>
-                </div>
-                <div className="flex justify-between items-center text-xs pt-3 border-t border-border">
-                  <span className="flex items-center gap-1 text-secondary-text">
-                    <MapPin className="w-3 h-3" /> {r.travel_minutes} mins
-                  </span>
-                  <span className={r.is_open ? "text-primary font-semibold" : "text-error font-semibold"}>
-                    {r.is_open ? "Open" : "Closed"}
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         )}
       </div>
     </DashboardShell>

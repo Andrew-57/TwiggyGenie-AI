@@ -1,8 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiFetch } from "@/lib/api";
+import {
+  AnimatedNumber,
+  EASE_OUT,
+  LivePulseDot,
+  ProgressBar,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 
 export default function DeveloperDashboardPage() {
   const [overview, setOverview] = useState<any>(null);
@@ -33,6 +42,8 @@ export default function DeveloperDashboardPage() {
     loadTraces(statusFilter, toolFilter);
   }, [statusFilter, toolFilter]);
 
+  const toneFor = (st?: string) => (st === "healthy" ? "success" : st === "error" || st === "unreachable" ? "error" : "warning");
+
   return (
     <DashboardShell title="Developer AI Operations" subtitle="MCP tool execution traces, system health, and telemetry">
       <div className="space-y-8 max-w-6xl">
@@ -43,93 +54,158 @@ export default function DeveloperDashboardPage() {
         )}
 
         {overview && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">API / DB / MCP</div>
-              <div className="text-sm font-mono font-bold text-primary mt-1.5 uppercase">
-                {sysHealth ? `${sysHealth.api} · ${sysHealth.database} · ${sysHealth.mcp_server}` : overview.api_status}
+          <StaggerGrid className="grid grid-cols-2 md:grid-cols-4 gap-4" stagger={0.06}>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4 h-full">
+                <div className="text-xs text-secondary-text">API / DB / MCP</div>
+                {sysHealth ? (
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono font-bold uppercase text-primary">
+                    <span className="inline-flex items-center gap-1.5">
+                      <LivePulseDot tone={toneFor(sysHealth.api)} size="sm" />
+                      {sysHealth.api}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <LivePulseDot tone={toneFor(sysHealth.database)} size="sm" />
+                      {sysHealth.database}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <LivePulseDot tone={toneFor(sysHealth.mcp_server)} size="sm" />
+                      {sysHealth.mcp_server}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="text-sm font-mono font-bold text-primary mt-1.5 uppercase">{overview.api_status}</div>
+                )}
               </div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">MCP Tools</div>
-              <div className="text-xl font-display font-bold text-primary-text mt-1">{overview.mcp_tools_count} / 8</div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Total Tool Calls</div>
-              <div className="text-xl font-display font-bold text-primary-text mt-1">{overview.total_tool_calls}</div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Blocked / Error Calls</div>
-              <div className="text-xl font-display font-bold text-error mt-1">{overview.error_tool_calls}</div>
-            </div>
-          </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4 h-full">
+                <div className="text-xs text-secondary-text">MCP Tools</div>
+                <div className="text-xl font-display font-bold text-primary-text mt-1">
+                  <AnimatedNumber value={overview.mcp_tools_count} suffix=" / 8" />
+                </div>
+              </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4 h-full">
+                <div className="text-xs text-secondary-text">Total Tool Calls</div>
+                <div className="text-xl font-display font-bold text-primary-text mt-1">
+                  <AnimatedNumber value={overview.total_tool_calls} />
+                </div>
+              </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4 h-full">
+                <div className="text-xs text-secondary-text">Blocked / Error Calls</div>
+                <div className="text-xl font-display font-bold text-error mt-1">
+                  <AnimatedNumber value={overview.error_tool_calls} />
+                </div>
+              </div>
+            </StaggerItem>
+          </StaggerGrid>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-border rounded-2xl p-5 space-y-2 text-xs">
-            <h2 className="font-display font-bold text-base">LLM Configuration Status</h2>
-            <div className="font-mono space-y-1 text-secondary-text">
-              <div>Configured Model: <span className="text-primary-text font-semibold">{overview?.configured_model || "—"}</span></div>
-              <div>Mode: <span className="text-primary-text font-semibold">{overview?.llm_mode || "—"}</span></div>
-              <div>OpenRouter Key Present: <span className="text-primary-text font-semibold">{sysHealth ? String(sysHealth.llm_configured) : "—"}</span></div>
-            </div>
-          </div>
-
-          <div className="bg-white border border-border rounded-2xl p-5 space-y-3 text-xs overflow-hidden">
-            <h2 className="font-display font-bold text-base">Latest Evaluation Snapshot</h2>
-            {evalData?.available && evalData.report ? (
-              <div className="space-y-3">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono">
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">40 Intents</div>
-                    <div className="text-sm font-bold text-primary">
-                      {evalData.report.passed}/{evalData.report.total_intents} ({evalData.report.task_success_rate_pct}%)
-                    </div>
-                  </div>
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">Violations</div>
-                    <div className="text-sm font-bold text-primary-text">{evalData.report.constraint_violations}</div>
-                  </div>
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">Vacuous</div>
-                    <div className="text-sm font-bold text-accent-text">{evalData.report.vacuous_count ?? 0}</div>
-                  </div>
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">Avg Tool Calls</div>
-                    <div className="text-sm font-bold text-primary-text">{evalData.report.avg_tool_calls}</div>
-                  </div>
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">Avg Latency</div>
-                    <div className="text-sm font-bold text-primary-text">{evalData.report.avg_latency_ms} ms</div>
-                  </div>
-                  <div className="bg-background border border-border rounded-xl p-2.5">
-                    <div className="text-[10px] text-secondary-text">Extended Suite</div>
-                    <div className="text-sm font-bold text-primary">
-                      {evalData.report.extended_suite
-                        ? `${evalData.report.extended_suite.passed}/${evalData.report.extended_suite.total}`
-                        : "—"}
-                    </div>
-                  </div>
+        <StaggerGrid className="grid grid-cols-1 lg:grid-cols-2 gap-6" stagger={0.08}>
+          <StaggerItem>
+            <div className="card-elevate h-full bg-white border border-border rounded-2xl p-5 space-y-2 text-xs">
+              <h2 className="font-display font-bold text-base">LLM Configuration Status</h2>
+              <div className="font-mono space-y-1.5 text-secondary-text">
+                <div>
+                  Configured Model:{" "}
+                  <span className="text-primary-text font-semibold">{overview?.configured_model || "—"}</span>
                 </div>
-                <div className="font-mono text-[11px] text-secondary-text truncate">
-                  Mode: <span className="text-primary-text font-semibold">{evalData.report.mode}</span> · Tokens:{" "}
-                  <span className="text-primary-text font-semibold">{evalData.report.total_tokens ?? "n/a"}</span> · Cost:{" "}
+                <div>
+                  Mode: <span className="text-primary-text font-semibold">{overview?.llm_mode || "—"}</span>
+                </div>
+                <div>
+                  OpenRouter Key Present:{" "}
                   <span className="text-primary-text font-semibold">
-                    {evalData.report.estimated_cost_usd === null || evalData.report.estimated_cost_usd === undefined
-                      ? "n/a"
-                      : `$${evalData.report.estimated_cost_usd}`}
+                    {sysHealth ? String(sysHealth.llm_configured) : "—"}
                   </span>
                 </div>
               </div>
-            ) : (
-              <div className="text-secondary-text">
-                No saved evaluation JSON found in <span className="font-mono">evals/reports/latest.json</span>.
-              </div>
-            )}
-          </div>
-        </div>
+            </div>
+          </StaggerItem>
 
-        <div className="bg-white border border-border rounded-2xl p-5 space-y-4">
+          <StaggerItem>
+            <div className="card-elevate h-full bg-white border border-border rounded-2xl p-5 space-y-3 text-xs overflow-hidden">
+              <h2 className="font-display font-bold text-base">Latest Evaluation Snapshot</h2>
+              {evalData?.available && evalData.report ? (
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <div className="flex justify-between font-mono text-[11px] text-secondary-text">
+                      <span>Task Success Rate</span>
+                      <span className="text-primary font-bold">
+                        <AnimatedNumber value={evalData.report.task_success_rate_pct} decimals={1} suffix="%" />
+                      </span>
+                    </div>
+                    <ProgressBar pct={evalData.report.task_success_rate_pct} />
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono">
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">40 Intents</div>
+                      <div className="text-sm font-bold text-primary">
+                        {evalData.report.passed}/{evalData.report.total_intents} ({evalData.report.task_success_rate_pct}%)
+                      </div>
+                    </div>
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">Violations</div>
+                      <div className="text-sm font-bold text-primary-text">
+                        <AnimatedNumber value={evalData.report.constraint_violations} />
+                      </div>
+                    </div>
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">Vacuous</div>
+                      <div className="text-sm font-bold text-accent-text">
+                        <AnimatedNumber value={evalData.report.vacuous_count ?? 0} />
+                      </div>
+                    </div>
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">Avg Tool Calls</div>
+                      <div className="text-sm font-bold text-primary-text">
+                        <AnimatedNumber value={evalData.report.avg_tool_calls} decimals={2} />
+                      </div>
+                    </div>
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">Avg Latency</div>
+                      <div className="text-sm font-bold text-primary-text">
+                        <AnimatedNumber value={evalData.report.avg_latency_ms} decimals={1} suffix=" ms" />
+                      </div>
+                    </div>
+                    <div className="bg-background border border-border rounded-xl p-2.5">
+                      <div className="text-[10px] text-secondary-text">Extended Suite</div>
+                      <div className="text-sm font-bold text-primary">
+                        {evalData.report.extended_suite
+                          ? `${evalData.report.extended_suite.passed}/${evalData.report.extended_suite.total}`
+                          : "—"}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="font-mono text-[11px] text-secondary-text truncate">
+                    Mode: <span className="text-primary-text font-semibold">{evalData.report.mode}</span> · Tokens:{" "}
+                    <span className="text-primary-text font-semibold">{evalData.report.total_tokens ?? "n/a"}</span> · Cost:{" "}
+                    <span className="text-primary-text font-semibold">
+                      {evalData.report.estimated_cost_usd === null || evalData.report.estimated_cost_usd === undefined
+                        ? "n/a"
+                        : `$${evalData.report.estimated_cost_usd}`}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-secondary-text">
+                  No saved evaluation JSON found in <span className="font-mono">evals/reports/latest.json</span>.
+                </div>
+              )}
+            </div>
+          </StaggerItem>
+        </StaggerGrid>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.16, duration: 0.34, ease: EASE_OUT }}
+          className="bg-white border border-border rounded-2xl p-5 space-y-4 shadow-sm shadow-primary/5"
+        >
           <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-display font-bold text-base">Recent MCP & Agent Tool Traces</h2>
             <div className="flex gap-2">
@@ -161,8 +237,11 @@ export default function DeveloperDashboardPage() {
                   "cancel_order",
                   "safety_guard",
                   "openrouter_llm",
+                  "unknown_tool",
                 ].map((t) => (
-                  <option key={t} value={t}>{t}</option>
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
                 ))}
               </select>
             </div>
@@ -187,7 +266,7 @@ export default function DeveloperDashboardPage() {
                   </tr>
                 ) : (
                   traces.map((t) => (
-                    <tr key={t.id}>
+                    <tr key={t.id} className="hover:bg-background/70 transition-colors">
                       <td className="py-2.5 pr-3">{t.id}</td>
                       <td className="py-2.5 pr-3 font-semibold text-primary">{t.tool_name}</td>
                       <td className="py-2.5 pr-3">
@@ -201,7 +280,7 @@ export default function DeveloperDashboardPage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       </div>
     </DashboardShell>
   );

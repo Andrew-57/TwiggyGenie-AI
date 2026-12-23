@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Sparkles,
   Home,
@@ -17,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
+import { EASE_OUT, PageTransition, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
 export interface UserProfile {
   id: string;
@@ -90,11 +92,18 @@ export function DashboardShell({
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-[260px] bg-white border-r border-border flex-col justify-between p-5 shrink-0">
         <div>
-          <Link href="/" className="flex items-center gap-2.5 px-2 mb-8">
-            <div className="p-2 bg-primary rounded-xl text-white">
+          <Link href="/" className="group flex items-center gap-2.5 px-2 mb-8">
+            <motion.div
+              whileHover={{ rotate: 12, scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING_SNAPPY}
+              className="p-2 bg-gradient-to-br from-primary to-secondary rounded-xl text-white shadow-sm"
+            >
               <Sparkles className="w-5 h-5" />
-            </div>
-            <span className="font-display font-bold text-xl text-primary-text">Twiggy Genie</span>
+            </motion.div>
+            <span className="font-display font-bold text-xl text-primary-text group-hover:text-primary transition-colors">
+              Twiggy Genie
+            </span>
           </Link>
 
           <nav aria-label="Main navigation" className="space-y-1">
@@ -106,12 +115,25 @@ export function DashboardShell({
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
-                    active ? "bg-primary-container text-primary" : "text-secondary-text hover:bg-background"
+                  className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                    active ? "text-primary" : "text-secondary-text hover:text-primary-text"
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="sidebar-active-pill"
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-xl bg-primary-container border border-primary/10"
+                    />
+                  )}
+                  <motion.span
+                    whileHover={{ x: 2 }}
+                    transition={SPRING_SNAPPY}
+                    className="relative z-10 flex items-center gap-3 w-full"
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </motion.span>
                 </Link>
               );
             })}
@@ -119,89 +141,129 @@ export function DashboardShell({
         </div>
 
         {user && (
-          <div className="border-t border-border pt-4 space-y-3">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+            className="border-t border-border pt-4 space-y-3"
+          >
             <div className="px-2">
               <div className="text-sm font-semibold text-primary-text truncate">{user.name}</div>
-              <div className="text-xs text-secondary-text">{user.city} • {user.role.toUpperCase()}</div>
+              <div className="text-xs text-secondary-text">
+                {user.city} • {user.role.toUpperCase()}
+              </div>
               <div className="mt-1 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-container text-primary uppercase">
                 {user.diet}
               </div>
             </div>
-            <button
+            <motion.button
+              whileHover={{ x: 2 }}
+              whileTap={{ scale: 0.97 }}
               onClick={handleLogout}
               className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-secondary-text hover:text-error hover:bg-background rounded-xl transition"
             >
               <LogOut className="w-4 h-4" />
               Sign Out
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         )}
       </aside>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div className="w-[260px] bg-white h-full p-5 flex flex-col justify-between border-r border-border">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-display font-bold text-lg text-primary-text">Twiggy Genie</span>
-                <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="p-1.5 rounded-lg hover:bg-background">
-                  <X className="w-5 h-5" />
-                </button>
+      {/* Animated Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navigation menu">
+            <motion.div
+              initial={{ x: -280, opacity: 0.8 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: -280, opacity: 0.8 }}
+              transition={SPRING_SNAPPY}
+              className="relative z-10 w-[260px] bg-white h-full p-5 flex flex-col justify-between border-r border-border shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-display font-bold text-lg text-primary-text">Twiggy Genie</span>
+                  <button
+                    aria-label="Close menu"
+                    onClick={() => setMobileOpen(false)}
+                    className="p-1.5 rounded-lg hover:bg-background transition"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <nav aria-label="Mobile navigation" className="space-y-1">
+                  {navItems.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${
+                          active ? "bg-primary-container text-primary" : "text-primary-text hover:bg-background"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
               </div>
-              <nav aria-label="Mobile navigation" className="space-y-1">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${
-                        active ? "bg-primary-container text-primary" : "text-primary-text hover:bg-background"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-            {user && (
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-secondary-text hover:text-error rounded-xl"
-              >
-                <LogOut className="w-4 h-4" />
-                Sign Out
-              </button>
-            )}
+              {user && (
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-secondary-text hover:text-error rounded-xl transition"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </button>
+              )}
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="flex-1 bg-black/35 backdrop-blur-[2px]"
+              onClick={() => setMobileOpen(false)}
+            />
           </div>
-          <div className="flex-1 bg-black/30" onClick={() => setMobileOpen(false)} />
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-border px-4 lg:px-8 flex items-center justify-between shrink-0">
+        <header className="h-16 bg-white/95 backdrop-blur-sm border-b border-border px-4 lg:px-8 flex items-center justify-between shrink-0 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
-            <button
+            <motion.button
+              whileTap={{ scale: 0.92 }}
               aria-label="Open navigation menu"
               onClick={() => setMobileOpen(true)}
               className="lg:hidden p-2 rounded-lg hover:bg-background shrink-0"
             >
               <Menu className="w-5 h-5" />
-            </button>
-            <div className="min-w-0">
+            </motion.button>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
+              className="min-w-0"
+            >
               <h1 className="font-display font-bold text-lg text-primary-text truncate">{title}</h1>
               {subtitle && <p className="text-xs text-secondary-text truncate">{subtitle}</p>}
-            </div>
+            </motion.div>
           </div>
           {user && (
-            <div className="flex items-center gap-2 text-xs shrink-0">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
+              className="flex items-center gap-2 text-xs shrink-0"
+            >
               <span className="hidden sm:inline px-2.5 py-1 rounded-full bg-primary-container text-primary font-semibold">
                 Budget: ₹{user.default_budget}
               </span>
@@ -210,11 +272,13 @@ export function DashboardShell({
                   No {user.allergens.join(", ")}
                 </span>
               )}
-            </div>
+            </motion.div>
           )}
         </header>
 
-        <main className="flex-1 p-4 lg:p-8 overflow-y-auto">{children}</main>
+        <main className="flex-1 p-4 lg:p-8 overflow-y-auto overflow-x-hidden">
+          <PageTransition key={pathname}>{children}</PageTransition>
+        </main>
       </div>
     </div>
   );

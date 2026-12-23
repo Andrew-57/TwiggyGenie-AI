@@ -1,9 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { apiFetch } from "@/lib/api";
+import {
+  AnimatedNumber,
+  EASE_OUT,
+  SPRING_SNAPPY,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<any>(null);
@@ -62,29 +70,51 @@ export default function AdminDashboardPage() {
         )}
 
         {stats && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Restaurants (Open / Closed)</div>
-              <div className="text-2xl font-display font-bold text-primary-text mt-1">
-                {stats.total_restaurants} <span className="text-sm font-normal text-secondary-text">({stats.open_restaurants} / {stats.closed_restaurants})</span>
+          <StaggerGrid className="grid grid-cols-2 md:grid-cols-4 gap-4" stagger={0.06}>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4">
+                <div className="text-xs text-secondary-text">Restaurants (Open / Closed)</div>
+                <div className="text-2xl font-display font-bold text-primary-text mt-1">
+                  <AnimatedNumber value={stats.total_restaurants} />{" "}
+                  <span className="text-sm font-normal text-secondary-text">
+                    ({stats.open_restaurants} / {stats.closed_restaurants})
+                  </span>
+                </div>
               </div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Total Dishes</div>
-              <div className="text-2xl font-display font-bold text-primary-text mt-1">{stats.total_dishes}</div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Total Orders</div>
-              <div className="text-2xl font-display font-bold text-primary-text mt-1">{stats.total_orders}</div>
-            </div>
-            <div className="bg-white border border-border rounded-2xl p-4">
-              <div className="text-xs text-secondary-text">Safety Blocks</div>
-              <div className="text-2xl font-display font-bold text-error mt-1">{stats.safety_events}</div>
-            </div>
-          </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4">
+                <div className="text-xs text-secondary-text">Total Dishes</div>
+                <div className="text-2xl font-display font-bold text-primary-text mt-1">
+                  <AnimatedNumber value={stats.total_dishes} />
+                </div>
+              </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4">
+                <div className="text-xs text-secondary-text">Total Orders</div>
+                <div className="text-2xl font-display font-bold text-primary-text mt-1">
+                  <AnimatedNumber value={stats.total_orders} />
+                </div>
+              </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="card-elevate bg-white border border-border rounded-2xl p-4">
+                <div className="text-xs text-secondary-text">Safety Blocks</div>
+                <div className="text-2xl font-display font-bold text-error mt-1">
+                  <AnimatedNumber value={stats.safety_events} />
+                </div>
+              </div>
+            </StaggerItem>
+          </StaggerGrid>
         )}
 
-        <div className="bg-white border border-border rounded-2xl p-5 space-y-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12, duration: 0.34, ease: EASE_OUT }}
+          className="bg-white border border-border rounded-2xl p-5 space-y-4 shadow-sm shadow-primary/5"
+        >
           <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-display font-bold text-base">Restaurant Management</h2>
             <form
@@ -102,12 +132,18 @@ export default function AdminDashboardPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter name, city, cuisine..."
-                  className="pl-8 pr-3 py-1.5 bg-background border border-border rounded-lg text-xs"
+                  className="pl-8 pr-3 py-1.5 bg-background border border-border rounded-lg text-xs focus:border-primary transition"
                 />
               </div>
-              <button type="submit" className="px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-semibold">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.95 }}
+                transition={SPRING_SNAPPY}
+                type="submit"
+                className="btn-shine px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-semibold"
+              >
                 Filter
-              </button>
+              </motion.button>
             </form>
           </div>
           <div className="overflow-x-auto">
@@ -124,7 +160,7 @@ export default function AdminDashboardPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {restaurants.map((r) => (
-                  <tr key={r.id}>
+                  <tr key={r.id} className="hover:bg-background/70 transition-colors">
                     <td className="py-2.5 pr-3 font-mono">{r.id}</td>
                     <td className="py-2.5 pr-3 font-semibold">{r.name}</td>
                     <td className="py-2.5 pr-3">{r.city}</td>
@@ -135,54 +171,70 @@ export default function AdminDashboardPage() {
                       </span>
                     </td>
                     <td className="py-2.5">
-                      <button
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.92 }}
+                        transition={SPRING_SNAPPY}
                         onClick={() => toggleOpen(r.id, r.is_open)}
-                        className="px-2.5 py-1 rounded-lg bg-background border border-border hover:border-primary font-semibold"
+                        className="px-2.5 py-1 rounded-lg bg-background border border-border hover:border-primary font-semibold transition-colors"
                       >
                         {r.is_open ? "Close" : "Open"}
-                      </button>
+                      </motion.button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-border rounded-2xl p-5">
-            <h2 className="font-display font-bold text-base mb-3">Recent Orders</h2>
-            <div className="space-y-2 text-xs">
-              {orders.length === 0 ? (
-                <div className="text-secondary-text">No orders yet.</div>
-              ) : (
-                orders.map((o) => (
-                  <div key={o.order_id} className="flex justify-between py-2 border-b border-border gap-2">
-                    <span className="font-mono truncate">{o.order_id} • {o.restaurant_name}</span>
-                    <span className="font-semibold text-primary shrink-0">₹{o.total_amount} ({o.status})</span>
-                  </div>
-                ))
-              )}
+        <StaggerGrid className="grid grid-cols-1 lg:grid-cols-2 gap-6" stagger={0.08}>
+          <StaggerItem>
+            <div className="card-elevate h-full bg-white border border-border rounded-2xl p-5">
+              <h2 className="font-display font-bold text-base mb-3">Recent Orders</h2>
+              <div className="space-y-2 text-xs">
+                {orders.length === 0 ? (
+                  <div className="text-secondary-text">No orders yet.</div>
+                ) : (
+                  orders.map((o) => (
+                    <div key={o.order_id} className="flex justify-between py-2 border-b border-border gap-2">
+                      <span className="font-mono truncate">
+                        {o.order_id} • {o.restaurant_name}
+                      </span>
+                      <span className="font-semibold text-primary shrink-0">
+                        ₹{o.total_amount} ({o.status})
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-white border border-border rounded-2xl p-5">
-            <h2 className="font-display font-bold text-base mb-3">Safety & Constraint Events</h2>
-            <div className="space-y-2 text-xs max-h-64 overflow-y-auto">
-              {safetyEvents.length === 0 ? (
-                <div className="text-secondary-text">No safety violations logged.</div>
-              ) : (
-                safetyEvents.map((e) => (
-                  <div key={e.id} className="py-2 border-b border-border">
-                    <span className="font-mono font-semibold text-error">{e.event_type}</span>: {e.detail}
-                  </div>
-                ))
-              )}
+          <StaggerItem>
+            <div className="card-elevate h-full bg-white border border-border rounded-2xl p-5">
+              <h2 className="font-display font-bold text-base mb-3">Safety & Constraint Events</h2>
+              <div className="space-y-2 text-xs max-h-64 overflow-y-auto">
+                {safetyEvents.length === 0 ? (
+                  <div className="text-secondary-text">No safety violations logged.</div>
+                ) : (
+                  safetyEvents.map((e) => (
+                    <div key={e.id} className="py-2 border-b border-border">
+                      <span className="font-mono font-semibold text-error">{e.event_type}</span>: {e.detail}
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGrid>
 
-        <div className="bg-white border border-border rounded-2xl p-5">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.34, ease: EASE_OUT }}
+          className="bg-white border border-border rounded-2xl p-5 shadow-sm shadow-primary/5"
+        >
           <h2 className="font-display font-bold text-base mb-3">Accounts & Dietary Profiles</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
@@ -198,19 +250,19 @@ export default function AdminDashboardPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {customers.map((c) => (
-                  <tr key={c.id}>
-                    <td className="py-2 pr-3 font-mono">{c.id}</td>
-                    <td className="py-2 pr-3 font-semibold">{c.name}</td>
-                    <td className="py-2 pr-3 uppercase">{c.role}</td>
-                    <td className="py-2 pr-3">{c.city}</td>
-                    <td className="py-2 pr-3 uppercase text-primary font-semibold">{c.diet}</td>
-                    <td className="py-2">{c.allergens?.length ? c.allergens.join(", ") : "None"}</td>
+                  <tr key={c.id} className="hover:bg-background/70 transition-colors">
+                    <td className="py-2.5 pr-3 font-mono">{c.id}</td>
+                    <td className="py-2.5 pr-3 font-semibold">{c.name}</td>
+                    <td className="py-2.5 pr-3 uppercase font-mono">{c.role}</td>
+                    <td className="py-2.5 pr-3">{c.city}</td>
+                    <td className="py-2.5 pr-3 uppercase">{c.diet}</td>
+                    <td className="py-2.5">{(c.allergens || []).join(", ") || "none"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       </div>
     </DashboardShell>
   );
