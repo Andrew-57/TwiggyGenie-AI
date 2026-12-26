@@ -306,6 +306,80 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             "model": "fallback-deterministic",
         }
 
+    # 5c. Dynamic comparative follow-ups ("cheaper", "lower price", "other options", "change it")
+    last_assistant = next((m.get("content", "") for m in reversed(messages[:-1]) if m.get("role") == "assistant"), "")
+    prev_prices = [int(p) for p in re.findall(r"₹\s*(\d+)", last_assistant)]
+    if any(w in lower for w in ("cheaper", "less expensive", "lower price", "more affordable", "sasta")) and "swap" not in lower:
+        cart = commerce.view_cart(db, user)
+        ref_price = min(prev_prices) if prev_prices else (cart["items"][0]["price"] if cart["items"] else budget)
+        max_p = max(1, ref_price - 1)
+        rest_res, _ = trace_call(
+            "search_restaurants",
+            {"city": user.city, "is_open": True, "limit": 8},
+            lambda: commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=8),
+        )
+        cheaper_picks = []
+        for r in (rest_res or {}).get("restaurants", []):
+            menu_res, _ = trace_call(
+                "get_menu",
+                {"restaurant_id": r["id"], "max_price": max_p},
+                lambda rid=r["id"]: commerce.get_menu(db, user, rid, max_price=max_p),
+            )
+            for d in (menu_res or {}).get("dishes", []):
+                cheaper_picks.append((d["price"], r["name"], d))
+        cheaper_picks.sort(key=lambda x: x[0])
+        if not cheaper_picks:
+            return {
+                "reply": (
+                    f"There is nothing cheaper than **₹{ref_price}** matching your current diet/allergen filters in {user.city} right now. "
+                    f"Would you like to stick with the ₹{ref_price} option or try a different cuisine?"
+                ),
+                "tool_calls": traces,
+                "cart": cart,
+                "latency_ms": int((time.time() - start) * 1000),
+                "model": "fallback-deterministic",
+            }
+        top_lines = [f"- **{d['name']}** from **{rname}** — ₹{d['price']} (spice {d['spice_level']}/5)" for _, rname, d in cheaper_picks[:3]]
+        return {
+            "reply": (
+                f"Good news! Here are cheaper safe options under **₹{ref_price}** in {user.city}:\n"
+                + "\n".join(top_lines)
+                + "\nWould you like me to add the cheapest one to your cart?"
+            ),
+            "tool_calls": traces,
+            "cart": cart,
+            "latency_ms": int((time.time() - start) * 1000),
+            "model": "fallback-deterministic",
+        }
+
+    if any(w in lower for w in ("other options", "something else", "change it", "show me other")):
+        rest_res, _ = trace_call(
+            "search_restaurants",
+            {"city": user.city, "is_open": True, "limit": 6},
+            lambda: commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=6),
+        )
+        rests = (rest_res or {}).get("restaurants", [])
+        if not rests:
+            return {
+                "reply": f"No other open restaurants are available in {user.city} right now. Want to check another city or cuisine?",
+                "tool_calls": traces,
+                "cart": commerce.view_cart(db, user),
+                "latency_ms": int((time.time() - start) * 1000),
+                "model": "fallback-deterministic",
+            }
+        picks = [f"- **{r['name']}** ({r['cuisine']}, {r['travel_minutes']}m ETA, from ₹{r['min_dish_price']})" for r in rests[:3]]
+        return {
+            "reply": (
+                f"No problem! Here are a few fresh open picks in {user.city}:\n"
+                + "\n".join(picks)
+                + "\nTell me which one catches your eye, or ask for a cuisine like South Indian, Chinese, or Biryani!"
+            ),
+            "tool_calls": traces,
+            "cart": commerce.view_cart(db, user),
+            "latency_ms": int((time.time() - start) * 1000),
+            "model": "fallback-deterministic",
+        }
+
     # 6. Quantity edit ("make it two" / "make it 2" / "make it 3")
     qty_edit = re.search(r"\bmake it\s+(two|three|four|five|\d+)\b", lower)
     if qty_edit:
