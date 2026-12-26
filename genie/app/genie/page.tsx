@@ -13,9 +13,14 @@ import {
   MessageSquare,
   Clock,
   ShoppingCart,
+  MapPin,
+  LocateFixed,
+  Star,
 } from "lucide-react";
 import { DashboardShell, UserProfile } from "@/components/DashboardShell";
+import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
+import { getRestaurantImageUrl } from "@/lib/media";
 import { AnimatedNumber, EASE_OUT, SPRING_SNAPPY, TypingDots } from "@/components/MotionPrimitives";
 
 interface Message {
@@ -122,7 +127,48 @@ export default function GenieChatPage() {
   const [previewRequested, setPreviewRequested] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [activeConv, setActiveConv] = useState("active");
+  const [locStatus, setLocStatus] = useState<"idle" | "detecting" | "denied" | "error">("idle");
+  const [locLabel, setLocLabel] = useState<string>("");
   const endRef = useRef<HTMLDivElement>(null);
+
+  const detectLocation = () => {
+    if (typeof window === "undefined" || !navigator.geolocation) {
+      setLocStatus("error");
+      return;
+    }
+    setLocStatus("detecting");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setLocStatus("idle");
+        setLocLabel(`GPS (${lat.toFixed(2)}, ${lng.toFixed(2)})`);
+        try {
+          const data = await apiFetch<any>(
+            `/api/restaurants/nearby?lat=${lat}&lng=${lng}&radius_km=3&limit=8`
+          );
+          const rests = data.restaurants || [];
+          const effR = data.effective_radius_km ?? 3;
+          setMessages((prev) => [
+            ...prev,
+            {
+              role: "assistant",
+              content: rests.length
+                ? `I found **${rests.length} open restaurants** near your GPS coordinates (radius: **${effR} km**, source: \`DATASET_SNAPSHOT\` — nothing added to cart).`
+                : `No open dataset restaurants found within **${effR} km** of your GPS coordinates. Our current dataset covers Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, and Pune.`,
+              tool_calls: [{ tool: "search_nearby_restaurants", args: { lat, lng, radius_km: 3 }, result: data, error: null }],
+            },
+          ]);
+        } catch (err: any) {
+          setMessages((prev) => [...prev, { role: "assistant", content: `Location search error: ${err.message}` }]);
+        }
+      },
+      (err) => {
+        setLocStatus(err.code === 1 ? "denied" : "error");
+      },
+      { timeout: 8000, maximumAge: 60000 }
+    );
+  };
 
   useEffect(() => {
     apiFetch("/api/cart").then(setCart).catch(() => {});
@@ -216,6 +262,26 @@ export default function GenieChatPage() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={detectLocation}
+              disabled={locStatus === "detecting"}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background border border-border hover:border-primary text-primary-text text-xs font-semibold whitespace-nowrap transition"
+              title="Use browser GPS to find nearby restaurants"
+            >
+              {locStatus === "detecting" ? (
+                <LocateFixed className="w-3.5 h-3.5 text-primary animate-pulse" />
+              ) : (
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+              )}
+              {locStatus === "detecting"
+                ? "Detecting location..."
+                : locStatus === "denied"
+                ? "Location denied"
+                : locStatus === "error"
+                ? "Location unavailable"
+                : locLabel || "Use my location"}
+            </button>
             {hasItems && !showOrderPreview && (
               <Link
                 href="/cart"
@@ -318,6 +384,51 @@ export default function GenieChatPage() {
                           </div>
                         )}
                       </div>
+
+                      {/* CHAT-03: Structured Nearby Restaurant Cards */}
+                      {(() => {
+                        const nearbyCall = (m.tool_calls || []).find(
+                          (tc: any) => tc.tool === "search_nearby_restaurants" && tc.result?.restaurants?.length > 0
+                        );
+                        if (!nearbyCall) return null;
+                        const cards = nearbyCall.result.restaurants.slice(0, 6);
+                        return (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                            {cards.map((r: any) => (
+                              <Link
+                                key={r.id}
+                                href={`/restaurants/${r.id}`}
+                                className="group bg-surface border border-border hover:border-primary rounded-2xl overflow-hidden shadow-sm transition flex flex-col justify-between"
+                              >
+                                <div className="relative h-28 bg-surface-subtle overflow-hidden">
+                                  <FoodImage
+                                    src={getRestaurantImageUrl(r.cuisine, r.id)}
+                                    alt={`${r.name} — ${r.cuisine}`}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                  />
+                                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 text-[10px] font-bold bg-white/95 text-primary px-2 py-0.5 rounded-full shadow-sm">
+                                    <Star className="w-3 h-3 fill-primary text-primary" /> {r.rating}
+                                  </span>
+                                  <span className="absolute top-2 right-2 text-[10px] font-semibold bg-success-container text-on-success-container px-2 py-0.5 rounded-full shadow-sm">
+                                    Open
+                                  </span>
+                                </div>
+                                <div className="p-3 space-y-1">
+                                  <p className="font-semibold text-xs text-primary-text group-hover:text-primary truncate">
+                                    {r.name}
+                                  </p>
+                                  <p className="text-[11px] text-text-muted truncate">
+                                    {r.cuisine} • {r.distance_km} km • {r.travel_minutes}m ETA
+                                  </p>
+                                  <p className="text-[11px] font-semibold text-primary-text tabular-nums">
+                                    From ₹{r.min_dish_price}
+                                  </p>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        );
+                      })()}
 
                       {/* Suggested Prompts under the welcome message */}
                       {idx === 0 && (
