@@ -713,6 +713,7 @@ def restaurants_nearby(
 @app.get("/api/intelligence/context")
 def intelligence_context(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Returns real-time weather (Open-Meteo), user location context, and dataset mode label."""
+    from app.agent import get_provider_status
     loc = realtime.get_current_location_context(user)
     weather = realtime.get_current_weather(user.city, user.lat, user.lng)
     offers = realtime.get_available_offers()
@@ -723,4 +724,5 @@ def intelligence_context(user: User = Depends(get_current_user), db: Session = D
         "catalog_mode": "DATASET",
         "catalog_source": "twiggy_db_dataset",
         "llm_mode": "LIVE" if settings.OPENROUTER_API_KEY else "FALLBACK",
+        "llm_provider": get_provider_status(),
     }

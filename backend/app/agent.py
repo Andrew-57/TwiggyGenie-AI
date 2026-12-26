@@ -208,6 +208,43 @@ def _make_tools(db: Session, user: User, traces: List[Dict[str, Any]]):
     return [search_restaurants, get_menu, add_to_cart, view_cart, preview_order, place_order, track_order, cancel_order]
 
 
+def classify_provider_error(exc: Exception) -> str:
+    """Truthfully classify an LLM provider exception without exposing secrets."""
+    msg = f"{type(exc).__name__} {exc}".lower()
+    if "openrouter_key_limit" in msg or "limit" in msg and "403" in msg or "credit" in msg or "insufficient" in msg:
+        return "BUDGET_EXCEEDED"
+    if "401" in msg or "auth" in msg or "invalid api key" in msg:
+        return "AUTHENTICATION_FAILED"
+    if "429" in msg or "rate" in msg:
+        return "RATE_LIMITED"
+    if "timeout" in msg or "timed out" in msg:
+        return "TIMEOUT"
+    if "404" in msg or "model not found" in msg:
+        return "CONFIGURATION_ERROR"
+    if "500" in msg or "502" in msg or "503" in msg or "connection" in msg:
+        return "PROVIDER_UNAVAILABLE"
+    return "UNKNOWN"
+
+
+def get_provider_status() -> Dict[str, Any]:
+    """Return truthful LLM provider configuration status (never exposes API keys)."""
+    if not settings.OPENROUTER_API_KEY:
+        return {
+            "provider": "openrouter",
+            "model": settings.OPENROUTER_MODEL,
+            "state": "CONFIGURATION_ERROR",
+            "fallback_active": True,
+            "note": "OPENROUTER_API_KEY is not configured. Using deterministic fallback.",
+        }
+    return {
+        "provider": "openrouter",
+        "model": settings.OPENROUTER_MODEL,
+        "state": "CONFIGURED_UNVERIFIED",
+        "fallback_active": False,
+        "note": "API key is configured; actual connectivity depends on account credits and provider availability.",
+    }
+
+
 async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, str]]) -> Dict[str, Any]:
     start = time.time()
     last_text = messages[-1]["content"].strip() if messages else ""
@@ -309,7 +346,7 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
     # 5c. Dynamic comparative follow-ups ("cheaper", "lower price", "other options", "change it")
     last_assistant = next((m.get("content", "") for m in reversed(messages[:-1]) if m.get("role") == "assistant"), "")
     prev_prices = [int(p) for p in re.findall(r"₹\s*(\d+)", last_assistant)]
-    if any(w in lower for w in ("cheaper", "less expensive", "lower price", "more affordable", "sasta")) and "swap" not in lower:
+    if any(w in lower for w in ("cheaper", "less expensive", "lower price", "more affordable", "sasta", "konjam cheaper")) and "swap" not in lower:
         cart = commerce.view_cart(db, user)
         ref_price = min(prev_prices) if prev_prices else (cart["items"][0]["price"] if cart["items"] else budget)
         max_p = max(1, ref_price - 1)
@@ -438,8 +475,8 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
         }
 
     # 5e. Explicit DIETARY / ALLERGEN / DISH DISCOVERY (CHAT-04: NEVER mutates cart or creates preview)
-    is_discovery_verb = any(lower.startswith(v) for v in ("find ", "show ", "recommend ", "suggest ", "list ", "get me options")) or any(
-        p in lower for p in ("without peanuts", "no peanuts", "peanut-free", "dairy-free", "without dairy", "gluten-free", "jain-friendly", "jain food", "vegetarian restaurants", "veg restaurants", "vegan dishes")
+    is_discovery_verb = any(lower.startswith(v) for v in ("find ", "show ", "recommend ", "suggest ", "list ", "get me options", "enaku ")) or any(
+        p in lower for p in ("without peanuts", "no peanuts", "peanut-free", "bina peanut", "peanut illama", "dairy-free", "without dairy", "gluten-free", "jain-friendly", "jain food", "vegetarian restaurants", "veg restaurants", "veg venum", "vegan dishes")
     )
     has_order_verb = any(w in lower for w in ("add ", "order ", "buy ", "place ", "checkout", "preview order", "put in cart", "to my cart"))
     if is_discovery_verb and not has_order_verb:
@@ -529,8 +566,8 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             "model": "fallback-deterministic",
         }
 
-    # 7b. Weather-aware & time-aware response for "what should I eat now" / food discovery
-    if any(p in lower for p in ("what should i eat", "what to eat", "kya khau", "what can i eat")) or lower in (
+    # 7b. Weather-aware & time-aware response for "what should I eat now" / food discovery (English + Hinglish + Tanglish)
+    if any(p in lower for p in ("what should i eat", "what to eat", "kya khau", "enna saapidalam", "what can i eat")) or lower in (
         "something nice",
         "get me food",
         "surprise me",
