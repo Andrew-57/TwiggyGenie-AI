@@ -383,16 +383,16 @@ function RestaurantsContent() {
                 </div>
               </div>
 
-              {/* Price Band Segmented Control */}
+              {/* Price Band Selector */}
               <div className="space-y-2.5 pt-5 border-t border-border">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-                  <Wallet className="w-3.5 h-3.5 text-accent-text" /> Price band
+                  <Wallet className="w-3.5 h-3.5 text-accent-text" /> Price range
                 </p>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-background border border-border">
+                <div className="space-y-1.5">
                   {[
-                    { val: "all", label: "Any" },
-                    { val: "1", label: "₹" },
-                    { val: "2", label: "₹₹" },
+                    { val: "all", label: "Any price", hint: "Show all restaurants", badge: "All" },
+                    { val: "1", label: "Budget friendly", hint: "Lowest-priced dishes", badge: "₹" },
+                    { val: "2", label: "Moderate", hint: "Budget to mid-range", badge: "₹₹" },
                   ].map((b) => {
                     const active = budgetBand === b.val;
                     return (
@@ -401,13 +401,25 @@ function RestaurantsContent() {
                         type="button"
                         onClick={() => setBudgetBand(b.val)}
                         aria-pressed={active}
-                        className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all ${
                           active
-                            ? "bg-surface text-primary shadow-sm border border-border"
-                            : "text-text-muted hover:text-primary-text"
+                            ? "bg-accent-container/60 border-accent text-primary-text shadow-sm"
+                            : "bg-background border-border hover:border-primary/30 text-primary-text"
                         }`}
                       >
-                        {b.label}
+                        <div>
+                          <p className="text-xs font-semibold">{b.label}</p>
+                          <p className="text-[11px] text-text-muted">{b.hint}</p>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
+                            active
+                              ? "bg-accent text-on-accent"
+                              : "bg-surface border border-border text-text-muted"
+                          }`}
+                        >
+                          {b.badge}
+                        </span>
                       </button>
                     );
                   })}
