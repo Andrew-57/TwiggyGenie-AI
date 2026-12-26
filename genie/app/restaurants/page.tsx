@@ -107,14 +107,10 @@ function RestaurantsContent() {
     ...(cuisine ? [{ key: "cuisine", label: cuisine, onClear: () => setCuisine("") }] : []),
     ...(vegOnly ? [{ key: "veg", label: "Vegetarian", onClear: () => setVegOnly(false) }] : []),
     ...(jainOnly ? [{ key: "jain", label: "Jain-friendly", onClear: () => setJainOnly(false) }] : []),
-    ...(budgetBand !== "all"
-      ? [
-          {
-            key: "budget",
-            label: budgetBand === "1" ? "Budget (₹)" : "Moderate (₹₹)",
-            onClear: () => setBudgetBand("all"),
-          },
-        ]
+    ...(sort === "price_low"
+      ? [{ key: "price_sort", label: "Price: Low to High", onClear: () => setSort("recommended") }]
+      : sort === "price_high"
+      ? [{ key: "price_sort", label: "Price: High to Low", onClear: () => setSort("recommended") }]
       : []),
     ...(openOnly ? [{ key: "open", label: "Open now", onClear: () => setOpenOnly(false) }] : []),
   ];
@@ -197,6 +193,7 @@ function RestaurantsContent() {
                   <option value="recommended">Sort: Recommended</option>
                   <option value="delivery">Fastest Delivery</option>
                   <option value="price_low">Price: Low to High</option>
+                  <option value="price_high">Price: High to Low</option>
                 </select>
                 <button
                   type="submit"
@@ -383,23 +380,26 @@ function RestaurantsContent() {
                 </div>
               </div>
 
-              {/* Price Band Selector */}
+              {/* Price Sort Selector */}
               <div className="space-y-2.5 pt-5 border-t border-border">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-                  <Wallet className="w-3.5 h-3.5 text-accent-text" /> Price range
+                  <Wallet className="w-3.5 h-3.5 text-accent-text" /> Price
                 </p>
                 <div className="space-y-1.5">
                   {[
-                    { val: "all", label: "Any price", hint: "Show all restaurants", badge: "All" },
-                    { val: "1", label: "Budget friendly", hint: "Lowest-priced dishes", badge: "₹" },
-                    { val: "2", label: "Moderate", hint: "Budget to mid-range", badge: "₹₹" },
+                    { val: "recommended", label: "Default", hint: "Recommended order", badge: "All" },
+                    { val: "price_low", label: "Low to High", hint: "Lowest price first", badge: "↑" },
+                    { val: "price_high", label: "High to Low", hint: "Highest price first", badge: "↓" },
                   ].map((b) => {
-                    const active = budgetBand === b.val;
+                    const active = sort === b.val;
                     return (
                       <button
                         key={b.val}
                         type="button"
-                        onClick={() => setBudgetBand(b.val)}
+                        onClick={() => {
+                          setSort(b.val);
+                          setBudgetBand("all");
+                        }}
                         aria-pressed={active}
                         className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all ${
                           active

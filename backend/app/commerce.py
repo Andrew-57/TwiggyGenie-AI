@@ -165,6 +165,8 @@ def search_restaurants(
         results.sort(key=lambda x: (not x["is_open"], x["travel_minutes"], -x["rating"]))
     elif sort == "price_low":
         results.sort(key=lambda x: (not x["is_open"], x["min_dish_price"], -x["rating"]))
+    elif sort == "price_high":
+        results.sort(key=lambda x: (not x["is_open"], -x["min_dish_price"], -x["rating"]))
     return results[:safe_limit]
 
 
