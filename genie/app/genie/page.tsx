@@ -83,8 +83,22 @@ function SafeMarkdown({ content }: { content: string }) {
 
 const WELCOME_MSG: Message = {
   role: "assistant",
-  content: "Hello! I'm Genie, your personal food assistant. What are you craving today?",
+  content:
+    "Hey there! ✨ I'm Genie, your lively Twiggy food concierge. Tell me what you're craving, your budget, or just tap a quick prompt — I'll find safe, tasty dishes and ask before placing anything!",
 };
+
+function needsYesNo(text: string): boolean {
+  const lower = text.toLowerCase();
+  return (
+    lower.includes("?") ||
+    lower.includes("confirm") ||
+    lower.includes("proceed") ||
+    lower.includes("would you like") ||
+    lower.includes("shall i") ||
+    lower.includes("reply yes") ||
+    lower.includes("say yes")
+  );
+}
 
 const SUGGESTED_PROMPTS = [
   "Find vegetarian restaurants.",
@@ -303,6 +317,31 @@ export default function GenieChatPage() {
                               {q}
                             </button>
                           ))}
+                        </div>
+                      )}
+
+                      {/* Responsive Yes / No quick-reply pills on the latest Genie question */}
+                      {idx === messages.length - 1 && idx > 0 && needsYesNo(m.content) && !loading && (
+                        <div className="flex flex-wrap items-center gap-2 pt-0.5" role="group" aria-label="Quick responses">
+                          <motion.button
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.95 }}
+                            type="button"
+                            onClick={() => sendMessage("Yes")}
+                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-success-container text-on-success-container border border-success/40 hover:bg-success hover:text-white text-xs font-semibold transition shadow-sm"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Yes, go ahead
+                          </motion.button>
+                          <motion.button
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.95 }}
+                            type="button"
+                            onClick={() => sendMessage("No, show me other options")}
+                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface text-primary-text border border-border-strong hover:bg-error-container hover:text-on-error-container hover:border-error/40 text-xs font-semibold transition"
+                          >
+                            No, change it
+                          </motion.button>
                         </div>
                       )}
                     </div>
