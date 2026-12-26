@@ -304,7 +304,7 @@ export default function CustomerHomePage() {
                   </div>
                   <div className="p-4 space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-semibold text-base text-primary-text">{r.name}</h4>
+                      <h4 className="font-semibold text-base text-primary-text group-hover:text-primary transition-colors">{r.name}</h4>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container text-xs font-semibold shrink-0 tabular-nums">
                         <Star className="w-3 h-3 fill-success text-success" /> {r.rating}
                       </span>
@@ -315,9 +315,6 @@ export default function CustomerHomePage() {
                       {r.has_jain ? " • Jain" : ""}
                     </p>
                   </div>
-                </div>
-                <div className="px-4 pb-4 text-xs font-semibold text-primary inline-flex items-center gap-1">
-                  View menu <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
             ))}

@@ -351,7 +351,11 @@ function RestaurantsContent() {
               >
                 {restaurants.map((r) => (
                   <StaggerItem key={r.id}>
-                    <article className="card-elevate group h-full bg-surface border border-border rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <Link
+                      href={`/restaurants/${r.id}`}
+                      aria-label={`Open ${r.name} menu`}
+                      className="card-elevate group h-full bg-surface border border-border hover:border-primary rounded-2xl overflow-hidden flex flex-col justify-between transition"
+                    >
                       <div>
                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
                           <FoodImage
@@ -375,7 +379,7 @@ function RestaurantsContent() {
                           </span>
                         </div>
                         <div className="p-4 space-y-1.5">
-                          <h3 className="font-semibold text-base text-primary-text">{r.name}</h3>
+                          <h3 className="font-semibold text-base text-primary-text group-hover:text-primary transition-colors">{r.name}</h3>
                           <p className="text-xs text-text-muted">
                             {r.cuisine} • {r.city}
                           </p>
@@ -399,19 +403,7 @@ function RestaurantsContent() {
                           </div>
                         </div>
                       </div>
-                      <div className="px-4 pb-4 pt-1">
-                        <Link
-                          href={`/restaurants/${r.id}`}
-                          className={`block w-full text-center py-2 px-4 rounded-xl text-xs font-semibold transition ${
-                            r.is_open
-                              ? "bg-primary text-on-primary hover:bg-primary-hover"
-                              : "border border-border-strong text-primary-text hover:bg-surface-hover"
-                          }`}
-                        >
-                          View menu
-                        </Link>
-                      </div>
-                    </article>
+                    </Link>
                   </StaggerItem>
                 ))}
               </StaggerGrid>
