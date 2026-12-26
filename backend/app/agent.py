@@ -478,7 +478,7 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
     is_discovery_verb = any(lower.startswith(v) for v in ("find ", "show ", "recommend ", "suggest ", "list ", "get me options", "enaku ")) or any(
         p in lower for p in ("without peanuts", "no peanuts", "peanut-free", "bina peanut", "peanut illama", "dairy-free", "without dairy", "gluten-free", "jain-friendly", "jain food", "vegetarian restaurants", "veg restaurants", "veg venum", "vegan dishes")
     )
-    has_order_verb = any(w in lower for w in ("add ", "order ", "buy ", "place ", "checkout", "preview order", "put in cart", "to my cart"))
+    has_order_verb = any(w in lower for w in ("add ", "order ", "buy ", "place ", "checkout", "preview order", "put in cart", "to my cart", "give me "))
     if is_discovery_verb and not has_order_verb:
         jain_only = "jain" in lower
         veg_only = jain_only or "veg" in lower or "vegan" in lower
