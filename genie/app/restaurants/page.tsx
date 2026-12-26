@@ -4,7 +4,21 @@ import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Search, Star, MapPin, Sparkles, SearchX, RotateCcw } from "lucide-react";
+import {
+  Search,
+  Star,
+  MapPin,
+  Sparkles,
+  SearchX,
+  RotateCcw,
+  SlidersHorizontal,
+  X,
+  Leaf,
+  Utensils,
+  Wallet,
+  Clock,
+  Check,
+} from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
 import { apiFetch } from "@/lib/api";
@@ -87,6 +101,23 @@ function RestaurantsContent() {
       setVegOnly(true);
     }
   };
+
+  const activeFilters: { key: string; label: string; onClear: () => void }[] = [
+    ...(city ? [{ key: "city", label: city, onClear: () => setCity("") }] : []),
+    ...(cuisine ? [{ key: "cuisine", label: cuisine, onClear: () => setCuisine("") }] : []),
+    ...(vegOnly ? [{ key: "veg", label: "Vegetarian", onClear: () => setVegOnly(false) }] : []),
+    ...(jainOnly ? [{ key: "jain", label: "Jain-friendly", onClear: () => setJainOnly(false) }] : []),
+    ...(budgetBand !== "all"
+      ? [
+          {
+            key: "budget",
+            label: budgetBand === "1" ? "Budget (₹)" : "Moderate (₹₹)",
+            onClear: () => setBudgetBand("all"),
+          },
+        ]
+      : []),
+    ...(openOnly ? [{ key: "open", label: "Open now", onClear: () => setOpenOnly(false) }] : []),
+  ];
 
   const resetAll = () => {
     setQuery("");
@@ -197,6 +228,31 @@ function RestaurantsContent() {
                 </button>
               ))}
             </div>
+            {activeFilters.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mr-1">
+                  Active:
+                </span>
+                {activeFilters.map((f) => (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={f.onClear}
+                    className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold hover:bg-primary hover:text-on-primary transition-colors"
+                  >
+                    {f.label}
+                    <X className="w-3 h-3" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="text-xs font-semibold text-accent-text hover:underline ml-1"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
           </form>
         </section>
 
@@ -204,100 +260,193 @@ function RestaurantsContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <aside
             aria-label="Restaurant filters"
-            className="lg:col-span-3 bg-surface border border-border rounded-2xl p-5 shadow-sm space-y-5"
+            className="lg:col-span-3 lg:sticky lg:top-20 bg-surface border border-border rounded-2xl shadow-sm overflow-hidden"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-border">
-              <h3 className="font-semibold text-sm text-primary-text">Filters</h3>
+            {/* Header */}
+            <div className="px-5 py-4 bg-gradient-to-r from-surface-subtle/80 to-surface border-b border-border flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                </span>
+                <h3 className="font-display font-bold text-sm text-primary-text">Filters</h3>
+                {activeFilters.length > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container text-[10px] font-bold tabular-nums">
+                    {activeFilters.length}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={resetAll}
-                className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
+                disabled={activeFilters.length === 0 && !query.trim()}
+                className="text-xs font-semibold text-primary hover:text-primary-hover disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 transition"
               >
                 <RotateCcw className="w-3 h-3" /> Reset
               </button>
             </div>
 
-            <div className="space-y-2">
-              <p className="text-xs font-semibold text-text-muted">Cuisine</p>
-              <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                  <input
-                    type="radio"
-                    name="cuisine"
-                    checked={cuisine === ""}
-                    onChange={() => setCuisine("")}
-                    className="text-primary focus:ring-primary"
-                  />
-                  All Cuisines
-                </label>
-                {ALL_CUISINES.map((c) => (
-                  <label key={c} className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                    <input
-                      type="radio"
-                      name="cuisine"
-                      checked={cuisine === c}
-                      onChange={() => setCuisine(c)}
-                      className="text-primary focus:ring-primary"
-                    />
-                    {c}
-                  </label>
-                ))}
+            <div className="p-5 space-y-6">
+              {/* Cuisine Chips */}
+              <div className="space-y-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+                  <Utensils className="w-3.5 h-3.5 text-primary" /> Cuisine
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setCuisine("")}
+                    aria-pressed={cuisine === ""}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all inline-flex items-center gap-1 ${
+                      cuisine === ""
+                        ? "bg-primary text-on-primary border-primary shadow-sm"
+                        : "bg-background text-primary-text border-border hover:border-primary/40 hover:bg-surface-subtle"
+                    }`}
+                  >
+                    {cuisine === "" && <Check className="w-3 h-3" />}
+                    All
+                  </button>
+                  {ALL_CUISINES.map((c) => {
+                    const active = cuisine === c;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => setCuisine(active ? "" : c)}
+                        aria-pressed={active}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all inline-flex items-center gap-1 ${
+                          active
+                            ? "bg-primary text-on-primary border-primary shadow-sm"
+                            : "bg-background text-primary-text border-border hover:border-primary/40 hover:bg-surface-subtle"
+                        }`}
+                      >
+                        {active && <Check className="w-3 h-3" />}
+                        {c}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div className="space-y-2 pt-3 border-t border-border">
-              <p className="text-xs font-semibold text-text-muted">Dietary preferences</p>
-              <label className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={vegOnly}
-                  onChange={(e) => setVegOnly(e.target.checked)}
-                  className="rounded text-primary focus:ring-primary"
-                />
-                Vegetarian options
-              </label>
-              <label className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={jainOnly}
-                  onChange={(e) => setJainOnly(e.target.checked)}
-                  className="rounded text-primary focus:ring-primary"
-                />
-                Jain-friendly options
-              </label>
-            </div>
+              {/* Dietary Toggle Switches */}
+              <div className="space-y-2.5 pt-5 border-t border-border">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+                  <Leaf className="w-3.5 h-3.5 text-success" /> Dietary
+                </p>
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={vegOnly}
+                    onClick={() => setVegOnly((v) => !v)}
+                    className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                      vegOnly
+                        ? "bg-success-container/50 border-success/40"
+                        : "bg-background border-border hover:border-primary/30"
+                    }`}
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-primary-text">Vegetarian</p>
+                      <p className="text-[11px] text-text-muted">Pure veg & veg-friendly</p>
+                    </div>
+                    <span
+                      className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${
+                        vegOnly ? "bg-success justify-end" : "bg-border-strong/60 justify-start"
+                      }`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
+                    </span>
+                  </button>
 
-            <div className="space-y-2 pt-3 border-t border-border">
-              <p className="text-xs font-semibold text-text-muted">Price band</p>
-              {[
-                { val: "all", label: "Any budget" },
-                { val: "1", label: "Budget (₹)" },
-                { val: "2", label: "Budget to Moderate (₹₹)" },
-              ].map((b) => (
-                <label key={b.val} className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                  <input
-                    type="radio"
-                    name="budgetBand"
-                    checked={budgetBand === b.val}
-                    onChange={() => setBudgetBand(b.val)}
-                    className="text-primary focus:ring-primary"
-                  />
-                  {b.label}
-                </label>
-              ))}
-            </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={jainOnly}
+                    onClick={() => setJainOnly((v) => !v)}
+                    className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                      jainOnly
+                        ? "bg-primary-container/60 border-primary/40"
+                        : "bg-background border-border hover:border-primary/30"
+                    }`}
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-primary-text">Jain-friendly</p>
+                      <p className="text-[11px] text-text-muted">No onion, garlic, or root veg</p>
+                    </div>
+                    <span
+                      className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${
+                        jainOnly ? "bg-primary justify-end" : "bg-border-strong/60 justify-start"
+                      }`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
+                    </span>
+                  </button>
+                </div>
+              </div>
 
-            <div className="space-y-2 pt-3 border-t border-border">
-              <p className="text-xs font-semibold text-text-muted">Availability</p>
-              <label className="flex items-center gap-2 text-xs text-primary-text cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={openOnly}
-                  onChange={(e) => setOpenOnly(e.target.checked)}
-                  className="rounded text-primary focus:ring-primary"
-                />
-                Open now only
-              </label>
+              {/* Price Band Segmented Control */}
+              <div className="space-y-2.5 pt-5 border-t border-border">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+                  <Wallet className="w-3.5 h-3.5 text-accent-text" /> Price band
+                </p>
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-background border border-border">
+                  {[
+                    { val: "all", label: "Any" },
+                    { val: "1", label: "₹" },
+                    { val: "2", label: "₹₹" },
+                  ].map((b) => {
+                    const active = budgetBand === b.val;
+                    return (
+                      <button
+                        key={b.val}
+                        type="button"
+                        onClick={() => setBudgetBand(b.val)}
+                        aria-pressed={active}
+                        className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                          active
+                            ? "bg-surface text-primary shadow-sm border border-border"
+                            : "text-text-muted hover:text-primary-text"
+                        }`}
+                      >
+                        {b.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Availability Switch */}
+              <div className="space-y-2.5 pt-5 border-t border-border">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-primary" /> Availability
+                </p>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={openOnly}
+                  onClick={() => setOpenOnly((v) => !v)}
+                  className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                    openOnly
+                      ? "bg-success-container/50 border-success/40"
+                      : "bg-background border-border hover:border-primary/30"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        openOnly ? "bg-success animate-pulse" : "bg-border-strong"
+                      }`}
+                    />
+                    <span className="text-xs font-semibold text-primary-text">Open now only</span>
+                  </div>
+                  <span
+                    className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${
+                      openOnly ? "bg-success justify-end" : "bg-border-strong/60 justify-start"
+                    }`}
+                  >
+                    <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
+                  </span>
+                </button>
+              </div>
             </div>
           </aside>
 
