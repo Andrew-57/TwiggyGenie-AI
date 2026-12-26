@@ -16,7 +16,6 @@ import {
   Leaf,
   Wand2,
   ArrowUpRight,
-  Wallet,
 } from "lucide-react";
 import { DashboardShell, UserProfile } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
@@ -170,12 +169,6 @@ export default function GenieChatPage() {
                   {profile.allergens.length > 0 ? ` • No ${profile.allergens.join(", ")}` : ""}
                 </span>
               )}
-              {profile?.budget ? (
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-semibold tabular-nums">
-                  <Wallet className="w-3 h-3" />
-                  ₹{profile.budget}
-                </span>
-              ) : null}
             </div>
             <button
               type="button"
