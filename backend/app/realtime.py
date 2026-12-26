@@ -137,7 +137,7 @@ def get_current_location_context(user: User) -> Dict[str, Any]:
 def get_live_restaurants(db: Session, user: User, **kwargs: Any) -> Dict[str, Any]:
     res = commerce.search_restaurants(db, user, **kwargs)
     return {
-        **res,
+        "restaurants": res if isinstance(res, list) else res.get("restaurants", []),
         "mode": "DATASET",
         "source": "twiggy_db_dataset",
         "verified_at": _now_iso(),
@@ -228,7 +228,8 @@ def search_external_restaurant_information(query: str) -> Dict[str, Any]:
 def get_personalized_recommendations(db: Session, user: User, limit: int = 3) -> Dict[str, Any]:
     loc = get_current_location_context(user)
     weather = get_current_weather(user.city, user.lat, user.lng)
-    rests = commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=limit).get("restaurants", [])
+    raw = commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=limit)
+    rests = raw if isinstance(raw, list) else raw.get("restaurants", [])
     return {
         "location": loc,
         "weather": weather,

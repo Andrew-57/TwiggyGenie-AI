@@ -319,7 +319,8 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             lambda: commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=8),
         )
         cheaper_picks = []
-        for r in (rest_res or {}).get("restaurants", []):
+        rest_list = rest_res if isinstance(rest_res, list) else (rest_res or {}).get("restaurants", [])
+        for r in rest_list:
             menu_res, _ = trace_call(
                 "get_menu",
                 {"restaurant_id": r["id"], "max_price": max_p},
@@ -358,7 +359,7 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             {"city": user.city, "is_open": True, "limit": 6},
             lambda: commerce.search_restaurants(db, user, city=user.city, is_open=True, limit=6),
         )
-        rests = (rest_res or {}).get("restaurants", [])
+        rests = rest_res if isinstance(rest_res, list) else (rest_res or {}).get("restaurants", [])
         if not rests:
             return {
                 "reply": f"No other open restaurants are available in {user.city} right now. Want to check another city or cuisine?",
@@ -397,7 +398,17 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             return {"reply": f"Updated **{first_item['name']}** to quantity {new_qty}. Total: ₹{prev['total_amount']}.{hv} Reply **yes** to confirm!", "tool_calls": traces, "cart": commerce.view_cart(db, user), "latency_ms": int((time.time() - start) * 1000), "model": "fallback-deterministic"}
         return {"reply": "Your cart is currently empty — which dish would you like to order?", "tool_calls": traces, "cart": cart, "latency_ms": int((time.time() - start) * 1000), "model": "fallback-deterministic"}
 
-    # 7. Ambiguous / "what should I eat now" -> weather-aware & time-aware response
+    # 7. Explicit cancellation ("no") or ambiguous short message (no tool call mutation)
+    if lower.strip() in ("no", "nope", "cancel", "nahi", "don't", "dont", "stop"):
+        return {
+            "reply": "Got it — I haven't placed the order or changed your cart. Would you like to browse other options or tweak something?",
+            "tool_calls": traces,
+            "cart": commerce.view_cart(db, user),
+            "latency_ms": int((time.time() - start) * 1000),
+            "model": "fallback-deterministic",
+        }
+
+    # 7b. Weather-aware & time-aware response for "what should I eat now" / food discovery
     if any(p in lower for p in ("what should i eat", "what to eat", "kya khau", "what can i eat")) or lower in (
         "something nice",
         "get me food",
