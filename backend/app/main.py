@@ -432,7 +432,7 @@ def usual_orders(user: User = Depends(get_current_user), db: Session = Depends(g
     counts: dict[str, dict] = {}
     for o in rows:
         key = o.restaurant_id
-        entry = counts.setdefault(key, {"restaurant_id": key, "restaurant_name": o.restaurant.name if o.restaurant else key, "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg", "count": 0, "last_items": [i.dish_name for i in o.items]})
+        entry = counts.setdefault(key, {"restaurant_id": key, "restaurant_name": o.restaurant.name if o.restaurant else key, "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine, o.restaurant.id) if o.restaurant else "/images/indian-feast.jpg", "count": 0, "last_items": [i.dish_name for i in o.items]})
         entry["count"] += 1
     top = max(counts.values(), key=lambda x: x["count"])
     return {"has_usual": True, "usual": top, "prompt": f"Order your usual from {top['restaurant_name']}?"}
@@ -507,7 +507,7 @@ def admin_restaurants(
     rows = q.order_by(Restaurant.id.asc()).limit(safe_limit).all()
     return {
         "restaurants": [
-            {"id": r.id, "name": r.name, "city": r.city, "cuisine": r.cuisine, "rating": r.rating, "is_open": r.is_open, "price_band": r.price_band, "image_url": get_restaurant_image_url(r.cuisine)}
+            {"id": r.id, "name": r.name, "city": r.city, "cuisine": r.cuisine, "rating": r.rating, "is_open": r.is_open, "price_band": r.price_band, "image_url": get_restaurant_image_url(r.cuisine, r.id)}
             for r in rows
         ]
     }
@@ -631,7 +631,7 @@ def admin_orders(limit: int = 50, _admin: User = Depends(require_role("admin")),
                 "restaurant_name": o.restaurant.name if o.restaurant else o.restaurant_id,
                 "restaurant_city": o.restaurant.city if o.restaurant else "",
                 "restaurant_cuisine": o.restaurant.cuisine if o.restaurant else "",
-                "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine) if o.restaurant else "/images/indian-feast.jpg",
+                "restaurant_image_url": get_restaurant_image_url(o.restaurant.cuisine, o.restaurant.id) if o.restaurant else "/images/indian-feast.jpg",
                 "total_amount": o.total_amount,
                 "eta_minutes": o.eta_minutes,
                 "status": o.status,

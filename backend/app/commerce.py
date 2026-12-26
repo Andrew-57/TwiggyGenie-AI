@@ -158,7 +158,7 @@ def search_restaurants(
                 "has_veg": has_veg,
                 "has_jain": has_jain,
                 "min_dish_price": min_dish_price,
-                "image_url": get_restaurant_image_url(r.cuisine),
+                "image_url": get_restaurant_image_url(r.cuisine, r.id),
             }
         )
     if sort == "delivery":
@@ -243,7 +243,7 @@ def get_menu(
             "is_open": rest.is_open,
             "price_band": rest.price_band,
             "travel_minutes": travel_min,
-            "image_url": get_restaurant_image_url(rest.cuisine),
+            "image_url": get_restaurant_image_url(rest.cuisine, rest.id),
         },
         "dishes": filtered,
         "allergen_note": "Filtered using dataset-declared allergen metadata only; cross-contamination cannot be ruled out.",
@@ -302,7 +302,7 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
     return {
         "restaurant_id": cart.restaurant_id,
         "restaurant_name": rest.name if rest else None,
-        "restaurant_image_url": get_restaurant_image_url(rest.cuisine) if rest else None,
+        "restaurant_image_url": get_restaurant_image_url(rest.cuisine, rest.id) if rest else None,
         "items": items_out,
         "subtotal": total,
         "delivery_fee": 0,
@@ -602,7 +602,7 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
         "order_id": order.id,
         "restaurant_id": order.restaurant_id,
         "restaurant_name": order.restaurant.name if order.restaurant else None,
-        "restaurant_image_url": get_restaurant_image_url(order.restaurant.cuisine) if order.restaurant else None,
+        "restaurant_image_url": get_restaurant_image_url(order.restaurant.cuisine, order.restaurant.id) if order.restaurant else None,
         "total_amount": order.total_amount,
         "eta_minutes": order.eta_minutes,
         "status": order.status,

@@ -70,7 +70,9 @@ def _base_dish_name(name: str) -> str:
     return re.sub(r"\s*\([^)]*\)\s*$", "", name or "").strip().lower()
 
 
-def get_restaurant_image_url(cuisine: Optional[str]) -> str:
+def get_restaurant_image_url(cuisine: Optional[str], restaurant_id: Optional[str] = None) -> str:
+    if restaurant_id and re.match(r"^R\d{3}$", restaurant_id.strip().upper()):
+        return f"/images/restaurants/{restaurant_id.strip().upper()}.jpg"
     key = (cuisine or "").strip().lower()
     slug = CUISINE_SLUGS.get(key)
     if slug:
