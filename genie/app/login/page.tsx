@@ -109,16 +109,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-background text-primary-text overflow-x-hidden">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-background text-primary-text overflow-x-hidden">
       {/* LEFT SIDE: BRANDING & CULINARY SHOWCASE */}
       <section
         aria-label="Twiggy Genie brand showcase"
-        className="lg:col-span-6 relative min-h-[280px] lg:min-h-screen flex flex-col justify-between p-6 sm:p-8 lg:p-12 overflow-hidden bg-primary-text"
+        className="lg:col-span-6 relative min-h-[240px] lg:h-full flex flex-col justify-between p-6 sm:p-8 lg:p-12 overflow-hidden bg-primary-text"
       >
         <motion.img
-          initial={{ scale: 1.08, opacity: 0 }}
+          initial={{ scale: 1.06, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.6 }}
-          transition={{ duration: 0.9, ease: EASE_OUT }}
+          transition={{ duration: 0.85, ease: EASE_OUT }}
           src="/images/indian-feast.jpg"
           alt="Freshly prepared Indian culinary feast"
           className="absolute inset-0 w-full h-full object-cover"
@@ -127,12 +127,24 @@ export default function LoginPage() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-primary-text via-primary-text/65 to-primary/45"
         />
-        <div
+        <motion.div
           aria-hidden="true"
+          animate={{
+            x: mode === "login" ? 0 : 36,
+            y: mode === "login" ? 0 : 18,
+            scale: mode === "login" ? 1 : 1.12,
+          }}
+          transition={{ duration: 0.65, ease: EASE_OUT }}
           className="aurora-blob pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-secondary/35 blur-3xl"
         />
-        <div
+        <motion.div
           aria-hidden="true"
+          animate={{
+            x: mode === "login" ? 0 : -36,
+            y: mode === "login" ? 0 : -18,
+            scale: mode === "login" ? 1 : 1.12,
+          }}
+          transition={{ duration: 0.65, ease: EASE_OUT }}
           className="aurora-blob-alt pointer-events-none absolute -bottom-24 right-0 w-80 h-80 rounded-full bg-accent/25 blur-3xl"
         />
 
@@ -168,14 +180,26 @@ export default function LoginPage() {
             Allergen-Safe &amp; Budget-Aware
           </span>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] lg:leading-[52px] tracking-tight text-white">
-            Your cravings, our intelligence.
-          </h1>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
+              className="flex flex-col gap-3"
+            >
+              <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] lg:leading-[52px] tracking-tight text-white">
+                {mode === "login" ? "Your cravings, our intelligence." : "Start ordering smarter today."}
+              </h1>
 
-          <p className="text-sm sm:text-base text-primary-container leading-relaxed">
-            Discover dishes tailored to your dietary preferences, enforce allergen exclusions automatically, and order
-            seamlessly over MCP from top local kitchens.
-          </p>
+              <p className="text-sm sm:text-base text-primary-container leading-relaxed">
+                {mode === "login"
+                  ? "Discover dishes tailored to your dietary preferences, enforce allergen exclusions automatically, and order seamlessly over MCP from top local kitchens."
+                  : "Set your diet, allergen exclusions, city, and budget once — Genie protects every single order automatically."}
+              </p>
+            </motion.div>
+          </AnimatePresence>
 
           <div className="hidden sm:flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold text-white">
             <span className="inline-flex items-center gap-1.5">
@@ -191,12 +215,12 @@ export default function LoginPage() {
       </section>
 
       {/* RIGHT SIDE: AUTHENTICATION FORMS */}
-      <main className="lg:col-span-6 flex flex-col items-center justify-center p-4 sm:p-8 lg:p-12 bg-background">
+      <main className="lg:col-span-6 lg:h-full lg:overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6 lg:p-10 bg-background">
         <motion.div
           initial={{ opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.42, ease: EASE_OUT }}
-          className="w-full max-w-md flex flex-col gap-4"
+          className="w-full max-w-md flex flex-col gap-3.5"
         >
           {/* Mode Switcher */}
           <div
@@ -226,7 +250,7 @@ export default function LoginPage() {
           </div>
 
           {/* Auth Card */}
-          <div className="bg-white border border-border rounded-2xl p-6 sm:p-8 shadow-lg shadow-primary/5 flex flex-col gap-5">
+          <div className="bg-white border border-border rounded-2xl p-5 sm:p-7 shadow-lg shadow-primary/5 flex flex-col gap-4 overflow-hidden">
             <AnimatePresence>
               {success && (
                 <motion.div
@@ -258,10 +282,10 @@ export default function LoginPage() {
               {mode === "login" ? (
                 <motion.form
                   key="login-form"
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 12 }}
-                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  initial={{ opacity: 0, x: -24, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, x: 24, filter: "blur(4px)" }}
+                  transition={{ duration: 0.28, ease: EASE_OUT }}
                   onSubmit={handleSubmit}
                   noValidate
                   className="flex flex-col gap-4"
@@ -351,49 +375,51 @@ export default function LoginPage() {
               ) : (
                 <motion.form
                   key="signup-form"
-                  initial={{ opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -12 }}
-                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  initial={{ opacity: 0, x: 24, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, x: -24, filter: "blur(4px)" }}
+                  transition={{ duration: 0.28, ease: EASE_OUT }}
                   onSubmit={handleSubmit}
                   noValidate
-                  className="flex flex-col gap-3.5"
+                  className="flex flex-col gap-3"
                 >
                   <div>
                     <h2 className="font-display font-bold text-2xl text-primary-text">Create your account</h2>
-                    <p className="text-sm text-text-muted mt-0.5">
+                    <p className="text-xs text-text-muted mt-0.5">
                       Set up your personalized AI dining profile.
                     </p>
                   </div>
 
-                  <label className="flex flex-col gap-1">
-                    <span className="text-xs font-semibold text-primary-text">Full name</span>
-                    <input
-                      type="text"
-                      placeholder="Andrew Thomas"
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="h-10 px-4 rounded-xl bg-background border border-border text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
-                    />
-                    {fieldErrors.name && (
-                      <span className="text-xs text-on-error-container">{fieldErrors.name}</span>
-                    )}
-                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-xs font-semibold text-primary-text">Full name</span>
+                      <input
+                        type="text"
+                        placeholder="Andrew Thomas"
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="h-10 px-3.5 rounded-xl bg-background border border-border text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
+                      />
+                      {fieldErrors.name && (
+                        <span className="text-xs text-on-error-container">{fieldErrors.name}</span>
+                      )}
+                    </label>
 
-                  <label className="flex flex-col gap-1">
-                    <span className="text-xs font-semibold text-primary-text">Email</span>
-                    <input
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@example.in"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="h-10 px-4 rounded-xl bg-background border border-border text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
-                    />
-                    {fieldErrors.email && (
-                      <span className="text-xs text-on-error-container">{fieldErrors.email}</span>
-                    )}
-                  </label>
+                    <label className="flex flex-col gap-1">
+                      <span className="text-xs font-semibold text-primary-text">Email</span>
+                      <input
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.in"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="h-10 px-3.5 rounded-xl bg-background border border-border text-sm focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
+                      />
+                      {fieldErrors.email && (
+                        <span className="text-xs text-on-error-container">{fieldErrors.email}</span>
+                      )}
+                    </label>
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="flex flex-col gap-1">
