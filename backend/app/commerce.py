@@ -275,13 +275,22 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
             "eta_minutes": 0,
         }
 
-    rest = db.query(Restaurant).filter(Restaurant.id == cart.restaurant_id).first()
-    travel_min = estimate_travel_minutes(user.lat, user.lng, rest.lat, rest.lng) if rest else 15
+    rest_ids = []
+    rest_map: Dict[str, Restaurant] = {}
     max_prep = 0
+    max_travel = 0
     total = 0
     items_out = []
     for ci in cart.items:
         d = ci.dish
+        r = rest_map.get(d.restaurant_id)
+        if not r:
+            r = db.query(Restaurant).filter(Restaurant.id == d.restaurant_id).first()
+            if r:
+                rest_map[d.restaurant_id] = r
+                rest_ids.append(r.id)
+        t_min = estimate_travel_minutes(user.lat, user.lng, r.lat, r.lng) if r else 15
+        max_travel = max(max_travel, t_min)
         max_prep = max(max_prep, d.prep_minutes)
         subtotal = d.price * ci.quantity
         total += subtotal
@@ -289,6 +298,8 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
             {
                 "item_id": ci.id,
                 "dish_id": d.id,
+                "restaurant_id": d.restaurant_id,
+                "restaurant_name": r.name if r else None,
                 "name": d.name,
                 "veg_type": d.veg_type,
                 "jain_friendly": d.jain_friendly,
@@ -297,19 +308,28 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
                 "price": d.price,
                 "quantity": ci.quantity,
                 "subtotal": subtotal,
-                "image_url": get_dish_image_url(d.name, rest.cuisine if rest else None),
+                "image_url": get_dish_image_url(d.name, r.cuisine if r else None),
             }
         )
 
+    primary_rest = rest_map.get(rest_ids[0]) if rest_ids else None
     return {
-        "restaurant_id": cart.restaurant_id,
-        "restaurant_name": rest.name if rest else None,
-        "restaurant_image_url": get_restaurant_image_url(rest.cuisine, rest.id) if rest else None,
+        "restaurant_id": primary_rest.id if primary_rest else None,
+        "restaurant_name": (
+            primary_rest.name
+            if len(rest_ids) == 1 and primary_rest
+            else f"{len(rest_ids)} restaurants"
+            if len(rest_ids) > 1
+            else None
+        ),
+        "restaurant_count": len(rest_ids),
+        "restaurant_names": [rest_map[rid].name for rid in rest_ids if rid in rest_map],
+        "restaurant_image_url": get_restaurant_image_url(primary_rest.cuisine, primary_rest.id) if primary_rest else None,
         "items": items_out,
         "subtotal": total,
         "delivery_fee": 0,
         "total_amount": total,
-        "eta_minutes": max_prep + travel_min,
+        "eta_minutes": max_prep + max_travel,
     }
 
 
@@ -342,12 +362,7 @@ def add_to_cart(db: Session, user: User, dish_id: str, quantity: int = 1) -> Dic
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=msg)
 
     cart = _get_or_create_cart(db, user)
-    cart_switched = False
-    if cart.restaurant_id and cart.restaurant_id != dish.restaurant_id:
-        db.query(CartItem).filter(CartItem.cart_id == cart.id).delete()
-        cart.restaurant_id = dish.restaurant_id
-        cart_switched = True
-    elif not cart.restaurant_id:
+    if not cart.restaurant_id:
         cart.restaurant_id = dish.restaurant_id
 
     existing = db.query(CartItem).filter(CartItem.cart_id == cart.id, CartItem.dish_id == dish_id).first()
@@ -360,10 +375,7 @@ def add_to_cart(db: Session, user: User, dish_id: str, quantity: int = 1) -> Dic
 
     db.commit()
     db.refresh(cart)
-    out = view_cart(db, user)
-    if cart_switched:
-        out["cart_switched"] = True
-    return out
+    return view_cart(db, user)
 
 
 def update_cart_item(db: Session, user: User, item_id: str, quantity: int) -> Dict[str, Any]:
@@ -382,9 +394,10 @@ def update_cart_item(db: Session, user: User, item_id: str, quantity: int) -> Di
         db.delete(item)
     else:
         if quantity > item.quantity:
-            rest = db.query(Restaurant).filter(Restaurant.id == cart.restaurant_id).first()
+            item_rest_id = item.dish.restaurant_id if item.dish else cart.restaurant_id
+            rest = db.query(Restaurant).filter(Restaurant.id == item_rest_id).first()
             if not rest or not rest.is_open:
-                msg = f"Restaurant {rest.name if rest else cart.restaurant_id} is closed and cannot accept updates."
+                msg = f"Restaurant {rest.name if rest else item_rest_id} is closed and cannot accept updates."
                 _log_safety_event(db, user.id, "closed_restaurant", msg)
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=msg)
         item.quantity = quantity
