@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app import commerce
+from app import commerce, realtime
 from app.media import get_dish_image_url, get_restaurant_image_url
 from app.config import settings
 from app.db import Base, SessionLocal, engine, get_db
@@ -677,4 +677,20 @@ def admin_safety_events(limit: int = 50, _admin: User = Depends(require_role("ad
             {"id": e.id, "user_id": e.user_id, "event_type": e.event_type, "detail": e.detail, "created_at": e.created_at.isoformat()}
             for e in rows
         ]
+    }
+
+
+@app.get("/api/intelligence/context")
+def intelligence_context(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Returns real-time weather (Open-Meteo), user location context, and dataset mode label."""
+    loc = realtime.get_current_location_context(user)
+    weather = realtime.get_current_weather(user.city, user.lat, user.lng)
+    offers = realtime.get_available_offers()
+    return {
+        "location": loc,
+        "weather": weather,
+        "offers": offers,
+        "catalog_mode": "DATASET",
+        "catalog_source": "twiggy_db_dataset",
+        "llm_mode": "LIVE" if settings.OPENROUTER_API_KEY else "FALLBACK",
     }

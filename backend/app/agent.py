@@ -397,12 +397,40 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             return {"reply": f"Updated **{first_item['name']}** to quantity {new_qty}. Total: ₹{prev['total_amount']}.{hv} Reply **yes** to confirm!", "tool_calls": traces, "cart": commerce.view_cart(db, user), "latency_ms": int((time.time() - start) * 1000), "model": "fallback-deterministic"}
         return {"reply": "Your cart is currently empty — which dish would you like to order?", "tool_calls": traces, "cart": cart, "latency_ms": int((time.time() - start) * 1000), "model": "fallback-deterministic"}
 
-    # 7. Ambiguous request check
-    if lower in ("something nice", "get me food", "surprise me", "order food", "hungry") or (
+    # 7. Ambiguous / "what should I eat now" -> weather-aware & time-aware response
+    if any(p in lower for p in ("what should i eat", "what to eat", "kya khau", "what can i eat")) or lower in (
+        "something nice",
+        "get me food",
+        "surprise me",
+        "order food",
+        "hungry",
+    ) or (
         len(lower.split()) <= 2 and not any(w in lower for w in ("yes", "confirm", "cart", "track", "cancel", "preview"))
     ):
+        from . import realtime
+        rec, _ = trace_call(
+            "get_personalized_recommendations",
+            {"city": user.city, "limit": 3},
+            lambda: realtime.get_personalized_recommendations(db, user, limit=3),
+        )
+        weather = (rec or {}).get("weather", {})
+        rests = (rec or {}).get("restaurants", [])
+        if weather.get("mode") == "LIVE" and weather.get("temperature_c") is not None:
+            w_intro = f"It's currently **{weather['label'].lower()} ({weather['temperature_c']}°C)** in **{user.city}** (source: Open-Meteo). I'd suggest {weather['suggestion']}!"
+        else:
+            w_intro = f"I checked your profile for **{user.city}** (budget ₹{budget}, dataset-backed catalog)."
+        if rests:
+            picks = [f"- **{r['name']}** ({r['cuisine']}, {r['travel_minutes']}m ETA, from ₹{r['min_dish_price']})" for r in rests]
+            reply = (
+                f"{w_intro}\n\n"
+                f"Here are {len(rests)} open kitchens matching your preferences:\n"
+                + "\n".join(picks)
+                + "\n\nWould you like me to check a menu or find something spicy under ₹300?"
+            )
+        else:
+            reply = f"{w_intro} What kind of cuisine or dish are you craving today?"
         return {
-            "reply": f"I'd love to help! What kind of cuisine or dish are you craving in {user.city}, and what's your budget (default ₹{budget})?",
+            "reply": reply,
             "tool_calls": traces,
             "cart": commerce.view_cart(db, user),
             "latency_ms": int((time.time() - start) * 1000),
