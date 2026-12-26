@@ -225,6 +225,87 @@ def search_external_restaurant_information(query: str) -> Dict[str, Any]:
     }
 
 
+def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    import math
+    r = 6371.0
+    d_lat = math.radians(lat2 - lat1)
+    d_lng = math.radians(lng2 - lng1)
+    a = (
+        math.sin(d_lat / 2) ** 2
+        + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(d_lng / 2) ** 2
+    )
+    return round(r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a)), 2)
+
+
+def search_nearby_restaurants(
+    db: Session,
+    user: User,
+    lat: Optional[float] = None,
+    lng: Optional[float] = None,
+    radius_km: float = 3.0,
+    cuisine: Optional[str] = None,
+    veg_only: bool = False,
+    limit: int = 10,
+) -> Dict[str, Any]:
+    """Location-aware nearby restaurant discovery with 3 km -> 5 km -> 10 km expansion."""
+    use_lat = lat if lat is not None else user.lat
+    use_lng = lng if lng is not None else user.lng
+    radii = [radius_km] + [r for r in (5.0, 10.0) if r > radius_km]
+
+    query = db.query(Restaurant).filter(Restaurant.is_open == True)  # noqa: E712
+    if cuisine:
+        query = query.filter(Restaurant.cuisine.ilike(f"%{cuisine}%"))
+    all_open = query.all()
+
+    candidates: List[Dict[str, Any]] = []
+    for r in all_open:
+        if veg_only and not any(d.veg_type in ("veg", "jain") for d in r.dishes):
+            continue
+        dist = haversine_km(use_lat, use_lng, r.lat, r.lng)
+        min_price = min((d.price for d in r.dishes), default=0)
+        candidates.append(
+            {
+                "id": r.id,
+                "name": r.name,
+                "city": r.city,
+                "cuisine": r.cuisine,
+                "lat": r.lat,
+                "lng": r.lng,
+                "distance_km": dist,
+                "travel_minutes": commerce.estimate_travel_minutes(use_lat, use_lng, r.lat, r.lng),
+                "rating": r.rating,
+                "price_band": r.price_band,
+                "min_dish_price": min_price,
+                "is_open": bool(r.is_open),
+                "open_hours": r.open_hours,
+                "source": "twiggy_db_dataset",
+                "freshness": "DATASET_SNAPSHOT",
+            }
+        )
+
+    candidates.sort(key=lambda x: (x["distance_km"], -x["rating"]))
+    selected_radius = radius_km
+    matched: List[Dict[str, Any]] = []
+    for rad in radii:
+        selected_radius = rad
+        matched = [c for c in candidates if c["distance_km"] <= rad]
+        if len(matched) >= 3:
+            break
+
+    expanded = selected_radius > radius_km
+    return {
+        "restaurants": matched[: max(1, min(20, limit))],
+        "total_matched": len(matched),
+        "requested_radius_km": radius_km,
+        "effective_radius_km": selected_radius,
+        "radius_expanded": expanded,
+        "search_center": {"lat": use_lat, "lng": use_lng, "city": user.city},
+        "source": "twiggy_db_dataset",
+        "freshness": "DATASET_SNAPSHOT",
+        "verified_at": _now_iso(),
+    }
+
+
 def get_personalized_recommendations(db: Session, user: User, limit: int = 3) -> Dict[str, Any]:
     loc = get_current_location_context(user)
     weather = get_current_weather(user.city, user.lat, user.lng)

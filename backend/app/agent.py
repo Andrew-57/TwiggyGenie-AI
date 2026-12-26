@@ -381,6 +381,62 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             "model": "fallback-deterministic",
         }
 
+    # 5d. Explicit NEARBY_SEARCH / RESTAURANT_DISCOVERY intent (NEVER mutates cart or places orders)
+    if any(
+        phrase in lower
+        for phrase in (
+            "near me",
+            "nearby",
+            "around me",
+            "restaurants in my area",
+            "open around",
+            "best restaurants",
+            "show restaurants",
+            "find restaurants",
+        )
+    ) and not any(w in lower for w in ("add ", "order ", "buy ", "place ", "cart")):
+        from . import realtime
+        nearby, _ = trace_call(
+            "search_nearby_restaurants",
+            {"city": user.city, "radius_km": 3.0, "limit": 8},
+            lambda: realtime.search_nearby_restaurants(db, user, radius_km=3.0, limit=8),
+        )
+        rests = (nearby or {}).get("restaurants", [])
+        eff_r = (nearby or {}).get("effective_radius_km", 3.0)
+        expanded = (nearby or {}).get("radius_expanded", False)
+        if not rests:
+            return {
+                "reply": (
+                    f"I couldn't find open restaurants within **{eff_r:.0f} km** of your saved area in **{user.city}**. "
+                    "Please share a different area or city, or increase the search radius."
+                ),
+                "tool_calls": traces,
+                "cart": commerce.view_cart(db, user),
+                "latency_ms": int((time.time() - start) * 1000),
+                "model": "fallback-deterministic",
+            }
+        lines = [
+            f"- **{r['name']}** — {r['cuisine']} · **{r['distance_km']} km** · {r['travel_minutes']}m ETA · from ₹{r['min_dish_price']} · ⭐ {r['rating']}"
+            for r in rests
+        ]
+        rad_note = (
+            f"I expanded the search to **{eff_r:.0f} km** to find more options."
+            if expanded
+            else f"All are within **{eff_r:.0f} km**."
+        )
+        return {
+            "reply": (
+                f"I found **{len(rests)} open restaurants** near your saved location in **{user.city}** "
+                f"(source: `DATASET_SNAPSHOT`). {rad_note}\n\n"
+                + "\n".join(lines)
+                + "\n\nWould you like to view one of these menus or filter by cuisine, veg, or budget?"
+            ),
+            "tool_calls": traces,
+            "cart": commerce.view_cart(db, user),
+            "latency_ms": int((time.time() - start) * 1000),
+            "model": "fallback-deterministic",
+        }
+
     # 6. Quantity edit ("make it two" / "make it 2" / "make it 3")
     qty_edit = re.search(r"\bmake it\s+(two|three|four|five|\d+)\b", lower)
     if qty_edit:

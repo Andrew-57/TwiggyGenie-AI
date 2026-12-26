@@ -680,6 +680,36 @@ def admin_safety_events(limit: int = 50, _admin: User = Depends(require_role("ad
     }
 
 
+@app.get("/api/restaurants/nearby")
+def restaurants_nearby(
+    lat: Optional[float] = None,
+    lng: Optional[float] = None,
+    radius_km: float = 3.0,
+    cuisine: Optional[str] = None,
+    veg_only: bool = False,
+    limit: int = 10,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Location-aware nearby restaurant discovery with coordinate validation and radius expansion."""
+    if lat is not None and not (-90.0 <= lat <= 90.0):
+        raise HTTPException(status_code=400, detail="Latitude must be between -90 and 90")
+    if lng is not None and not (-180.0 <= lng <= 180.0):
+        raise HTTPException(status_code=400, detail="Longitude must be between -180 and 180")
+    if not (0.5 <= radius_km <= 50.0):
+        raise HTTPException(status_code=400, detail="radius_km must be between 0.5 and 50")
+    return realtime.search_nearby_restaurants(
+        db,
+        user,
+        lat=lat,
+        lng=lng,
+        radius_km=radius_km,
+        cuisine=cuisine,
+        veg_only=veg_only,
+        limit=limit,
+    )
+
+
 @app.get("/api/intelligence/context")
 def intelligence_context(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Returns real-time weather (Open-Meteo), user location context, and dataset mode label."""
