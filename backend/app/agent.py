@@ -437,6 +437,71 @@ async def _run_fallback_agent(db: Session, user: User, messages: List[Dict[str, 
             "model": "fallback-deterministic",
         }
 
+    # 5e. Explicit DIETARY / ALLERGEN / DISH DISCOVERY (CHAT-04: NEVER mutates cart or creates preview)
+    is_discovery_verb = any(lower.startswith(v) for v in ("find ", "show ", "recommend ", "suggest ", "list ", "get me options")) or any(
+        p in lower for p in ("without peanuts", "no peanuts", "peanut-free", "dairy-free", "without dairy", "gluten-free", "jain-friendly", "jain food", "vegetarian restaurants", "veg restaurants", "vegan dishes")
+    )
+    has_order_verb = any(w in lower for w in ("add ", "order ", "buy ", "place ", "checkout", "preview order", "put in cart", "to my cart"))
+    if is_discovery_verb and not has_order_verb:
+        jain_only = "jain" in lower
+        veg_only = jain_only or "veg" in lower or "vegan" in lower
+        rest_res, _ = trace_call(
+            "search_restaurants",
+            {"city": user.city, "is_open": True, "veg_only": veg_only, "jain_only": jain_only, "limit": 8},
+            lambda: commerce.search_restaurants(
+                db, user, city=user.city, is_open=True, veg_only=veg_only, jain_only=jain_only, limit=8
+            ),
+        )
+        rest_list = rest_res if isinstance(rest_res, list) else (rest_res or {}).get("restaurants", [])
+        if not rest_list:
+            return {
+                "reply": (
+                    f"I couldn't find matching open restaurants in **{user.city}** for your dietary/allergen filters "
+                    "(source: `DATASET_SNAPSHOT`). Want to try another city or cuisine?"
+                ),
+                "tool_calls": traces,
+                "cart": commerce.view_cart(db, user),
+                "latency_ms": int((time.time() - start) * 1000),
+                "model": "fallback-deterministic",
+            }
+        price_m = re.search(r"(?:under|below|less than|<=?)\s*₹?\s*(\d+)", lower)
+        max_p = int(price_m.group(1)) if price_m else None
+        picks = []
+        for r in rest_list[:5]:
+            menu_res, _ = trace_call(
+                "get_menu",
+                {"restaurant_id": r["id"], "max_price": max_p},
+                lambda rid=r["id"]: commerce.get_menu(db, user, rid, max_price=max_p),
+            )
+            dishes = (menu_res or {}).get("dishes", [])
+            if dishes:
+                d = dishes[0]
+                picks.append(
+                    f"- **{d['name']}** from **{r['name']}** ({r['cuisine']}) — ₹{d['price']} · {r['travel_minutes']}m ETA"
+                )
+        if not picks:
+            lines = [f"- **{r['name']}** ({r['cuisine']}, {r['travel_minutes']}m ETA, from ₹{r['min_dish_price']})" for r in rest_list[:5]]
+            reply = (
+                f"I found **{len(rest_list)} matching open restaurants** in **{user.city}** "
+                "(filtered by your diet/allergens, source: `DATASET_SNAPSHOT`):\n\n"
+                + "\n".join(lines)
+                + "\n\nWould you like to view one of these menus?"
+            )
+        else:
+            reply = (
+                f"Here are **{len(picks)} matching safe options** in **{user.city}** "
+                "(filtered by your diet/allergens, source: `DATASET_SNAPSHOT` — nothing added to cart):\n\n"
+                + "\n".join(picks)
+                + "\n\nWould you like to see more options or add one of these to your cart?"
+            )
+        return {
+            "reply": reply,
+            "tool_calls": traces,
+            "cart": commerce.view_cart(db, user),
+            "latency_ms": int((time.time() - start) * 1000),
+            "model": "fallback-deterministic",
+        }
+
     # 6. Quantity edit ("make it two" / "make it 2" / "make it 3")
     qty_edit = re.search(r"\bmake it\s+(two|three|four|five|\d+)\b", lower)
     if qty_edit:

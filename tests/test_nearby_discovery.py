@@ -71,3 +71,35 @@ def test_nearby_endpoint_validates_coordinates_and_returns_distances():
     for r in body["restaurants"]:
         assert "distance_km" in r
         assert "travel_minutes" in r
+
+
+def test_chat04_dietary_discovery_never_mutates_cart_or_previews():
+    db = SessionLocal()
+    try:
+        user, _ = _create_user_record(
+            db,
+            f"diet-{uuid.uuid4().hex[:8]}@twiggy.test",
+            "StrongPass123!",
+            "Diet Tester",
+            "Chennai",
+            "Adyar",
+            "veg",
+            ["peanut"],
+            500,
+        )
+        prompts = [
+            "Find Jain-friendly food",
+            "Recommend food without peanuts",
+            "Find vegetarian restaurants",
+            "Show spicy dishes under ₹300",
+        ]
+        with patch.object(settings, "OPENROUTER_API_KEY", ""):
+            for p in prompts:
+                res = asyncio.run(run_genie_agent(db, user, [{"role": "user", "content": p}]))
+                assert res["cart"]["items"] == [], f"Cart mutated for prompt: {p}"
+                assert not any(
+                    tc["tool"] in ("add_to_cart", "preview_order", "place_order")
+                    for tc in res["tool_calls"]
+                ), f"Forbidden tool called for prompt: {p}"
+    finally:
+        db.close()
