@@ -119,6 +119,7 @@ export default function GenieChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState<any>(null);
+  const [previewRequested, setPreviewRequested] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [activeConv, setActiveConv] = useState("active");
   const endRef = useRef<HTMLDivElement>(null);
@@ -155,6 +156,12 @@ export default function GenieChatPage() {
         },
       ]);
       if (data.cart) setCart(data.cart);
+      if (data.tool_calls?.some((tc: any) => tc.tool === "preview_order" && !tc.error)) {
+        setPreviewRequested(true);
+      }
+      if (data.tool_calls?.some((tc: any) => tc.tool === "place_order" && !tc.error)) {
+        setPreviewRequested(false);
+      }
     } catch (err: any) {
       setMessages((prev) => [...prev, { role: "assistant", content: `Error: ${err.message}` }]);
     } finally {
@@ -165,9 +172,12 @@ export default function GenieChatPage() {
   const resetChat = () => {
     setMessages([WELCOME_MSG]);
     setActiveConv("active");
+    setPreviewRequested(false);
   };
 
   const hasItems = cart?.items?.length > 0;
+  const cartCount = hasItems ? cart.items.reduce((acc: number, i: any) => acc + i.quantity, 0) : 0;
+  const showOrderPreview = hasItems && previewRequested;
   const filterLabel =
     profile?.allergens && profile.allergens.length > 0
       ? `${profile.allergens.join(", ")}-free filter active`
@@ -206,6 +216,15 @@ export default function GenieChatPage() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            {hasItems && !showOrderPreview && (
+              <Link
+                href="/cart"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-container text-on-accent-container text-xs font-semibold whitespace-nowrap hover:opacity-90 transition"
+              >
+                <ShoppingCart className="w-3.5 h-3.5" />
+                {cartCount} in cart
+              </Link>
+            )}
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-subtle border border-border text-on-primary-container text-xs font-semibold whitespace-nowrap">
               <Shield className="w-3.5 h-3.5 text-primary" />
               {filterLabel}
@@ -350,8 +369,8 @@ export default function GenieChatPage() {
               )}
             </AnimatePresence>
 
-            {/* INLINE ORDER PREVIEW CARD (matches Stitch design) */}
-            {hasItems && (
+            {/* INLINE ORDER PREVIEW CARD — ONLY shown after explicit preview_order tool call */}
+            {showOrderPreview && (
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center shrink-0 mt-1 shadow-sm">
                   <Sparkles className="w-4 h-4" />
