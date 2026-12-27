@@ -160,7 +160,7 @@ export default function LoginPage() {
             transition={SPRING_SNAPPY}
             className="float-gentle w-11 h-11 rounded-xl overflow-hidden shadow-lg border border-white/20 shrink-0"
           >
-            <img src="/logo.svg" alt="Twiggy Genie" className="w-full h-full object-cover" />
+            <img src="/logo.jpg" alt="Twiggy Genie" className="w-full h-full object-cover" />
           </motion.div>
           <div>
             <p className="font-display font-bold text-lg text-white leading-tight">Twiggy Genie</p>

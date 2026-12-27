@@ -131,7 +131,7 @@ export function DashboardShell({
               transition={SPRING_SNAPPY}
               className="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0"
             >
-              <img src="/logo.svg" alt="Twiggy Genie" className="w-full h-full object-cover" />
+              <img src="/logo.jpg" alt="Twiggy Genie" className="w-full h-full object-cover" />
             </motion.div>
             <div className="min-w-0">
               <p className="font-display font-bold text-[18px] text-primary-text leading-tight truncate group-hover:text-primary transition-colors">
