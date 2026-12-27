@@ -629,6 +629,12 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
             {
                 "dish_id": i.dish_id,
                 "name": i.dish_name,
+                "restaurant_name": (
+                    db.query(Restaurant.name)
+                    .join(Dish, Dish.restaurant_id == Restaurant.id)
+                    .filter(Dish.id == i.dish_id)
+                    .scalar()
+                ),
                 "price": i.unit_price,
                 "quantity": i.quantity,
                 "image_url": get_dish_image_url(i.dish_name, order.restaurant.cuisine if order.restaurant else None),

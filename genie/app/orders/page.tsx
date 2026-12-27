@@ -70,7 +70,7 @@ export default function OrdersPage() {
             >
               <LivePulseDot tone="primary" size="sm" />
               <Radio className="w-3.5 h-3.5" />
-              Live SSE updates active ({liveCount} order{liveCount > 1 ? "s" : ""})
+              Live updates active ({liveCount} order{liveCount > 1 ? "s" : ""})
             </motion.div>
           )}
         </AnimatePresence>
