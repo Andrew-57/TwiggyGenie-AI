@@ -681,6 +681,50 @@ def admin_safety_events(limit: int = 50, _admin: User = Depends(require_role("ad
     }
 
 
+@app.get("/api/dishes/search")
+def search_dishes(
+    query: str = "",
+    city: Optional[str] = None,
+    limit: int = 8,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    term = query.strip()
+    if not term:
+        return {"dishes": []}
+    target_city = (city or user.city).strip()
+    rows = (
+        db.query(Dish, Restaurant)
+        .join(Restaurant, Dish.restaurant_id == Restaurant.id)
+        .filter(
+            Restaurant.city.ilike(target_city),
+            Dish.name.ilike(f"%{term}%"),
+        )
+        .order_by(Restaurant.is_open.desc(), Dish.rating.desc())
+        .limit(max(1, min(30, limit)))
+        .all()
+    )
+    return {
+        "dishes": [
+            {
+                "id": d.id,
+                "name": d.name,
+                "price": d.price,
+                "veg_type": d.veg_type,
+                "jain_friendly": bool(d.jain_friendly),
+                "rating": d.rating,
+                "image_url": get_dish_image_url(d.name, r.cuisine),
+                "restaurant_id": r.id,
+                "restaurant_name": r.name,
+                "cuisine": r.cuisine,
+                "city": r.city,
+                "is_open": bool(r.is_open),
+            }
+            for d, r in rows
+        ]
+    }
+
+
 @app.get("/api/restaurants/nearby")
 def restaurants_nearby(
     lat: Optional[float] = None,

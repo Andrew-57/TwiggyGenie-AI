@@ -51,6 +51,7 @@ function RestaurantsContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [dishSuggestions, setDishSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   useEffect(() => {
@@ -86,20 +87,24 @@ function RestaurantsContent() {
     load();
   }, [city, cuisine, vegOnly, jainOnly, openOnly, budgetBand, sort]);
 
-  // Live debounced search-as-you-type + autocomplete dropdown (top 5)
+  // Live debounced search-as-you-type + autocomplete dropdown (restaurants + dishes)
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const q = query.trim();
       load(q);
       if (!q) {
         setSuggestions([]);
+        setDishSuggestions([]);
         return;
       }
-      const params = new URLSearchParams({ query: q, limit: "5" });
+      const params = new URLSearchParams({ query: q, limit: "4" });
       if (city) params.set("city", city);
       apiFetch<{ restaurants: any[] }>(`/api/restaurants?${params.toString()}`)
-        .then((d) => setSuggestions((d.restaurants || []).slice(0, 5)))
+        .then((d) => setSuggestions((d.restaurants || []).slice(0, 4)))
         .catch(() => setSuggestions([]));
+      apiFetch<{ dishes: any[] }>(`/api/dishes/search?${params.toString()}`)
+        .then((d) => setDishSuggestions((d.dishes || []).slice(0, 4)))
+        .catch(() => setDishSuggestions([]));
     }, 180);
     return () => window.clearTimeout(timer);
   }, [query, city]);
@@ -211,51 +216,107 @@ function RestaurantsContent() {
                   </button>
                 )}
 
-                {showSuggestions && query.trim().length > 0 && suggestions.length > 0 && (
+                {showSuggestions && query.trim().length > 0 && (suggestions.length > 0 || dishSuggestions.length > 0) && (
                   <div
                     role="listbox"
-                    aria-label="Restaurant search suggestions"
-                    className="absolute left-0 right-0 top-12 z-40 bg-surface border border-border rounded-2xl shadow-xl overflow-hidden divide-y divide-border"
+                    aria-label="Restaurant and dish search suggestions"
+                    className="absolute left-0 right-0 top-12 z-40 bg-surface border border-border rounded-2xl shadow-xl overflow-hidden max-h-[420px] overflow-y-auto"
                   >
-                    {suggestions.map((s) => (
-                      <Link
-                        key={s.id}
-                        href={`/restaurants/${s.id}`}
-                        role="option"
-                        onClick={() => setShowSuggestions(false)}
-                        className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-surface-subtle transition"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-lg overflow-hidden border border-border bg-surface-subtle shrink-0">
-                            <FoodImage
-                              src={getRestaurantImageUrl(s.cuisine, s.image_url)}
-                              alt={s.name}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold text-primary-text truncate">{s.name}</p>
-                            <p className="text-[11px] text-text-muted truncate">
-                              {s.cuisine} • {s.city}
-                            </p>
-                          </div>
+                    {suggestions.length > 0 && (
+                      <div>
+                        <p className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-text-muted bg-background border-b border-border">
+                          Restaurants
+                        </p>
+                        <div className="divide-y divide-border">
+                          {suggestions.map((s) => (
+                            <Link
+                              key={s.id}
+                              href={`/restaurants/${s.id}`}
+                              role="option"
+                              onClick={() => setShowSuggestions(false)}
+                              className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-surface-subtle transition"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-9 h-9 rounded-lg overflow-hidden border border-border bg-surface-subtle shrink-0">
+                                  <FoodImage
+                                    src={getRestaurantImageUrl(s.cuisine, s.image_url)}
+                                    alt={s.name}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-sm font-semibold text-primary-text truncate">{s.name}</p>
+                                  <p className="text-[11px] text-text-muted truncate">
+                                    {s.cuisine} • {s.city}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-primary">
+                                  <Star className="w-3 h-3 fill-primary text-primary" /> {s.rating}
+                                </span>
+                                <span
+                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                    s.is_open
+                                      ? "bg-success-container text-on-success-container"
+                                      : "bg-error-container text-on-error-container"
+                                  }`}
+                                >
+                                  {s.is_open ? "Open" : "Closed"}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-primary">
-                            <Star className="w-3 h-3 fill-primary text-primary" /> {s.rating}
-                          </span>
-                          <span
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                              s.is_open
-                                ? "bg-success-container text-on-success-container"
-                                : "bg-error-container text-on-error-container"
-                            }`}
-                          >
-                            {s.is_open ? "Open" : "Closed"}
-                          </span>
+                      </div>
+                    )}
+
+                    {dishSuggestions.length > 0 && (
+                      <div>
+                        <p className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-text-muted bg-background border-y border-border">
+                          Dishes
+                        </p>
+                        <div className="divide-y divide-border">
+                          {dishSuggestions.map((d) => (
+                            <Link
+                              key={d.id}
+                              href={`/restaurants/${d.restaurant_id}`}
+                              role="option"
+                              onClick={() => setShowSuggestions(false)}
+                              className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-surface-subtle transition"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-9 h-9 rounded-lg overflow-hidden border border-border bg-surface-subtle shrink-0">
+                                  <FoodImage
+                                    src={d.image_url}
+                                    alt={d.name}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-sm font-semibold text-primary-text truncate">{d.name}</p>
+                                  <p className="text-[11px] text-text-muted truncate">
+                                    at {d.restaurant_name}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="text-xs font-bold text-primary tabular-nums">₹{d.price}</span>
+                                <span
+                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                    d.veg_type === "veg"
+                                      ? "bg-success-container text-on-success-container"
+                                      : "bg-accent-container text-on-accent-container"
+                                  }`}
+                                >
+                                  {d.jain_friendly ? "Jain" : d.veg_type === "veg" ? "Veg" : "Non-veg"}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
-                      </Link>
-                    ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
