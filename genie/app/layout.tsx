@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { SplashIntro } from "@/components/SplashIntro";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Twiggy Genie — AI Food Ordering",
   description: "Order food from any AI assistant over MCP",
+  icons: { icon: "/logo.jpg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +21,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="bg-background text-primary-text font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SplashIntro />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );
