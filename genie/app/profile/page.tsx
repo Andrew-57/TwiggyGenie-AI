@@ -60,6 +60,10 @@ export default function ProfilePage() {
   const [orderAlerts, setOrderAlerts] = useState(true);
   const [accountAlerts, setAccountAlerts] = useState(true);
   const [showPasswordPanel, setShowPasswordPanel] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwMessage, setPwMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -123,6 +127,28 @@ export default function ProfilePage() {
       setError(err.message || "Could not save preferences.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleChangePassword = async () => {
+    setPwMessage(null);
+    if (!currentPassword || newPassword.length < 6) {
+      setPwMessage({ type: "err", text: "Enter your current password and a new password (min 6 characters)." });
+      return;
+    }
+    setPwSaving(true);
+    try {
+      await apiFetch("/api/auth/change-password", {
+        method: "POST",
+        body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+      });
+      setCurrentPassword("");
+      setNewPassword("");
+      setPwMessage({ type: "ok", text: "Password updated successfully." });
+    } catch (err: any) {
+      setPwMessage({ type: "err", text: err.message || "Could not update password." });
+    } finally {
+      setPwSaving(false);
     }
   };
 
@@ -625,22 +651,37 @@ export default function ProfilePage() {
                     <div className="p-3.5 rounded-xl bg-background border border-border space-y-2.5">
                       <input
                         type="password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
                         placeholder="Current password"
                         aria-label="Current password"
                         className="w-full h-9 px-3 rounded-lg bg-surface border border-border text-xs text-primary-text"
                       />
                       <input
                         type="password"
-                        placeholder="New password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="New password (min 6 chars)"
                         aria-label="New password"
                         className="w-full h-9 px-3 rounded-lg bg-surface border border-border text-xs text-primary-text"
                       />
+                      {pwMessage && (
+                        <p
+                          role="status"
+                          className={`text-[11px] font-semibold ${
+                            pwMessage.type === "ok" ? "text-success" : "text-error"
+                          }`}
+                        >
+                          {pwMessage.text}
+                        </p>
+                      )}
                       <button
                         type="button"
-                        onClick={() => setShowPasswordPanel(false)}
-                        className="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-xs font-semibold"
+                        disabled={pwSaving}
+                        onClick={handleChangePassword}
+                        className="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold"
                       >
-                        Update password
+                        {pwSaving ? "Updating..." : "Update password"}
                       </button>
                     </div>
                   </motion.div>

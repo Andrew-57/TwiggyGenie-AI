@@ -19,6 +19,7 @@ from app.db import Base, SessionLocal, engine, get_db
 from app.models import Dish, Order, Restaurant, SafetyEvent, User, UserPreference
 from app.schemas import (
     AddToCartRequest,
+    ChangePasswordRequest,
     ChatRequest,
     EvalTokenRequest,
     LoginRequest,
@@ -708,6 +709,21 @@ def restaurants_nearby(
         veg_only=veg_only,
         limit=limit,
     )
+
+
+@app.post("/api/auth/change-password")
+def change_password(
+    req: ChangePasswordRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not verify_password(req.current_password, user.password_hash):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect.")
+    if req.current_password == req.new_password:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="New password must be different from current password.")
+    user.password_hash = hash_password(req.new_password)
+    db.commit()
+    return {"status": "ok", "message": "Password updated successfully."}
 
 
 @app.get("/api/intelligence/context")
