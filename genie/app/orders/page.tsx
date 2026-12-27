@@ -19,6 +19,7 @@ const TERMINAL_STATES = new Set(["DELIVERED", "CANCELLED"]);
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [liveCount, setLiveCount] = useState(0);
   const [error, setError] = useState("");
   const activeStreams = useRef<Map<string, AbortController>>(new Map());
@@ -29,7 +30,8 @@ export default function OrdersPage() {
         setOrders(d.orders || []);
         setError("");
       })
-      .catch((e) => setError(e.message));
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
 
   useEffect(() => {
     load();
@@ -81,7 +83,13 @@ export default function OrdersPage() {
           </div>
         )}
 
-        {orders.length === 0 ? (
+        {loading && orders.length === 0 ? (
+          <div className="bg-white border border-border rounded-2xl p-6 space-y-4 animate-pulse">
+            <div className="h-5 w-48 bg-surface-subtle rounded" />
+            <div className="h-3 w-full bg-surface-subtle rounded" />
+            <div className="h-12 w-full bg-surface-subtle rounded-xl" />
+          </div>
+        ) : orders.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
