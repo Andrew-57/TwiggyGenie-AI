@@ -113,7 +113,11 @@ def search_restaurants(
         q = q.filter(Restaurant.cuisine.ilike(f"%{cuisine.strip()}%"))
     if query:
         term = query.strip()
-        q = q.filter(Restaurant.name.ilike(f"%{term}%") | Restaurant.cuisine.ilike(f"%{term}%"))
+        q = q.filter(
+            Restaurant.name.ilike(f"%{term}%")
+            | Restaurant.cuisine.ilike(f"%{term}%")
+            | Restaurant.dishes.any(Dish.name.ilike(f"%{term}%"))
+        )
     if min_rating is not None:
         q = q.filter(Restaurant.rating >= min_rating)
     if max_price_band is not None:

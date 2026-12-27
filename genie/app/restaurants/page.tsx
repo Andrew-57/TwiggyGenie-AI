@@ -84,6 +84,14 @@ function RestaurantsContent() {
     load();
   }, [city, cuisine, vegOnly, jainOnly, openOnly, budgetBand, sort]);
 
+  // Live debounced search-as-you-type
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      load(query);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
   const applyCollection = (key: string) => {
     setCollection(key);
     if (key === "all") {
@@ -161,12 +169,25 @@ function RestaurantsContent() {
                 <Search className="w-4 h-4 text-text-muted absolute left-3.5 pointer-events-none" />
                 <input
                   type="search"
-                  aria-label="Search restaurants"
+                  aria-label="Search restaurants, cuisines, or dishes"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search restaurant name or cuisine..."
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-background border border-border text-sm focus:bg-surface focus:border-primary focus:outline-none transition"
+                  placeholder="Search restaurants, cuisines, or dishes (e.g. Dosa, Biryani, Paneer)..."
+                  className="w-full h-11 pl-10 pr-9 rounded-xl bg-background border border-border text-sm focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQuery("");
+                      load("");
+                    }}
+                    className="absolute right-2.5 p-1 rounded-full text-text-muted hover:text-primary-text hover:bg-surface-subtle transition"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
               <div className="md:col-span-3">
                 <select
@@ -222,6 +243,22 @@ function RestaurantsContent() {
                   }`}
                 >
                   {pill.label}
+                </button>
+              ))}
+              <span className="hidden sm:inline text-border-strong mx-1">|</span>
+              <span className="hidden sm:inline text-[11px] font-semibold text-text-muted">Try:</span>
+              {["Dosa", "Biryani", "Paneer", "Noodles", "Idli", "Dessert"].map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => setQuery(term)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
+                    query.toLowerCase() === term.toLowerCase()
+                      ? "bg-accent-container border-accent text-on-accent-container"
+                      : "bg-background border-border text-text-muted hover:border-primary/40 hover:text-primary-text"
+                  }`}
+                >
+                  {term}
                 </button>
               ))}
             </div>
