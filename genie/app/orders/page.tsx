@@ -35,81 +35,17 @@ export default function OrdersPage() {
     load();
   }, []);
 
-  // G3: Subscribe via authenticated fetch-based SSE stream for each active order
+  // Lightweight polling for active orders (avoids serverless SSE reconnect loops on Vercel)
   useEffect(() => {
-    const token = getToken();
-    const activeIds = new Set(orders.filter((o) => !TERMINAL_STATES.has(o.status)).map((o) => o.order_id));
+    const activeCount = orders.filter((o) => !TERMINAL_STATES.has(o.status)).length;
+    setLiveCount(activeCount);
+    if (activeCount === 0) return;
 
-    activeStreams.current.forEach((ctrl, id) => {
-      if (!activeIds.has(id)) {
-        ctrl.abort();
-        activeStreams.current.delete(id);
-      }
-    });
-
-    if (!token || activeIds.size === 0) {
-      setLiveCount(activeStreams.current.size);
-      return;
-    }
-
-    activeIds.forEach((orderId) => {
-      if (activeStreams.current.has(orderId)) return;
-      const ctrl = new AbortController();
-      activeStreams.current.set(orderId, ctrl);
-
-      (async () => {
-        try {
-          const resp = await fetch(`${API_BASE}/api/orders/${orderId}/stream`, {
-            headers: { Authorization: `Bearer ${token}`, Accept: "text/event-stream" },
-            signal: ctrl.signal,
-          });
-          if (!resp.ok || !resp.body) {
-            throw new Error(`SSE unavailable (${resp.status})`);
-          }
-          const reader = resp.body.getReader();
-          const decoder = new TextDecoder();
-          let buffer = "";
-
-          while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const frames = buffer.split("\n\n");
-            buffer = frames.pop() || "";
-            for (const frame of frames) {
-              const dataLine = frame.split("\n").find((l) => l.startsWith("data:"));
-              if (!dataLine) continue;
-              const payload = JSON.parse(dataLine.slice(5).trim());
-              setOrders((prev) => prev.map((o) => (o.order_id === payload.order_id ? payload : o)));
-              if (TERMINAL_STATES.has(payload.status)) {
-                ctrl.abort();
-                activeStreams.current.delete(orderId);
-                setLiveCount(activeStreams.current.size);
-                return;
-              }
-            }
-          }
-        } catch {
-          if (!ctrl.signal.aborted) {
-            load();
-          }
-        } finally {
-          activeStreams.current.delete(orderId);
-          setLiveCount(activeStreams.current.size);
-        }
-      })();
-    });
-
-    setLiveCount(activeStreams.current.size);
+    const timer = setInterval(() => {
+      load();
+    }, 10000);
+    return () => clearInterval(timer);
   }, [orders]);
-
-  useEffect(() => {
-    const streams = activeStreams.current;
-    return () => {
-      streams.forEach((ctrl) => ctrl.abort());
-      streams.clear();
-    };
-  }, []);
 
   const cancelOrder = async (orderId: string) => {
     setError("");
@@ -169,7 +105,15 @@ export default function OrdersPage() {
                       </div>
                       <div className="min-w-0">
                         <span className="font-mono text-xs font-semibold text-primary">{o.order_id}</span>
-                        <h3 className="font-semibold text-base text-primary-text truncate">{o.restaurant_name}</h3>
+                        <h3 className="font-semibold text-base text-primary-text truncate">
+                          {Array.from(
+                            new Set(
+                              (o.items || [])
+                                .map((it: any) => it.restaurant_name)
+                                .filter(Boolean)
+                            )
+                          ).join(" + ") || o.restaurant_name}
+                        </h3>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
