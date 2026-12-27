@@ -1,7 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SplashIntro } from "@/components/SplashIntro";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#6A1B9A",
+};
 
 export const metadata: Metadata = {
   title: "Twiggy Genie — AI Food Ordering",

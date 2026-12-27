@@ -169,3 +169,27 @@ html.dark video,
 html.dark iframe {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Mobile-First Responsive Safeguards */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth safe-area bottom spacing on notched phones */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Comfortable mobile tap targets & prevent iOS Safari focus zoom */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
