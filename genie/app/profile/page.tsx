@@ -259,8 +259,11 @@ export default function ProfilePage() {
                   <input
                     type="email"
                     value={form.email}
-                    readOnly
-                    className="h-10 px-3.5 rounded-xl bg-background border border-border text-sm text-text-muted focus:outline-none"
+                    readOnly={!editing}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className={`h-10 px-3.5 rounded-xl border border-border text-sm text-primary-text focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition ${
+                      editing ? "bg-surface" : "bg-background"
+                    }`}
                   />
                 </label>
 
@@ -295,6 +298,17 @@ export default function ProfilePage() {
                     }`}
                   />
                 </label>
+              </div>
+              <div className="pt-3 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold transition shadow-sm"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? "Saving..." : "Save Personal Info"}
+                </button>
               </div>
             </section>
 
@@ -386,6 +400,17 @@ export default function ProfilePage() {
                   })}
                 </div>
               </div>
+              <div className="pt-3 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold transition shadow-sm"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? "Saving..." : "Save Food Preferences"}
+                </button>
+              </div>
             </section>
 
             {/* 3. ALLERGEN SETTINGS */}
@@ -432,6 +457,17 @@ export default function ProfilePage() {
                     </label>
                   );
                 })}
+              </div>
+              <div className="pt-3 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold transition shadow-sm"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? "Saving..." : "Save Allergens"}
+                </button>
               </div>
             </section>
           </div>
@@ -489,6 +525,17 @@ export default function ProfilePage() {
                   );
                 })}
               </div>
+              <div className="pt-3 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold transition shadow-sm"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? "Saving..." : "Save Budget"}
+                </button>
+              </div>
             </section>
 
             {/* 5. NOTIFICATIONS */}
@@ -528,6 +575,17 @@ export default function ProfilePage() {
                   className="w-5 h-5 rounded border-border-strong text-primary focus:ring-primary"
                 />
               </label>
+              <div className="pt-3 border-t border-border flex justify-end">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-xs font-semibold transition shadow-sm"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {saving ? "Saving..." : "Save Notifications"}
+                </button>
+              </div>
             </section>
 
             {/* 6. ACCOUNT SECURITY */}
