@@ -19,6 +19,8 @@ import {
   Bell,
   Search,
   MapPin,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
 import { EASE_OUT, PageTransition, SPRING_SNAPPY } from "@/components/MotionPrimitives";
@@ -50,6 +52,21 @@ export function DashboardShell({
   const [cartCount, setCartCount] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [topSearch, setTopSearch] = useState("");
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = localStorage.getItem("tg_theme") === "dark";
+    setDark(saved);
+    document.documentElement.classList.toggle("dark", saved);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("tg_theme", next ? "dark" : "light");
+  };
 
   useEffect(() => {
     let active = true;
@@ -352,6 +369,18 @@ export function DashboardShell({
                 className="w-full h-9 pl-9 pr-3 rounded-full bg-background border border-border text-xs text-primary-text placeholder:text-text-muted focus:bg-surface focus:border-primary focus:outline-none transition"
               />
             </form>
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={toggleTheme}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              title={dark ? "Light mode" : "Dark mode"}
+              className="w-9 h-9 rounded-full border border-border bg-surface hover:bg-surface-subtle inline-flex items-center justify-center text-primary-text transition shrink-0"
+            >
+              {dark ? <Sun className="w-4 h-4 text-accent" /> : <Moon className="w-4 h-4 text-primary" />}
+            </motion.button>
 
             {user && (
               <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-primary text-xs font-semibold tabular-nums">
