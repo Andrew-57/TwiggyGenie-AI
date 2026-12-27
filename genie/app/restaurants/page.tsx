@@ -50,6 +50,8 @@ function RestaurantsContent() {
   const [collection, setCollection] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
 
   useEffect(() => {
     const q = sp.get("query");
@@ -84,13 +86,23 @@ function RestaurantsContent() {
     load();
   }, [city, cuisine, vegOnly, jainOnly, openOnly, budgetBand, sort]);
 
-  // Live debounced search-as-you-type
+  // Live debounced search-as-you-type + autocomplete dropdown (top 5)
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      load(query);
-    }, 250);
+      const q = query.trim();
+      load(q);
+      if (!q) {
+        setSuggestions([]);
+        return;
+      }
+      const params = new URLSearchParams({ query: q, limit: "5" });
+      if (city) params.set("city", city);
+      apiFetch<{ restaurants: any[] }>(`/api/restaurants?${params.toString()}`)
+        .then((d) => setSuggestions((d.restaurants || []).slice(0, 5)))
+        .catch(() => setSuggestions([]));
+    }, 180);
     return () => window.clearTimeout(timer);
-  }, [query]);
+  }, [query, city]);
 
   const applyCollection = (key: string) => {
     setCollection(key);
@@ -166,12 +178,20 @@ function RestaurantsContent() {
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
               <div className="md:col-span-6 relative flex items-center">
-                <Search className="w-4 h-4 text-text-muted absolute left-3.5 pointer-events-none" />
+                <Search className="w-4 h-4 text-text-muted absolute left-3.5 pointer-events-none z-10" />
                 <input
                   type="search"
                   aria-label="Search restaurants, cuisines, or dishes"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onFocus={() => setShowSuggestions(true)}
+                  onBlur={() => window.setTimeout(() => setShowSuggestions(false), 180)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setShowSuggestions(false);
+                  }}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setShowSuggestions(true);
+                  }}
                   placeholder="Search restaurants, cuisines, or dishes (e.g. Dosa, Biryani, Paneer)..."
                   className="w-full h-11 pl-10 pr-9 rounded-xl bg-background border border-border text-sm focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition"
                 />
@@ -181,12 +201,62 @@ function RestaurantsContent() {
                     aria-label="Clear search"
                     onClick={() => {
                       setQuery("");
+                      setSuggestions([]);
+                      setShowSuggestions(false);
                       load("");
                     }}
-                    className="absolute right-2.5 p-1 rounded-full text-text-muted hover:text-primary-text hover:bg-surface-subtle transition"
+                    className="absolute right-2.5 p-1 rounded-full text-text-muted hover:text-primary-text hover:bg-surface-subtle transition z-10"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
+                )}
+
+                {showSuggestions && query.trim().length > 0 && suggestions.length > 0 && (
+                  <div
+                    role="listbox"
+                    aria-label="Restaurant search suggestions"
+                    className="absolute left-0 right-0 top-12 z-40 bg-surface border border-border rounded-2xl shadow-xl overflow-hidden divide-y divide-border"
+                  >
+                    {suggestions.map((s) => (
+                      <Link
+                        key={s.id}
+                        href={`/restaurants/${s.id}`}
+                        role="option"
+                        onClick={() => setShowSuggestions(false)}
+                        className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-surface-subtle transition"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-lg overflow-hidden border border-border bg-surface-subtle shrink-0">
+                            <FoodImage
+                              src={getRestaurantImageUrl(s.cuisine, s.image_url)}
+                              alt={s.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-primary-text truncate">{s.name}</p>
+                            <p className="text-[11px] text-text-muted truncate">
+                              {s.cuisine} • {s.city}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-primary">
+                            <Star className="w-3 h-3 fill-primary text-primary" /> {s.rating}
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                              s.is_open
+                                ? "bg-success-container text-on-success-container"
+                                : "bg-error-container text-on-error-container"
+                            }`}
+                          >
+                            {s.is_open ? "Open" : "Closed"}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 )}
               </div>
               <div className="md:col-span-3">
