@@ -43,7 +43,7 @@ export default function OrdersPage() {
 
     const timer = setInterval(() => {
       load();
-    }, 10000);
+    }, 4000);
     return () => clearInterval(timer);
   }, [orders]);
 

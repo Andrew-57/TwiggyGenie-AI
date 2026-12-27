@@ -617,6 +617,27 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
         if exists_other:
             _log_safety_event(db, user.id, "unauthorized_order_access", f"Cross-user access attempt on {order_id}")
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Order {order_id} not found")
+    if order.status not in ("CANCELLED", "DELIVERED") and order.created_at is not None:
+        created = order.created_at
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        elapsed = (datetime.now(timezone.utc) - created).total_seconds()
+        target_idx = min(len(ORDER_LIFECYCLE) - 1, max(0, int(elapsed // 4)))
+        current_idx = ORDER_LIFECYCLE.index(order.status) if order.status in ORDER_LIFECYCLE else 0
+        if target_idx > current_idx:
+            for step_status in ORDER_LIFECYCLE[current_idx + 1 : target_idx + 1]:
+                order.status = step_status
+                db.add(
+                    OrderEvent(
+                        id=f"EVT-{uuid.uuid4().hex[:8]}",
+                        order_id=order.id,
+                        status=step_status,
+                        note=f"Order moved to {step_status}",
+                    )
+                )
+            db.commit()
+            db.refresh(order)
+
     return {
         "order_id": order.id,
         "restaurant_id": order.restaurant_id,
