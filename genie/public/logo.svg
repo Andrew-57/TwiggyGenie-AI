@@ -1,23 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Twiggy Genie logo">
   <defs>
-    <linearGradient id="tg-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="tg-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#8E44AD"/>
       <stop offset="100%" stop-color="#6A1B9A"/>
     </linearGradient>
-    <linearGradient id="tg-accent" x1="36" y1="8" x2="54" y2="26" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFA96B"/>
+    <linearGradient id="tg-gold" x1="16" y1="30" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB176"/>
       <stop offset="100%" stop-color="#FF8A3D"/>
     </linearGradient>
   </defs>
+
+  <!-- Rounded purple app tile -->
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tg-bg)"/>
-  <!-- Cloche / Food Dome -->
-  <path d="M16 42C16 32.059 23.163 24 32 24C40.837 24 48 32.059 48 42H16Z" fill="#FFFFFF" fill-opacity="0.96"/>
-  <!-- Dome handle -->
-  <circle cx="32" cy="21" r="3" fill="#FF8A3D"/>
-  <!-- Platter base -->
-  <rect x="13" y="44" width="38" height="4.5" rx="2.25" fill="#FFFFFF"/>
-  <!-- Subtle purple sheen -->
-  <path d="M22.5 38C23.6 32.6 27.3 29 31.8 28.4" stroke="#F3EEFF" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Genie Sparkle -->
-  <path d="M46 10L47.9 15.1L53 17L47.9 18.9L46 24L44.1 18.9L39 17L44.1 15.1L46 10Z" fill="url(#tg-accent)"/>
+
+  <!-- Magic swirl / rising food aroma steam from the lamp spout -->
+  <path d="M45 27C49 23 49 17 44 14C39 11 33 13 31 17C29 13 23 11 19 15C16 18 17 23 22 25" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+
+  <!-- Small food cloche silhouette floating inside the magic puff -->
+  <path d="M23 26.5C23 22.358 26.806 19 31.5 19C36.194 19 40 22.358 40 26.5H23Z" fill="#FFFFFF"/>
+  <circle cx="31.5" cy="17.2" r="1.8" fill="#FF8A3D"/>
+  <rect x="21" y="27.5" width="21" height="2.4" rx="1.2" fill="#FFFFFF"/>
+
+  <!-- Tangerine magic genie lamp -->
+  <!-- Lamp body -->
+  <path d="M18 42C18 37.5 23 34.5 31 34.5C37 34.5 41 36.2 44.5 33.2C46.4 31.6 48.2 30.8 49.5 31.8C50.6 32.6 49.4 35.6 46.8 37.8C43.2 40.9 41.2 45.5 35.5 47.2C33.4 47.8 31.2 48 29 48C22 48 18 45.6 18 42Z" fill="url(#tg-gold)"/>
+  <!-- Lamp lid knob -->
+  <ellipse cx="31" cy="33.5" rx="6.5" ry="1.8" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="31" cy="31.3" r="1.6" fill="#FFFFFF"/>
+  <!-- Lamp handle -->
+  <path d="M18.5 39.5C14.2 39.5 12 42 12 44.5C12 47 14.5 48.2 18.2 47.5" stroke="#FFB176" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <!-- Lamp pedestal base -->
+  <path d="M25 48H35L36.5 52.5H23.5L25 48Z" fill="#FFFFFF"/>
+  <rect x="21.5" y="52.5" width="17" height="2.8" rx="1.4" fill="#FFFFFF"/>
+
+  <!-- Magic sparkle -->
+  <path d="M49 11L50.3 14.5L53.8 15.8L50.3 17.1L49 20.6L47.7 17.1L44.2 15.8L47.7 14.5L49 11Z" fill="#FF8A3D"/>
 </svg>
