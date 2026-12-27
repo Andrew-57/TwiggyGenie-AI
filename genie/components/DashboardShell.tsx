@@ -126,12 +126,12 @@ export function DashboardShell({
         <div className="flex flex-col gap-6 overflow-y-auto">
           <Link href="/" className="group flex items-center gap-2.5 px-2 pt-1">
             <motion.div
-              whileHover={{ rotate: 12, scale: 1.08 }}
+              whileHover={{ rotate: 6, scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
               transition={SPRING_SNAPPY}
-              className="w-10 h-10 bg-primary rounded-xl text-on-primary flex items-center justify-center shadow-sm shrink-0"
+              className="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0"
             >
-              <Sparkles className="w-5 h-5" />
+              <img src="/logo.svg" alt="Twiggy Genie" className="w-full h-full object-cover" />
             </motion.div>
             <div className="min-w-0">
               <p className="font-display font-bold text-[18px] text-primary-text leading-tight truncate group-hover:text-primary transition-colors">

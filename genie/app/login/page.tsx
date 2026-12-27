@@ -156,11 +156,11 @@ export default function LoginPage() {
           className="relative z-10 flex items-center gap-3"
         >
           <motion.div
-            whileHover={{ rotate: 12, scale: 1.08 }}
+            whileHover={{ rotate: 6, scale: 1.06 }}
             transition={SPRING_SNAPPY}
-            className="float-gentle w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center shadow-lg border border-white/20"
+            className="float-gentle w-11 h-11 rounded-xl overflow-hidden shadow-lg border border-white/20 shrink-0"
           >
-            <Sparkles className="w-5 h-5" aria-hidden="true" />
+            <img src="/logo.svg" alt="Twiggy Genie" className="w-full h-full object-cover" />
           </motion.div>
           <div>
             <p className="font-display font-bold text-lg text-white leading-tight">Twiggy Genie</p>
