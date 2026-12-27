@@ -335,54 +335,9 @@ export default function GenieChatPage() {
                       <Sparkles className="w-4 h-4" />
                     </div>
                     <div className="flex-1 flex flex-col gap-3 min-w-0 max-w-2xl">
-                      {/* Tool Activity Trace */}
-                      {m.tool_calls && m.tool_calls.length > 0 && (
-                        <div className="bg-surface border border-border rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-sm">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-primary-text">Genie Actions</span>
-                            <span className="font-semibold text-on-success-container">
-                              {m.tool_calls.length} step{m.tool_calls.length === 1 ? "" : "s"} completed
-                            </span>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            {m.tool_calls.map((tc, tIdx) => (
-                              <details
-                                key={tIdx}
-                                className={`rounded-lg px-2.5 py-1.5 text-xs ${
-                                  tc.error
-                                    ? "bg-error-container text-on-error-container"
-                                    : "bg-success-container text-on-success-container"
-                                }`}
-                              >
-                                <summary className="cursor-pointer flex items-center gap-1.5 font-semibold truncate">
-                                  {tc.error ? (
-                                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                                  ) : (
-                                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                                  )}
-                                  <span className="truncate">{tc.tool}</span>
-                                </summary>
-                                <pre className="mt-1.5 p-2 rounded bg-surface text-[10px] text-text-muted overflow-x-auto font-mono border border-border">
-                                  {JSON.stringify({ args: tc.args, error: tc.error }, null, 2)}
-                                </pre>
-                              </details>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
                       {/* AI Response Bubble */}
                       <div className="bg-surface border border-border rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm text-sm text-primary-text leading-relaxed">
                         <SafeMarkdown content={m.content} />
-                        {m.model && (
-                          <div className="mt-2 pt-1.5 border-t border-border/60 text-[10px] font-mono text-text-muted">
-                            {m.fallback_reason
-                              ? m.fallback_reason
-                              : m.model === "fallback-deterministic"
-                              ? "Mode: deterministic fallback (live LLM unavailable)"
-                              : `Model: ${m.model}`}
-                          </div>
-                        )}
                       </div>
 
                       {/* CHAT-03: Structured Nearby Restaurant Cards */}
