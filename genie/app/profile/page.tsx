@@ -175,30 +175,6 @@ export default function ProfilePage() {
         transition={{ duration: 0.3, ease: EASE_OUT }}
         className="max-w-[1220px] mx-auto space-y-6 pb-12"
       >
-        {/* PAGE HEADER */}
-        <section className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display font-bold text-2xl lg:text-3xl text-primary-text">
-              My Profile &amp; Preferences
-            </h1>
-            <p className="text-sm lg:text-base text-text-muted mt-0.5">
-              Manage your personal details, dietary rules, allergen safeguards, and security.
-            </p>
-          </div>
-          <motion.button
-            whileHover={{ y: -1, scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
-            transition={SPRING_SNAPPY}
-            type="button"
-            disabled={saving}
-            onClick={handleSave}
-            className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60 text-sm font-semibold shadow-sm transition"
-          >
-            <Save className="w-4 h-4" />
-            {saving ? "Saving..." : "Save Preferences"}
-          </motion.button>
-        </section>
-
         {/* TOAST / ERROR */}
         <AnimatePresence>
           {saved && (
