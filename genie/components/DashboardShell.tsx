@@ -409,16 +409,54 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main id="main-content" tabIndex={-1} className="flex-1 p-4 lg:p-8 overflow-y-auto overflow-x-hidden">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 pb-24 lg:p-8 lg:pb-8 overflow-y-auto overflow-x-hidden">
           <PageTransition key={pathname}>{children}</PageTransition>
         </main>
       </div>
+
+      {/* Zomato/Swiggy-style Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Bottom mobile navigation"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-border pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+      >
+        <div className="grid grid-cols-5 h-16">
+          {[
+            { href: "/", label: "Home", icon: Home },
+            { href: "/restaurants", label: "Explore", icon: Compass },
+            { href: "/genie", label: "Genie", icon: Sparkles },
+            { href: "/cart", label: "Cart", icon: ShoppingBag, badge: cartCount },
+            { href: "/orders", label: "Orders", icon: Package },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+                  active ? "text-primary font-semibold" : "text-secondary-text hover:text-primary-text"
+                }`}
+              >
+                <span className={`relative p-1 rounded-xl ${active ? "bg-primary-container" : ""}`}>
+                  <Icon className="w-5 h-5" />
+                  {item.badge && item.badge > 0 ? (
+                    <span className="absolute -top-1 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center">
+                      {item.badge > 9 ? "9+" : item.badge}
+                    </span>
+                  ) : null}
+                </span>
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
       {showFloatingGenie && (
         <Link
           href="/genie"
           aria-label="Open Genie AI Assistant"
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover shadow-lg shadow-primary/25 transition-transform hover:-translate-y-0.5 text-sm font-semibold"
+          className="hidden lg:inline-flex fixed bottom-5 right-5 z-30 items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover shadow-lg shadow-primary/25 transition-transform hover:-translate-y-0.5 text-sm font-semibold"
         >
           <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
           <Sparkles className="w-4 h-4" />
