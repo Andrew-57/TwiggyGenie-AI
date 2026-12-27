@@ -52,17 +52,30 @@ export function DashboardShell({
   const [topSearch, setTopSearch] = useState("");
 
   useEffect(() => {
+    let active = true;
     const token = getToken();
     if (!token) {
-      router.push("/login");
+      router.replace("/login");
       return;
     }
     apiFetch<UserProfile>("/api/auth/profile")
-      .then(setUser)
-      .catch(() => router.push("/login"));
+      .then((u) => {
+        if (active) setUser(u);
+      })
+      .catch(() => {
+        // Real 401 responses are already cleared & redirected inside apiFetch.
+        // Do NOT log out on aborted fetches or transient errors caused by rapid reloads.
+      });
     apiFetch<{ items?: { quantity: number }[] }>("/api/cart")
-      .then((c) => setCartCount((c.items || []).reduce((acc, i) => acc + (i.quantity || 0), 0)))
+      .then((c) => {
+        if (active) {
+          setCartCount((c.items || []).reduce((acc, i) => acc + (i.quantity || 0), 0));
+        }
+      })
       .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, [router, pathname]);
 
   useEffect(() => {
