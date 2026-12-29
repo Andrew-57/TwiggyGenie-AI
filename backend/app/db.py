@@ -10,7 +10,10 @@ elif db_url.startswith("postgresql://"):
 
 is_sqlite = db_url.startswith("sqlite")
 connect_args = {"check_same_thread": False, "timeout": 10} if is_sqlite else {}
-engine = create_engine(db_url, connect_args=connect_args, pool_pre_ping=True)
+engine_kwargs = {"connect_args": connect_args, "pool_pre_ping": True}
+if not is_sqlite:
+    engine_kwargs.update({"pool_size": 5, "max_overflow": 5, "pool_recycle": 300})
+engine = create_engine(db_url, **engine_kwargs)
 
 if is_sqlite:
     @event.listens_for(engine, "connect")

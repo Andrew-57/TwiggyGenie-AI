@@ -638,6 +638,17 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
             db.commit()
             db.refresh(order)
 
+    dish_ids = [i.dish_id for i in order.items]
+    rest_names = (
+        dict(
+            db.query(Dish.id, Restaurant.name)
+            .join(Restaurant, Dish.restaurant_id == Restaurant.id)
+            .filter(Dish.id.in_(dish_ids))
+            .all()
+        )
+        if dish_ids
+        else {}
+    )
     return {
         "order_id": order.id,
         "restaurant_id": order.restaurant_id,
@@ -650,12 +661,7 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
             {
                 "dish_id": i.dish_id,
                 "name": i.dish_name,
-                "restaurant_name": (
-                    db.query(Restaurant.name)
-                    .join(Dish, Dish.restaurant_id == Restaurant.id)
-                    .filter(Dish.id == i.dish_id)
-                    .scalar()
-                ),
+                "restaurant_name": rest_names.get(i.dish_id),
                 "price": i.unit_price,
                 "quantity": i.quantity,
                 "image_url": get_dish_image_url(i.dish_name, order.restaurant.cuisine if order.restaurant else None),
