@@ -13,7 +13,7 @@ export function SplashIntro() {
     const timer = window.setTimeout(() => {
       sessionStorage.setItem("tg_splash_done", "1");
       setVisible(false);
-    }, 2200);
+    }, 950);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -24,7 +24,7 @@ export function SplashIntro() {
           key="tg-splash"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#4E0078] via-[#6A1B9A] to-[#8E44AD]"
           aria-label="Loading Twiggy Genie"
         >
@@ -47,7 +47,7 @@ export function SplashIntro() {
             <motion.div
               initial={{ scale: 0.4, opacity: 0, rotate: -10 }}
               animate={{ scale: 1, opacity: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 220, damping: 18, duration: 0.6 }}
+              transition={{ type: "spring", stiffness: 280, damping: 20, duration: 0.35 }}
               className="relative shrink-0"
             >
               <motion.div
@@ -67,7 +67,7 @@ export function SplashIntro() {
               <motion.h1
                 initial={{ x: -56, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.38, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight leading-tight drop-shadow-sm"
               >
                 Twiggy{" "}
@@ -76,7 +76,7 @@ export function SplashIntro() {
               <motion.p
                 initial={{ x: -36, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.32, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 className="text-sm sm:text-base font-semibold text-[#FCECFF]/90 mt-1 tracking-wide"
               >
                 Your AI Food Concierge

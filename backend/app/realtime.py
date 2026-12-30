@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional
 import urllib.request
 import json
 
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from . import commerce
 from .models import Order, Restaurant, User
@@ -252,7 +252,7 @@ def search_nearby_restaurants(
     use_lng = lng if lng is not None else user.lng
     radii = [radius_km] + [r for r in (5.0, 10.0) if r > radius_km]
 
-    query = db.query(Restaurant).filter(Restaurant.is_open == True)  # noqa: E712
+    query = db.query(Restaurant).options(selectinload(Restaurant.dishes)).filter(Restaurant.is_open == True)  # noqa: E712
     if cuisine:
         query = query.filter(Restaurant.cuisine.ilike(f"%{cuisine}%"))
     all_open = query.all()

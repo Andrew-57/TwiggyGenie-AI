@@ -2,13 +2,14 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
+import os
 import threading
 import time
 import uuid
 from typing import Any, Dict, List, Optional
 from fastapi import HTTPException, status
 from sqlalchemy import update
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from app.db import SessionLocal
 from app.media import get_dish_image_url, get_restaurant_image_url
 from app.models import (
@@ -125,7 +126,7 @@ def search_restaurants(
     if is_open is not None:
         q = q.filter(Restaurant.is_open == is_open)
 
-    rows = q.order_by(Restaurant.is_open.desc(), Restaurant.rating.desc()).all()
+    rows = q.options(selectinload(Restaurant.dishes)).order_by(Restaurant.is_open.desc(), Restaurant.rating.desc()).all()
     results = []
     for r in rows:
         travel = estimate_travel_minutes(user.lat, user.lng, r.lat, r.lng)
@@ -256,8 +257,15 @@ def get_menu(
     }
 
 
-def _get_or_create_cart(db: Session, user: User) -> Cart:
-    cart = db.query(Cart).filter(Cart.user_id == user.id).first()
+def _get_or_create_cart(db: Session, user: User, eager: bool = False) -> Cart:
+    q = db.query(Cart)
+    if eager:
+        q = q.options(
+            selectinload(Cart.items)
+            .joinedload(CartItem.dish)
+            .joinedload(Dish.restaurant)
+        )
+    cart = q.filter(Cart.user_id == user.id).first()
     if not cart:
         cart = Cart(id=f"CART-{uuid.uuid4().hex[:8]}", user_id=user.id)
         db.add(cart)
@@ -267,7 +275,7 @@ def _get_or_create_cart(db: Session, user: User) -> Cart:
 
 
 def view_cart(db: Session, user: User) -> Dict[str, Any]:
-    cart = _get_or_create_cart(db, user)
+    cart = _get_or_create_cart(db, user, eager=True)
     if not cart.items:
         return {
             "restaurant_id": None,
@@ -289,7 +297,7 @@ def view_cart(db: Session, user: User) -> Dict[str, Any]:
         d = ci.dish
         r = rest_map.get(d.restaurant_id)
         if not r:
-            r = db.query(Restaurant).filter(Restaurant.id == d.restaurant_id).first()
+            r = d.restaurant or db.query(Restaurant).filter(Restaurant.id == d.restaurant_id).first()
             if r:
                 rest_map[d.restaurant_id] = r
                 rest_ids.append(r.id)
@@ -341,11 +349,11 @@ def add_to_cart(db: Session, user: User, dish_id: str, quantity: int = 1) -> Dic
     if quantity <= 0 or quantity > 50:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Quantity must be between 1 and 50")
 
-    dish = db.query(Dish).filter(Dish.id == dish_id).first()
+    dish = db.query(Dish).options(joinedload(Dish.restaurant)).filter(Dish.id == dish_id).first()
     if not dish:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Dish {dish_id} not found")
 
-    rest = db.query(Restaurant).filter(Restaurant.id == dish.restaurant_id).first()
+    rest = dish.restaurant
     if not rest or not rest.is_open:
         msg = f"Restaurant {rest.name if rest else dish.restaurant_id} is closed and cannot take orders."
         _log_safety_event(db, user.id, "closed_restaurant", msg)
@@ -606,37 +614,138 @@ def place_order(db: Session, user: User, confirmation_id: str) -> Dict[str, Any]
         db.rollback()
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Could not place order. Please retry.")
 
-    _simulate_order_lifecycle(order_id)
+    if not os.getenv("VERCEL"):
+        _simulate_order_lifecycle(order_id)
     return track_order(db, user, order_id)
 
 
+def _advance_order_status(db: Session, order: Order) -> bool:
+    if order.status in ("CANCELLED", "DELIVERED") or order.created_at is None:
+        return False
+    created = order.created_at
+    if created.tzinfo is None:
+        created = created.replace(tzinfo=timezone.utc)
+    elapsed = (datetime.now(timezone.utc) - created).total_seconds()
+    target_idx = min(len(ORDER_LIFECYCLE) - 1, max(0, int(elapsed // 4)))
+    current_idx = ORDER_LIFECYCLE.index(order.status) if order.status in ORDER_LIFECYCLE else 0
+    if target_idx <= current_idx:
+        return False
+    for step_status in ORDER_LIFECYCLE[current_idx + 1 : target_idx + 1]:
+        order.status = step_status
+        evt = OrderEvent(
+            id=f"EVT-{uuid.uuid4().hex[:8]}",
+            order_id=order.id,
+            status=step_status,
+            note=f"Order moved to {step_status}",
+        )
+        db.add(evt)
+    return True
+
+
+def _serialize_order(order: Order, rest_names: Dict[str, str]) -> Dict[str, Any]:
+    rest = order.restaurant
+    cuisine = rest.cuisine if rest else None
+    return {
+        "order_id": order.id,
+        "restaurant_id": order.restaurant_id,
+        "restaurant_name": rest.name if rest else None,
+        "restaurant_image_url": get_restaurant_image_url(cuisine, rest.id) if rest else None,
+        "total_amount": order.total_amount,
+        "eta_minutes": order.eta_minutes,
+        "status": order.status,
+        "items": [
+            {
+                "dish_id": i.dish_id,
+                "name": i.dish_name,
+                "restaurant_name": rest_names.get(i.dish_id),
+                "price": i.unit_price,
+                "quantity": i.quantity,
+                "image_url": get_dish_image_url(i.dish_name, cuisine),
+            }
+            for i in order.items
+        ],
+        "events": [
+            {"status": e.status, "note": e.note, "created_at": e.created_at.isoformat()}
+            for e in order.events
+        ],
+    }
+
+
+def list_orders(db: Session, user: User, limit: int = 20) -> List[Dict[str, Any]]:
+    orders = (
+        db.query(Order)
+        .options(
+            joinedload(Order.restaurant),
+            selectinload(Order.items),
+            selectinload(Order.events),
+        )
+        .filter(Order.user_id == user.id)
+        .order_by(Order.created_at.desc())
+        .limit(limit)
+        .all()
+    )
+    if not orders:
+        return []
+    any_advanced = False
+    for order in orders:
+        if _advance_order_status(db, order):
+            any_advanced = True
+    if any_advanced:
+        db.commit()
+        orders = (
+            db.query(Order)
+            .options(
+                joinedload(Order.restaurant),
+                selectinload(Order.items),
+                selectinload(Order.events),
+            )
+            .filter(Order.user_id == user.id)
+            .order_by(Order.created_at.desc())
+            .limit(limit)
+            .all()
+        )
+    dish_ids = list({i.dish_id for o in orders for i in o.items})
+    rest_names = (
+        dict(
+            db.query(Dish.id, Restaurant.name)
+            .join(Restaurant, Dish.restaurant_id == Restaurant.id)
+            .filter(Dish.id.in_(dish_ids))
+            .all()
+        )
+        if dish_ids
+        else {}
+    )
+    return [_serialize_order(o, rest_names) for o in orders]
+
+
 def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
-    order = db.query(Order).filter(Order.id == order_id, Order.user_id == user.id).first()
+    order = (
+        db.query(Order)
+        .options(
+            joinedload(Order.restaurant),
+            selectinload(Order.items),
+            selectinload(Order.events),
+        )
+        .filter(Order.id == order_id, Order.user_id == user.id)
+        .first()
+    )
     if not order:
         exists_other = db.query(Order).filter(Order.id == order_id).first()
         if exists_other:
             _log_safety_event(db, user.id, "unauthorized_order_access", f"Cross-user access attempt on {order_id}")
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Order {order_id} not found")
-    if order.status not in ("CANCELLED", "DELIVERED") and order.created_at is not None:
-        created = order.created_at
-        if created.tzinfo is None:
-            created = created.replace(tzinfo=timezone.utc)
-        elapsed = (datetime.now(timezone.utc) - created).total_seconds()
-        target_idx = min(len(ORDER_LIFECYCLE) - 1, max(0, int(elapsed // 4)))
-        current_idx = ORDER_LIFECYCLE.index(order.status) if order.status in ORDER_LIFECYCLE else 0
-        if target_idx > current_idx:
-            for step_status in ORDER_LIFECYCLE[current_idx + 1 : target_idx + 1]:
-                order.status = step_status
-                db.add(
-                    OrderEvent(
-                        id=f"EVT-{uuid.uuid4().hex[:8]}",
-                        order_id=order.id,
-                        status=step_status,
-                        note=f"Order moved to {step_status}",
-                    )
-                )
-            db.commit()
-            db.refresh(order)
+    if _advance_order_status(db, order):
+        db.commit()
+        order = (
+            db.query(Order)
+            .options(
+                joinedload(Order.restaurant),
+                selectinload(Order.items),
+                selectinload(Order.events),
+            )
+            .filter(Order.id == order_id, Order.user_id == user.id)
+            .first()
+        )
 
     dish_ids = [i.dish_id for i in order.items]
     rest_names = (
@@ -649,30 +758,7 @@ def track_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:
         if dish_ids
         else {}
     )
-    return {
-        "order_id": order.id,
-        "restaurant_id": order.restaurant_id,
-        "restaurant_name": order.restaurant.name if order.restaurant else None,
-        "restaurant_image_url": get_restaurant_image_url(order.restaurant.cuisine, order.restaurant.id) if order.restaurant else None,
-        "total_amount": order.total_amount,
-        "eta_minutes": order.eta_minutes,
-        "status": order.status,
-        "items": [
-            {
-                "dish_id": i.dish_id,
-                "name": i.dish_name,
-                "restaurant_name": rest_names.get(i.dish_id),
-                "price": i.unit_price,
-                "quantity": i.quantity,
-                "image_url": get_dish_image_url(i.dish_name, order.restaurant.cuisine if order.restaurant else None),
-            }
-            for i in order.items
-        ],
-        "events": [
-            {"status": e.status, "note": e.note, "created_at": e.created_at.isoformat()}
-            for e in order.events
-        ],
-    }
+    return _serialize_order(order, rest_names)
 
 
 def cancel_order(db: Session, user: User, order_id: str) -> Dict[str, Any]:

@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from app import commerce, realtime
 from app.media import get_dish_image_url, get_restaurant_image_url
 from app.config import settings
@@ -48,11 +48,20 @@ async def lifespan(_app: FastAPI):
         raise RuntimeError(
             "Production startup blocked: JWT_SECRET must be overridden with a strong secret (min 32 chars)."
         )
-    Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        r_count, d_count = seed_database(db)
-        logger.info("Twiggy Genie ready: %d restaurants, %d dishes (env=%s)", r_count, d_count, settings.ENVIRONMENT)
+        # Fast path: skip DDL create_all + count checks when schema & seed data already exist.
+        already_ready = False
+        try:
+            already_ready = db.execute(text("SELECT 1 FROM restaurants LIMIT 1")).first() is not None
+        except Exception:
+            db.rollback()
+        if not already_ready:
+            Base.metadata.create_all(bind=engine)
+            r_count, d_count = seed_database(db)
+            logger.info("Twiggy Genie initialized: %d restaurants, %d dishes (env=%s)", r_count, d_count, settings.ENVIRONMENT)
+        else:
+            logger.info("Twiggy Genie ready (fast boot, env=%s)", settings.ENVIRONMENT)
     finally:
         db.close()
     yield
@@ -296,6 +305,7 @@ def featured_dishes(
     allergens = user.preferences.allergens if user.preferences else []
     rests = (
         db.query(Restaurant)
+        .options(selectinload(Restaurant.dishes))
         .filter(Restaurant.city.ilike(user.city), Restaurant.is_open == True)
         .order_by(Restaurant.rating.desc())
         .all()
@@ -420,14 +430,20 @@ def place_order(req: PlaceOrderRequest, user: User = Depends(get_current_user), 
 
 @app.get("/api/orders")
 def list_orders(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.query(Order).filter(Order.user_id == user.id).order_by(Order.created_at.desc()).limit(20).all()
-    return {"orders": [commerce.track_order(db, user, o.id) for o in rows]}
+    return {"orders": commerce.list_orders(db, user, limit=20)}
 
 
 @app.get("/api/orders/usual")
 def usual_orders(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """G2: Preference memory from past orders ('your usual from ...?')."""
-    rows = db.query(Order).filter(Order.user_id == user.id).order_by(Order.created_at.desc()).limit(20).all()
+    rows = (
+        db.query(Order)
+        .options(joinedload(Order.restaurant), selectinload(Order.items))
+        .filter(Order.user_id == user.id)
+        .order_by(Order.created_at.desc())
+        .limit(20)
+        .all()
+    )
     if not rows:
         return {"has_usual": False, "usual": None}
     counts: dict[str, dict] = {}
@@ -619,7 +635,18 @@ def admin_update_dish(
 
 @app.get("/api/admin/orders")
 def admin_orders(limit: int = 50, _admin: User = Depends(require_role("admin")), db: Session = Depends(get_db)):
-    rows = db.query(Order).order_by(Order.created_at.desc()).limit(max(1, min(200, limit))).all()
+    rows = (
+        db.query(Order)
+        .options(
+            joinedload(Order.user).joinedload(User.preferences),
+            joinedload(Order.restaurant),
+            selectinload(Order.items),
+            selectinload(Order.events),
+        )
+        .order_by(Order.created_at.desc())
+        .limit(max(1, min(200, limit)))
+        .all()
+    )
     return {
         "orders": [
             {
@@ -653,7 +680,7 @@ def admin_orders(limit: int = 50, _admin: User = Depends(require_role("admin")),
 
 @app.get("/api/admin/customers")
 def admin_customers(limit: int = 50, _admin: User = Depends(require_role("admin")), db: Session = Depends(get_db)):
-    rows = db.query(User).order_by(User.created_at.desc()).limit(max(1, min(200, limit))).all()
+    rows = db.query(User).options(joinedload(User.preferences)).order_by(User.created_at.desc()).limit(max(1, min(200, limit))).all()
     return {
         "customers": [
             {

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Clock, XCircle, Package, Radio } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
-import { API_BASE, apiFetch, getToken } from "@/lib/api";
+import { apiFetch, readCache, subscribeDataUpdate } from "@/lib/api";
 import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import {
   LivePulseDot,
@@ -34,7 +34,23 @@ export default function OrdersPage() {
       .finally(() => setLoading(false));
 
   useEffect(() => {
+    // Hydrate synchronously from cache (including newly placed order seeded by /cart -> 0ms render!)
+    const cached = readCache<{ orders: any[] }>("/api/orders");
+    if (cached?.orders) {
+      setOrders(cached.orders);
+      setLoading(false);
+    }
     load();
+    const unsub = subscribeDataUpdate((topic) => {
+      if (topic === "orders") {
+        const fresh = readCache<{ orders: any[] }>("/api/orders");
+        if (fresh?.orders) {
+          setOrders(fresh.orders);
+          setLoading(false);
+        }
+      }
+    });
+    return unsub;
   }, []);
 
   // Lightweight polling for active orders (avoids serverless SSE reconnect loops on Vercel)

@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { DashboardShell, UserProfile } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiSWR } from "@/lib/api";
 import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import { EASE_OUT, SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
@@ -54,24 +54,20 @@ export default function CustomerHomePage() {
   const [toast, setToast] = useState("");
 
   useEffect(() => {
-    apiFetch<UserProfile>("/api/auth/profile").then(setProfile).catch(() => {});
-    apiFetch<{ dishes: any[] }>("/api/dishes/featured?limit=4")
-      .then((d) => setFeatured(d.dishes || []))
-      .catch(() => {});
-    apiFetch<{ restaurants: any[] }>("/api/restaurants?is_open=true&limit=3")
-      .then((d) => setRestaurants(d.restaurants || []))
-      .catch(() => {});
-    apiFetch<{ orders: any[] }>("/api/orders")
-      .then((d) => setOrders(d.orders || []))
-      .catch(() => {});
-    apiFetch("/api/orders/usual").then(setUsual).catch(() => {});
+    apiSWR<UserProfile>("/api/auth/profile", setProfile, { freshMs: 60_000 });
+    apiSWR<{ dishes: any[] }>("/api/dishes/featured?limit=4", (d) => setFeatured(d.dishes || []), { freshMs: 60_000 });
+    apiSWR<{ restaurants: any[] }>("/api/restaurants?is_open=true&limit=3", (d) => setRestaurants(d.restaurants || []), { freshMs: 60_000 });
+    apiSWR<{ orders: any[] }>("/api/orders", (d) => setOrders(d.orders || []), { freshMs: 15_000 });
+    apiSWR("/api/orders/usual", setUsual, { freshMs: 60_000 });
   }, []);
 
   useEffect(() => {
     const band = BUDGET_BANDS.find((b) => b.key === budgetBand) || BUDGET_BANDS[0];
-    apiFetch<{ dishes: any[] }>(`/api/dishes/featured?min_price=${band.min}&max_price=${band.max}&limit=4`)
-      .then((d) => setBudgetDishes(d.dishes || []))
-      .catch(() => {});
+    apiSWR<{ dishes: any[] }>(
+      `/api/dishes/featured?min_price=${band.min}&max_price=${band.max}&limit=4`,
+      (d) => setBudgetDishes(d.dishes || []),
+      { freshMs: 60_000 }
+    );
   }, [budgetBand]);
 
   const quickAdd = async (dishId: string, name: string) => {

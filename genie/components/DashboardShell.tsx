@@ -22,7 +22,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { apiFetch, clearToken, getToken } from "@/lib/api";
+import { apiFetch, clearToken, getToken, isCacheFresh, readCache, subscribeDataUpdate } from "@/lib/api";
 import { EASE_OUT, PageTransition, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
 export interface UserProfile {
@@ -75,23 +75,47 @@ export function DashboardShell({
       router.replace("/login");
       return;
     }
-    apiFetch<UserProfile>("/api/auth/profile")
-      .then((u) => {
-        if (active) setUser(u);
-      })
-      .catch(() => {
-        // Real 401 responses are already cleared & redirected inside apiFetch.
-        // Do NOT log out on aborted fetches or transient errors caused by rapid reloads.
-      });
-    apiFetch<{ items?: { quantity: number }[] }>("/api/cart")
-      .then((c) => {
-        if (active) {
-          setCartCount((c.items || []).reduce((acc, i) => acc + (i.quantity || 0), 0));
-        }
-      })
-      .catch(() => {});
+
+    const applyCart = (c: { items?: { quantity: number }[] } | null) => {
+      if (!active || !c) return;
+      setCartCount((c.items || []).reduce((acc, i) => acc + (i.quantity || 0), 0));
+    };
+
+    // Hydrate synchronously from SWR cache so page transitions have zero header/badge flash
+    const cachedUser = readCache<UserProfile>("/api/auth/profile");
+    if (cachedUser && active) setUser(cachedUser);
+    const cachedCart = readCache<{ items?: { quantity: number }[] }>("/api/cart");
+    if (cachedCart) applyCart(cachedCart);
+
+    if (!cachedUser || !isCacheFresh("/api/auth/profile", 60_000)) {
+      apiFetch<UserProfile>("/api/auth/profile")
+        .then((u) => {
+          if (active) setUser(u);
+        })
+        .catch(() => {
+          // Real 401 responses are already cleared & redirected inside apiFetch.
+          // Do NOT log out on aborted fetches or transient errors caused by rapid reloads.
+        });
+    }
+    if (!cachedCart || !isCacheFresh("/api/cart", 20_000)) {
+      apiFetch<{ items?: { quantity: number }[] }>("/api/cart")
+        .then(applyCart)
+        .catch(() => {});
+    }
+
+    const unsub = subscribeDataUpdate((topic) => {
+      if (!active) return;
+      if (topic === "cart") {
+        applyCart(readCache<{ items?: { quantity: number }[] }>("/api/cart"));
+      } else if (topic === "profile") {
+        const u = readCache<UserProfile>("/api/auth/profile");
+        if (u) setUser(u);
+      }
+    });
+
     return () => {
       active = false;
+      unsub();
     };
   }, [router, pathname]);
 

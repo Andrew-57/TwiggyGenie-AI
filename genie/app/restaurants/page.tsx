@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiSWR } from "@/lib/api";
 import { getRestaurantImageUrl } from "@/lib/media";
 import { StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
@@ -53,6 +53,7 @@ function RestaurantsContent() {
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [dishSuggestions, setDishSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const firstDebounceRef = useRef(true);
 
   useEffect(() => {
     const q = sp.get("query");
@@ -64,7 +65,6 @@ function RestaurantsContent() {
   }, [sp]);
 
   const load = (qOverride?: string) => {
-    setLoading(true);
     setError("");
     const activeQ = qOverride !== undefined ? qOverride : query;
     const params = new URLSearchParams({ limit: "60" });
@@ -77,10 +77,19 @@ function RestaurantsContent() {
     if (budgetBand === "1") params.set("max_price_band", "1");
     if (budgetBand === "2") params.set("max_price_band", "2");
     if (sort !== "recommended") params.set("sort", sort);
-    apiFetch<{ restaurants: any[] }>(`/api/restaurants?${params.toString()}`)
-      .then((d) => setRestaurants(d.restaurants || []))
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false));
+    const hasCached = apiSWR<{ restaurants: any[] }>(
+      `/api/restaurants?${params.toString()}`,
+      (d) => {
+        setRestaurants(d.restaurants || []);
+        setLoading(false);
+      },
+      {
+        freshMs: 45_000,
+        onError: (e) => setError(e.message),
+        onDone: () => setLoading(false),
+      }
+    );
+    if (!hasCached) setLoading(true);
   };
 
   useEffect(() => {
@@ -89,6 +98,11 @@ function RestaurantsContent() {
 
   // Live debounced search-as-you-type + autocomplete dropdown (restaurants + dishes)
   useEffect(() => {
+    // Skip duplicate first fetch on mount — the filter effect above already loads initial results.
+    if (firstDebounceRef.current) {
+      firstDebounceRef.current = false;
+      return;
+    }
     const timer = window.setTimeout(() => {
       const q = query.trim();
       load(q);
@@ -99,12 +113,16 @@ function RestaurantsContent() {
       }
       const params = new URLSearchParams({ query: q, limit: "4" });
       if (city) params.set("city", city);
-      apiFetch<{ restaurants: any[] }>(`/api/restaurants?${params.toString()}`)
-        .then((d) => setSuggestions((d.restaurants || []).slice(0, 4)))
-        .catch(() => setSuggestions([]));
-      apiFetch<{ dishes: any[] }>(`/api/dishes/search?${params.toString()}`)
-        .then((d) => setDishSuggestions((d.dishes || []).slice(0, 4)))
-        .catch(() => setDishSuggestions([]));
+      apiSWR<{ restaurants: any[] }>(
+        `/api/restaurants?${params.toString()}`,
+        (d) => setSuggestions((d.restaurants || []).slice(0, 4)),
+        { freshMs: 60_000, onError: () => setSuggestions([]) }
+      );
+      apiSWR<{ dishes: any[] }>(
+        `/api/dishes/search?${params.toString()}`,
+        (d) => setDishSuggestions((d.dishes || []).slice(0, 4)),
+        { freshMs: 60_000, onError: () => setDishSuggestions([]) }
+      );
     }, 180);
     return () => window.clearTimeout(timer);
   }, [query, city]);

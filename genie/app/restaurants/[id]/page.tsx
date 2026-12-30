@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Star, Clock, Flame, ShoppingCart, Check } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiSWR } from "@/lib/api";
 import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import { SPRING_SNAPPY, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
@@ -22,15 +22,21 @@ export default function RestaurantMenuPage() {
 
   useEffect(() => {
     if (!id) return;
-    setLoading(true);
-    apiFetch<any>(`/api/restaurants/${id}/menu`)
-      .then((d) => {
+    const hasCached = apiSWR<any>(
+      `/api/restaurants/${id}/menu`,
+      (d) => {
         setRestaurant(d.restaurant);
         setDishes(d.dishes || []);
         setAllergenNote(d.allergen_note || "");
-      })
-      .catch((e) => setToast({ type: "err", msg: e.message }))
-      .finally(() => setLoading(false));
+        setLoading(false);
+      },
+      {
+        freshMs: 60_000,
+        onError: (e) => setToast({ type: "err", msg: e.message }),
+        onDone: () => setLoading(false),
+      }
+    );
+    if (!hasCached) setLoading(true);
   }, [id]);
 
   const addToCart = async (dishId: string, name: string) => {

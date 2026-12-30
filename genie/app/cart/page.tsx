@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { DashboardShell, UserProfile } from "@/components/DashboardShell";
 import { FoodImage } from "@/components/FoodImage";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiSWR } from "@/lib/api";
 import { getDishImageUrl, getRestaurantImageUrl } from "@/lib/media";
 import { AnimatedNumber, EASE_OUT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
@@ -34,8 +34,8 @@ export default function CartPage() {
   const [busy, setBusy] = useState(false);
 
   const load = () => {
-    apiFetch("/api/cart").then(setCart).catch((e) => setError(e.message));
-    apiFetch<UserProfile>("/api/auth/profile").then(setProfile).catch(() => {});
+    apiSWR("/api/cart", setCart, { freshMs: 10_000, onError: (e) => setError(e.message) });
+    apiSWR<UserProfile>("/api/auth/profile", setProfile, { freshMs: 60_000 });
   };
 
   useEffect(() => {
@@ -45,6 +45,18 @@ export default function CartPage() {
   const updateQty = async (itemId: string, quantity: number) => {
     setError("");
     setPreview(null);
+    const prevCart = cart;
+    // Optimistic update so +/- feels instantaneous while backend validates
+    if (prevCart?.items) {
+      const nextItems =
+        quantity <= 0
+          ? prevCart.items.filter((i: any) => i.item_id !== itemId)
+          : prevCart.items.map((i: any) =>
+              i.item_id === itemId ? { ...i, quantity, subtotal: i.price * quantity } : i
+            );
+      const nextTotal = nextItems.reduce((sum: number, i: any) => sum + (i.price * i.quantity), 0);
+      setCart({ ...prevCart, items: nextItems, subtotal: nextTotal, total_amount: nextTotal });
+    }
     setBusy(true);
     try {
       const updated = await apiFetch(`/api/cart/items/${itemId}`, {
@@ -53,6 +65,7 @@ export default function CartPage() {
       });
       setCart(updated);
     } catch (e: any) {
+      if (prevCart) setCart(prevCart);
       setError(e.message);
     } finally {
       setBusy(false);
